@@ -563,6 +563,11 @@
     </div>
 
     <div class="card">
+      <h3>❓ Dudas y síntomas del paciente</h3>
+      <div id="dudasPaciente"><div class="vacio">Cargando...</div></div>
+    </div>
+
+    <div class="card">
       <h3>📝 Check-ins semanales</h3>
       <div id="checkinsPaciente"><div class="vacio">Cargando...</div></div>
     </div>
@@ -1078,6 +1083,7 @@ async function abrirFicha(dni){
   cargarMetasProf(dni);
   cargarTratamientoProf(dni);
   cargarCheckinsProf(dni);
+  cargarDudasProf(dni);
   cargarConsentProf(dni);
 
   const { data: registros, error } = await sb
@@ -1732,6 +1738,22 @@ document.getElementById('btnGuardarTrat').addEventListener('click', async ()=>{
 const ETIQ_EFECTO = { nauseas:'Náuseas', vomitos:'Vómitos', constipacion:'Constipación', diarrea:'Diarrea', reflujo:'Reflujo/acidez', dolor_abdominal:'Dolor abdominal', mareos:'Mareos', cansancio:'Cansancio', cefalea:'Cefalea', caida_pelo:'Caída de pelo' };
 const ETIQ_INT = { 1:'leve', 2:'moderado', 3:'intenso' };
 const ETIQ_ADH = { completa:'Completa', parcial:'Parcial', no:'No', no_corresponde:'—' };
+async function cargarDudasProf(dni){
+  const cont = document.getElementById('dudasPaciente');
+  cont.innerHTML = '<div class="vacio" style="padding:14px 0;">Cargando...</div>';
+  const { data, error } = await sb.from('appdipo_dudas').select('*').eq('dni', dni).order('created_at', { ascending:false }).limit(20);
+  if(error){ console.warn('[dudas]', error.message); cont.innerHTML = '<div class="obj-act-lista-txt">No se pudo cargar (¿corriste mejoras_v6.sql?).</div>'; return; }
+  if(!data || !data.length){ cont.innerHTML = '<div class="vacio" style="padding:14px 0;">El paciente no dejó dudas ni síntomas.</div>'; return; }
+  const sinLeer = data.filter(d => !d.leido_at).length;
+  cont.innerHTML = (sinLeer ? `<div class="banner-alerta" style="display:block;margin-bottom:10px;"><b>${sinLeer} sin leer</b>${data.some(d => !d.leido_at && d.tipo === 'sintoma') ? ' · incluye un <b>síntoma</b>' : ''}</div><button type="button" class="btn-agregar-objetivo" id="btnDudasVistas" style="margin-bottom:10px;">Marcar todas como vistas</button>` : '') +
+    data.map(d => `<div class="obj-act-lista-txt" style="border:1px solid #E1E1E1;border-radius:10px;padding:10px 12px;margin-bottom:8px;${d.leido_at ? '' : 'background:#FFF8E8;'}"><b>${d.tipo === 'sintoma' ? '🩺 Síntoma' : '❓ Duda'}</b> · ${new Date(d.created_at).toLocaleDateString('es-AR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' })}${d.leido_at ? ' · vista' : ''}<br>${escP(d.texto)}</div>`).join('');
+  const b = document.getElementById('btnDudasVistas');
+  if(b) b.addEventListener('click', async () => {
+    const { error: e2 } = await sb.from('appdipo_dudas').update({ leido_at: new Date().toISOString() }).eq('dni', dni).is('leido_at', null);
+    if(e2){ alert('No se pudo marcar como vistas'); return; }
+    cargarDudasProf(dni);
+  });
+}
 async function cargarCheckinsProf(dni){
   const cont = document.getElementById('checkinsPaciente');
   const banner = document.getElementById('bannerAlertaCk');
