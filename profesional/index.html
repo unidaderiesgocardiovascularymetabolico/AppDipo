@@ -337,6 +337,17 @@
   .meta-sem:first-child{margin-top:0;}
   .meta-fila{display:flex; justify-content:space-between; gap:10px; padding:6px 2px; font-size:0.85rem;}
 
+  /* ---------- TRATAMIENTO, CHECK-INS, ALERTAS, EXPORTACIÓN ---------- */
+  .banner-alerta{background:#FCEBEA; border:1.5px solid var(--coral); color:#8A2B24; border-radius:var(--radio); padding:14px 18px; margin-bottom:18px; font-size:0.88rem; line-height:1.45;}
+  .chip-alerta{font-size:0.7rem; font-weight:700; color:var(--coral); background:#FCEBEA; padding:3px 9px; border-radius:20px;}
+  .obj-selector-fila input{width:100%; padding:9px 10px; border:1.5px solid var(--gris); border-radius:8px; font-size:0.9rem; font-family:inherit; background:var(--blanco); color:var(--texto);}
+  .obj-selector-fila input:focus{outline:none; border-color:var(--azul);}
+  tr.fila-alerta td{background:#FFF5F4;}
+  .trat-fila{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; padding:10px 4px; border-bottom:1px solid #F0F0F0; font-size:0.88rem;}
+  .trat-fila:last-child{border-bottom:none;}
+  .trat-fecha{font-weight:700; color:var(--azul); font-size:0.8rem;}
+  .export-btns{display:flex; flex-wrap:wrap; gap:10px; align-items:center;}
+
   /* ---------- RESUMEN PARA HISTORIA CLÍNICA ---------- */
   .hc-fechas{display:flex; gap:12px; margin-bottom:2px;}
   .hc-fechas .campo{flex:1;}
@@ -440,11 +451,23 @@
     <div class="filtros" id="filtrosLista">
       <button type="button" class="filtro sel" data-filtro="todos">Todos</button>
       <button type="button" class="filtro alerta" data-filtro="inactivos">Sin cargar hace 3+ días</button>
+      <button type="button" class="filtro alerta" data-filtro="alertas">⚠ Efectos para revisar</button>
       <button type="button" class="filtro" data-filtro="turnos">Turno en los próximos 7 días</button>
     </div>
     <input type="text" class="buscador" id="buscador" placeholder="Buscar por nombre o DNI...">
     <div class="lista-pacientes" id="listaPacientes">
       <div class="vacio">Cargando pacientes...</div>
+    </div>
+
+    <div class="card" id="cardExport" style="margin-top:28px;">
+      <h3>📊 Datos para investigación</h3>
+      <p style="font-size:0.82rem;color:var(--texto-suave);margin:0 0 14px;">Un archivo con una fila por paciente y por semana, solo de quienes aceptaron el uso de sus datos. No incluye nombre, DNI ni texto libre: cada paciente se identifica con un código de estudio.</p>
+      <div class="export-btns">
+        <button class="btn btn-primary" id="btnExpComa" style="width:auto;padding:10px 18px;">⬇ CSV (R, SPSS, Stata)</button>
+        <button class="btn btn-primary" id="btnExpExcel" style="width:auto;padding:10px 18px;background:var(--teal);">⬇ CSV para Excel (Argentina)</button>
+        <button class="btn-habilitar" id="btnDiccionario" type="button" style="margin-top:0;">📖 Diccionario de variables</button>
+      </div>
+      <div class="obj-ali-guardado" id="exportMsg" style="color:var(--texto-suave);"></div>
     </div>
   </main>
 </div>
@@ -465,6 +488,7 @@
       <div>
         <h2 id="fichaNombre">—</h2>
         <div class="dni" id="fichaDni">—</div>
+        <div class="dni" id="fichaConsent" style="margin-top:2px;"></div>
         <button class="btn-habilitar" id="btnHabilitarAcceso">🔑 Habilitar / restablecer acceso a la app</button>
       </div>
       <div class="stats-row">
@@ -482,6 +506,8 @@
         </div>
       </div>
     </div>
+
+    <div class="banner-alerta" id="bannerAlertaCk" style="display:none;"></div>
 
     <div class="card">
       <h3>📅 Próximo turno</h3>
@@ -510,6 +536,35 @@
     <div class="card">
       <h3>🎯 Metas semanales del paciente</h3>
       <div id="metasPaciente"><div class="vacio">Cargando...</div></div>
+    </div>
+
+    <div class="card">
+      <h3>💊 Tratamiento y línea de tiempo</h3>
+      <p style="font-size:0.82rem;color:var(--texto-suave);margin:0 0 12px;">Registrá el inicio del tratamiento y cada cambio. El paciente ve su medicación actual en el check-in semanal y a vos te sirve para analizar la progresión.</p>
+      <div class="obj-act-lista-txt" id="resumenTratamiento" style="margin-bottom:10px;"></div>
+      <div id="listaTratamiento"></div>
+      <button class="btn-agregar-objetivo" id="btnMostrarFormTrat" type="button">+ Agregar evento</button>
+      <div class="obj-act-form" id="formTrat" style="display:none;">
+        <div class="obj-selector-fila"><label for="selTipoTrat">Tipo de evento</label>
+          <select id="selTipoTrat">
+            <option value="inicio">Inicio del tratamiento</option>
+            <option value="cambio_dosis">Cambio de dosis</option>
+            <option value="cambio_medicacion">Cambio de medicación</option>
+            <option value="suspension">Suspensión</option>
+            <option value="otro">Otro</option>
+          </select></div>
+        <div class="obj-selector-fila"><label for="inFechaTrat">Fecha</label><input type="date" id="inFechaTrat"></div>
+        <div class="obj-selector-fila"><label for="inMedTrat">Medicamento</label><input type="text" id="inMedTrat" placeholder="Ej: Semaglutida"></div>
+        <div class="obj-selector-fila"><label for="inDosisTrat">Dosis</label><input type="text" id="inDosisTrat" placeholder="Ej: 0,25 mg semanal"></div>
+        <div class="obj-selector-fila"><label for="inNotaTrat">Nota (opcional)</label><input type="text" id="inNotaTrat"></div>
+        <button class="btn btn-primary" id="btnGuardarTrat" type="button" style="width:auto;padding:10px 20px;">Agregar evento</button>
+        <button class="btn-cancelar-obj" id="btnCancelarTrat" type="button">Cancelar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📝 Check-ins semanales</h3>
+      <div id="checkinsPaciente"><div class="vacio">Cargando...</div></div>
     </div>
 
     <div class="card">
@@ -895,6 +950,17 @@ async function cargarPacientes(){
     return { ...p, ultima_carga: fechas.length ? fechas[fechas.length - 1] : null };
   }));
 
+  // Alertas del check-in semanal: el último check-in (de las últimas 3 semanas) quedó marcado para revisar
+  try{
+    const { data: chks, error: errC } = await sb.from('appdipo_checkins')
+      .select('dni, semana_inicio, alerta, created_at').order('created_at', { ascending: false }).limit(3000);
+    if(!errC && chks){
+      const ult = {};
+      chks.forEach(c => { if(!ult[c.dni]) ult[c.dni] = c; });
+      conUltimaFecha.forEach(p => { const c = ult[p.dni]; p.alerta_checkin = !!(c && c.alerta && diasDesde(c.semana_inicio) <= 21); });
+    }
+  }catch(e){ console.warn('[alertas]', e); }
+
   pacientesCache = conUltimaFecha;
   aplicarFiltros();
 }
@@ -934,7 +1000,7 @@ function renderizarLista(lista){
         <div class="nombre">${escP(nombre)}</div>
         <div class="dni">DNI ${p.dni}</div>
       </div>
-      <div class="lado">${badge}${chipTurno}</div>
+      <div class="lado">${badge}${p.alerta_checkin ? '<span class="chip-alerta">⚠ Efectos para revisar</span>' : ''}${chipTurno}</div>
     </div>`;
   }).join('');
 
@@ -960,8 +1026,10 @@ function aplicarFiltros(){
     return nombre.includes(q) || p.dni.includes(q);
   });
   if(filtroLista === 'inactivos') lista = lista.filter(esInactivo);
+  if(filtroLista === 'alertas') lista = lista.filter(p => p.alerta_checkin);
   if(filtroLista === 'turnos') lista = lista.filter(turnoProximo).sort((a, b) => turnoDe(a) - turnoDe(b));
   const nIn = pacientesCache.filter(esInactivo).length, nTu = pacientesCache.filter(turnoProximo).length;
+  document.querySelector('[data-filtro="alertas"]').textContent = `⚠ Efectos para revisar (${pacientesCache.filter(p => p.alerta_checkin).length})`;
   document.querySelector('[data-filtro="inactivos"]').textContent = `Sin cargar hace 3+ días (${nIn})`;
   document.querySelector('[data-filtro="turnos"]').textContent = `Turno en los próximos 7 días (${nTu})`;
   document.querySelectorAll('.filtro').forEach(b => b.classList.toggle('sel', b.dataset.filtro === filtroLista));
@@ -1008,6 +1076,9 @@ async function abrirFicha(dni){
   renderPlantillas();
   cargarDevolucionesProf(dni);
   cargarMetasProf(dni);
+  cargarTratamientoProf(dni);
+  cargarCheckinsProf(dni);
+  cargarConsentProf(dni);
 
   const { data: registros, error } = await sb
     .from('appdipo_registros')
@@ -1587,6 +1658,251 @@ async function cargarMetasProf(dni){
     Object.keys(porSemana).sort().reverse().slice(0, 6).map(k => `<div class="meta-sem">Semana del ${aFechaLocalP(k).toLocaleDateString('es-AR', { day:'2-digit', month:'2-digit' })}</div>` +
       porSemana[k].map(m => `<div class="meta-fila"><span>${escP(m.texto)}</span><span class="${m.cumplida === true ? 'leido' : ''}">${m.cumplida === true ? '✓ Cumplida' : (m.cumplida === false ? 'No cumplida' : 'Sin responder')}</span></div>`).join('')).join('');
 }
+
+// ═══ TRATAMIENTO: LÍNEA DE TIEMPO ═══
+const ETIQ_TRAT = { inicio:'Inicio del tratamiento', cambio_dosis:'Cambio de dosis', cambio_medicacion:'Cambio de medicación', suspension:'Suspensión', otro:'Otro' };
+let eventosTrat = [];
+function vigenteDe(evs, hasta){
+  const o = evs.filter(e => !hasta || e.fecha <= hasta).sort((a, b) => (a.fecha < b.fecha ? 1 : (a.fecha > b.fecha ? -1 : ((a.created_at || '') < (b.created_at || '') ? 1 : -1))));
+  if(!o.length) return null;
+  if(o[0].tipo === 'suspension') return { suspendido: true };
+  return o.find(e => e.medicamento) || null;
+}
+async function cargarTratamientoProf(dni){
+  document.getElementById('formTrat').style.display = 'none';
+  document.getElementById('listaTratamiento').innerHTML = '<div class="vacio" style="padding:14px 0;">Cargando...</div>';
+  const { data, error } = await sb.from('appdipo_tratamiento_eventos').select('*').eq('dni', dni).order('fecha', { ascending:false });
+  if(error){ console.warn('[tratamiento]', error.message); document.getElementById('listaTratamiento').innerHTML = '<div class="obj-act-lista-txt">No se pudo cargar (¿corriste mejoras_v4.sql?).</div>'; return; }
+  eventosTrat = data || [];
+  renderTratamiento();
+}
+function renderTratamiento(){
+  const ini = eventosTrat.filter(e => e.tipo === 'inicio').sort((a, b) => (a.fecha < b.fecha ? -1 : 1))[0];
+  const v = vigenteDe(eventosTrat);
+  const partes = [];
+  if(ini){ const sem = Math.floor(diasDesde(ini.fecha) / 7); partes.push(`Inicio: <b>${aFechaLocalP(ini.fecha).toLocaleDateString('es-AR')}</b> (hace ${sem} ${sem === 1 ? 'semana' : 'semanas'})`); }
+  else partes.push('<span style="color:var(--coral);">Falta cargar el inicio del tratamiento: sin esa fecha no se puede analizar la progresión.</span>');
+  if(v && v.suspendido) partes.push('Actual: <b>suspendido</b>');
+  else if(v) partes.push(`Actual: <b>${escP(v.medicamento)}</b>${v.dosis ? ' · ' + escP(v.dosis) : ''}`);
+  document.getElementById('resumenTratamiento').innerHTML = partes.join(' · ');
+  const cont = document.getElementById('listaTratamiento');
+  cont.innerHTML = eventosTrat.length ? eventosTrat.map(e => `<div class="trat-fila"><div>
+      <div class="trat-fecha">${aFechaLocalP(e.fecha).toLocaleDateString('es-AR', { day:'2-digit', month:'short', year:'numeric' })} · ${ETIQ_TRAT[e.tipo] || e.tipo}</div>
+      ${e.medicamento || e.dosis ? `<div>${escP(e.medicamento || '')}${e.dosis ? ' · ' + escP(e.dosis) : ''}</div>` : ''}
+      ${e.nota ? `<div class="obj-act-lista-txt">${escP(e.nota)}</div>` : ''}</div>
+      <button type="button" class="btn-quitar-obj" data-trat-del="${e.id}">Quitar</button></div>`).join('')
+    : '<div class="vacio" style="padding:14px 0;">Todavía no hay eventos cargados.</div>';
+  cont.querySelectorAll('[data-trat-del]').forEach(b => b.addEventListener('click', async ()=>{
+    if(!confirm('¿Quitar este evento?')) return;
+    const { error } = await sb.from('appdipo_tratamiento_eventos').delete().eq('id', b.dataset.tratDel);
+    if(error){ alert('No se pudo quitar: ' + error.message); return; }
+    eventosTrat = eventosTrat.filter(e => String(e.id) !== String(b.dataset.tratDel));
+    renderTratamiento();
+  }));
+}
+document.getElementById('btnMostrarFormTrat').addEventListener('click', ()=>{
+  document.getElementById('inFechaTrat').value = fechaISOProf(new Date());
+  ['inMedTrat', 'inDosisTrat', 'inNotaTrat'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('selTipoTrat').value = eventosTrat.some(e => e.tipo === 'inicio') ? 'cambio_dosis' : 'inicio';
+  document.getElementById('formTrat').style.display = 'block';
+});
+document.getElementById('btnCancelarTrat').addEventListener('click', ()=>{ document.getElementById('formTrat').style.display = 'none'; });
+document.getElementById('btnGuardarTrat').addEventListener('click', async ()=>{
+  if(!pacienteSeleccionado) return;
+  const tipo = document.getElementById('selTipoTrat').value;
+  const fecha = document.getElementById('inFechaTrat').value;
+  const medicamento = document.getElementById('inMedTrat').value.trim();
+  const dosis = document.getElementById('inDosisTrat').value.trim();
+  const nota = document.getElementById('inNotaTrat').value.trim();
+  if(!fecha){ alert('Elegí la fecha del evento.'); return; }
+  if(['inicio', 'cambio_dosis', 'cambio_medicacion'].includes(tipo) && !medicamento){ alert('Indicá el medicamento.'); return; }
+  if(['inicio', 'cambio_dosis'].includes(tipo) && !dosis){ alert('Indicá la dosis.'); return; }
+  const btn = document.getElementById('btnGuardarTrat');
+  btn.disabled = true;
+  const { error } = await sb.from('appdipo_tratamiento_eventos').insert({
+    dni: pacienteSeleccionado.dni, fecha, tipo, medicamento: medicamento || null, dosis: dosis || null, nota: nota || null,
+    creado_por: usuarioActual ? usuarioActual.email : null
+  });
+  btn.disabled = false;
+  if(error){ console.error(error); alert('No se pudo guardar: ' + error.message); return; }
+  cargarTratamientoProf(pacienteSeleccionado.dni);
+});
+
+// ═══ CHECK-INS SEMANALES + ALERTA ═══
+const ETIQ_EFECTO = { nauseas:'Náuseas', vomitos:'Vómitos', constipacion:'Constipación', diarrea:'Diarrea', reflujo:'Reflujo/acidez', dolor_abdominal:'Dolor abdominal', mareos:'Mareos', cansancio:'Cansancio', cefalea:'Cefalea', caida_pelo:'Caída de pelo' };
+const ETIQ_INT = { 1:'leve', 2:'moderado', 3:'intenso' };
+const ETIQ_ADH = { completa:'Completa', parcial:'Parcial', no:'No', no_corresponde:'—' };
+async function cargarCheckinsProf(dni){
+  const cont = document.getElementById('checkinsPaciente');
+  const banner = document.getElementById('bannerAlertaCk');
+  banner.style.display = 'none';
+  cont.innerHTML = '<div class="vacio" style="padding:14px 0;">Cargando...</div>';
+  const { data, error } = await sb.from('appdipo_checkins').select('*').eq('dni', dni).order('semana_inicio', { ascending:false }).limit(12);
+  if(error){ console.warn('[checkins]', error.message); cont.innerHTML = '<div class="obj-act-lista-txt">No se pudo cargar (¿corriste mejoras_v4.sql?).</div>'; return; }
+  if(!data || !data.length){ cont.innerHTML = '<div class="vacio" style="padding:14px 0;">El paciente todavía no hizo ningún check-in.</div>'; return; }
+  const efTxt = c => (c.efectos && c.efectos.length) ? c.efectos.map(k => ETIQ_EFECTO[k] || k).join(', ') + (c.efectos_intensidad ? ` (${ETIQ_INT[c.efectos_intensidad]})` : '') : 'Ninguna';
+  const u = data[0];
+  if(u.alerta && diasDesde(u.semana_inicio) <= 21){
+    banner.innerHTML = `<b>⚠ Para revisar:</b> en el check-in de la semana del ${aFechaLocalP(u.semana_inicio).toLocaleDateString('es-AR', { day:'2-digit', month:'2-digit' })} refirió <b>${escP(efTxt(u))}</b>.${u.comentario ? '<br>Comentario: “' + escP(u.comentario) + '”' : ''}`;
+    banner.style.display = 'block';
+  }
+  cont.innerHTML = `<div style="overflow-x:auto;"><table class="evolucion"><thead><tr><th>Semana</th><th>Hambre</th><th>Saciedad</th><th>Antojos</th><th>Molestias</th><th>Medicación</th><th>Comentario</th></tr></thead><tbody>` +
+    data.map(c => `<tr class="${c.alerta ? 'fila-alerta' : ''}"><td>${aFechaLocalP(c.semana_inicio).toLocaleDateString('es-AR', { day:'2-digit', month:'2-digit' })}${c.alerta ? ' ⚠' : ''}</td><td>${c.hambre ?? '—'}</td><td>${c.saciedad ?? '—'}</td><td>${c.antojos ?? '—'}</td><td>${escP(efTxt(c))}</td><td>${ETIQ_ADH[c.adherencia_med] || '—'}</td><td>${escP(c.comentario || '—')}</td></tr>`).join('') +
+    `</tbody></table></div><div class="obj-act-lista-txt" style="margin-top:8px;">Hambre, saciedad y antojos: 0 a 10. ⚠ = molestia moderada o intensa, vómitos o dolor abdominal.</div>`;
+}
+
+// ═══ CONSENTIMIENTO (estado en la ficha) ═══
+async function cargarConsentProf(dni){
+  const el = document.getElementById('fichaConsent');
+  el.textContent = '';
+  const { data, error } = await sb.from('appdipo_consentimientos').select('*').eq('dni', dni).order('created_at', { ascending:false }).limit(1);
+  if(error) return;
+  const c = data && data[0];
+  el.textContent = !c ? 'Investigación: sin responder' : `Investigación: ${c.acepta_investigacion ? 'acepta' : 'no acepta'} (${new Date(c.created_at).toLocaleDateString('es-AR')})`;
+}
+
+// ═══ EXPORTACIÓN PARA INVESTIGACIÓN ═══
+const VARIABLES_EXPORT = [
+  ['codigo_estudio', 'Código anónimo del paciente (no es el DNI)'],
+  ['consentimiento_version', 'Versión del consentimiento aceptado'],
+  ['sexo', 'Sexo cargado por el paciente'],
+  ['edad', 'Edad cargada por el paciente (años)'],
+  ['altura_cm', 'Altura (cm)'],
+  ['semana_inicio', 'Lunes de la semana (AAAA-MM-DD)'],
+  ['semanas_desde_inicio_tto', 'Semanas desde el evento "inicio del tratamiento" (vacío si no está cargado; puede ser negativo)'],
+  ['tratamiento_vigente', 'Medicamento y dosis vigentes al final de esa semana, según la línea de tiempo ("suspendido" si corresponde)'],
+  ['peso_kg', 'Último peso cargado en la semana (kg)'],
+  ['imc', 'IMC calculado con el último peso de la semana y la altura (kg/m2)'],
+  ['cintura_cm', 'Última cintura cargada en la semana (cm)'],
+  ['animo_prom', 'Promedio del ánimo de la semana (1 = Terrible, 7 = Encantado/a)'],
+  ['n_animo', 'Cantidad de registros de ánimo en la semana'],
+  ['dias_habitos', 'Días de la semana (0 a 7) con hábitos cargados'],
+  ['pct_grupos_alimentarios', 'Promedio, entre los días cargados, del % de grupos alimentarios que alcanzaron su objetivo diario (0 a 100)'],
+  ['min_actividad', 'Minutos totales de actividad física cargados en la semana'],
+  ['sueno_hs_prom', 'Promedio de horas de sueño de los días cargados'],
+  ['pasos_prom', 'Promedio de pasos diarios de los días cargados'],
+  ['pantalla_hs_prom', 'Promedio de horas de pantalla de los días cargados'],
+  ['n_cargas', 'Cantidad de cargas de la semana (registros + días de hábitos)'],
+  ['pct_cargas_mismo_dia', '% de esas cargas hechas el mismo día al que corresponden (puntualidad de registro)'],
+  ['hambre', 'Check-in: hambre de la semana (0 a 10)'],
+  ['saciedad', 'Check-in: saciedad con las comidas (0 = nunca satisfecho/a, 10 = muy satisfecho/a)'],
+  ['antojos', 'Check-in: ganas de comer entre comidas (0 a 10)'],
+  ['efectos', 'Check-in: molestias referidas, separadas por "|" (vacío = ninguna o sin check-in)'],
+  ['efectos_intensidad', 'Check-in: intensidad de las molestias (1 leve, 2 moderada, 3 intensa)'],
+  ['adherencia_med', 'Check-in: medicación tomada o aplicada (completa, parcial, no, no_corresponde)'],
+  ['alerta_efectos', 'Check-in: 1 si hubo molestia moderada o intensa, vómitos o dolor abdominal'],
+  ['n_metas', 'Cantidad de metas semanales elegidas'],
+  ['n_metas_cumplidas', 'Cantidad de metas semanales cumplidas'],
+];
+async function traerTodo(tabla){
+  const out = [];
+  for(let desde = 0; ; desde += 1000){
+    const { data, error } = await sb.from(tabla).select('*').order('created_at', { ascending:true }).order('id', { ascending:true }).range(desde, desde + 999);
+    if(error) throw new Error(`${tabla}: ${error.message}`);
+    out.push(...(data || []));
+    if(!data || data.length < 1000) break;
+  }
+  return out;
+}
+const lunesDeStr = f => { const d = aFechaLocalP(f); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return fechaISOProf(d); };
+const sumDias = (f, n) => { const d = aFechaLocalP(f); d.setDate(d.getDate() + n); return fechaISOProf(d); };
+const redond = (n, d = 2) => n == null ? null : Math.round(n * 10 ** d) / 10 ** d;
+const agruparPor = (arr, k) => arr.reduce((m, x) => ((m[x[k]] = m[x[k]] || []).push(x), m), {});
+
+function construirFilasExport(pacs, cons, regs, habs, chks, metas, evs){
+  const ultCons = {};
+  cons.forEach(c => { ultCons[c.dni] = c; });                       // vienen ordenados por fecha: queda el último
+  const aceptan = pacs.filter(p => ultCons[p.dni] && ultCons[p.dni].acepta_investigacion);
+  const R = agruparPor(regs, 'dni'), H = agruparPor(habs, 'dni'), K = agruparPor(chks, 'dni'), M = agruparPor(metas, 'dni'), E = agruparPor(evs, 'dni');
+  const hoySem = lunesDeStr(fechaISOProf(new Date()));
+  const filas = [];
+  aceptan.forEach(p=>{
+    const rP = R[p.dni] || [], hP = H[p.dni] || [], kP = K[p.dni] || [], mP = M[p.dni] || [], eP = E[p.dni] || [];
+    const semanas = [...rP.map(r => lunesDeStr(r.fecha)), ...hP.map(h => lunesDeStr(h.fecha)), ...kP.map(c => c.semana_inicio), ...mP.map(m => m.semana_inicio)].sort();
+    if(!semanas.length) return;
+    const ini = eP.filter(e => e.tipo === 'inicio').map(e => e.fecha).sort()[0] || null;
+    const alt = p.altura_cm != null ? Number(p.altura_cm) : null;
+    for(let w = semanas[0]; w <= hoySem; w = sumDias(w, 7)){
+      const fin = sumDias(w, 6);
+      const rW = rP.filter(r => r.fecha >= w && r.fecha <= fin).sort((a, b) => (a.fecha < b.fecha ? -1 : 1));
+      const hW = hP.filter(h => h.fecha >= w && h.fecha <= fin);
+      const ult = campo => { const x = rW.filter(r => r[campo] != null).pop(); return x ? Number(x[campo]) : null; };
+      const peso = ult('peso_kg'), cint = ult('cintura_cm');
+      const dash = hW.filter(h => h.alimentacion_dash_json && Object.keys(h.alimentacion_dash_json).length);
+      const fracs = dash.map(h => CATALOGO_DASH_OBJ.filter(cat => (h.alimentacion_dash_json[cat.key] || 0) >= obtenerObjetivoDashProf(p, cat)).length / CATALOGO_DASH_OBJ.length);
+      const minAct = hW.reduce((a, h) => a + Object.values(h.actividad_json || {}).reduce((b, arr) => b + (Array.isArray(arr) ? arr.reduce((c, e) => c + (e.minutos || 0), 0) : 0), 0), 0);
+      const cargas = [...rW, ...hW];
+      const mismoDia = cargas.filter(x => x.created_at && fechaISOProf(new Date(x.created_at)) === x.fecha).length;
+      const ck = kP.find(c => c.semana_inicio === w);
+      const mW = mP.filter(m => m.semana_inicio === w);
+      const v = vigenteDe(eP, fin);
+      filas.push({
+        codigo_estudio: p.codigo_estudio, consentimiento_version: ultCons[p.dni].version, sexo: p.sexo || null, edad: p.edad ?? null, altura_cm: alt,
+        semana_inicio: w,
+        semanas_desde_inicio_tto: ini ? Math.floor((aFechaLocalP(w) - aFechaLocalP(ini)) / (7 * 86400000)) : null,
+        tratamiento_vigente: v ? (v.suspendido ? 'suspendido' : `${v.medicamento}${v.dosis ? ' ' + v.dosis : ''}`) : null,
+        peso_kg: peso, imc: (peso != null && alt) ? redond(peso / ((alt / 100) ** 2), 1) : null, cintura_cm: cint,
+        animo_prom: redond(promedio(rW.map(r => r.animo))), n_animo: rW.filter(r => r.animo != null).length,
+        dias_habitos: new Set(hW.map(h => h.fecha)).size,
+        pct_grupos_alimentarios: fracs.length ? redond(fracs.reduce((a, b) => a + b, 0) / fracs.length * 100, 0) : null,
+        min_actividad: hW.length ? minAct : null,
+        sueno_hs_prom: redond(promedio(hW.map(h => h.sueno_horas))), pasos_prom: redond(promedio(hW.map(h => h.pasos)), 0), pantalla_hs_prom: redond(promedio(hW.map(h => h.pantalla_horas))),
+        n_cargas: cargas.length, pct_cargas_mismo_dia: cargas.length ? redond(mismoDia / cargas.length * 100, 0) : null,
+        hambre: ck ? ck.hambre : null, saciedad: ck ? ck.saciedad : null, antojos: ck ? ck.antojos : null,
+        efectos: ck && ck.efectos ? ck.efectos.join('|') : null, efectos_intensidad: ck ? ck.efectos_intensidad : null,
+        adherencia_med: ck ? ck.adherencia_med : null, alerta_efectos: ck ? (ck.alerta ? 1 : 0) : null,
+        n_metas: mW.length, n_metas_cumplidas: mW.filter(m => m.cumplida === true).length
+      });
+    }
+  });
+  return { filas, nAceptan: aceptan.length, nTotal: pacs.length };
+}
+function aCSV(filas, columnas, modo){
+  const sep = modo === 'excel' ? ';' : ',';
+  const cel = x => {
+    if(x == null) return '';
+    let t = typeof x === 'number' ? String(x) : String(x);
+    if(modo === 'excel' && typeof x === 'number') t = t.replace('.', ',');
+    return /[";,\n\r]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+  };
+  return '﻿' + [columnas.join(sep), ...filas.map(f => columnas.map(c => cel(f[c])).join(sep))].join('\r\n');
+}
+function descargarArchivo(nombre, contenido){
+  const blob = new Blob([contenido], { type:'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = nombre;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+async function exportarDatos(modo){
+  const msg = document.getElementById('exportMsg');
+  const botones = ['btnExpComa', 'btnExpExcel'].map(id => document.getElementById(id));
+  botones.forEach(b => b.disabled = true);
+  msg.style.display = 'block'; msg.style.color = 'var(--texto-suave)'; msg.textContent = 'Preparando datos...';
+  try{
+    const [pacs, cons, regs, habs, chks, metas, evs] = await Promise.all(
+      ['appdipo_pacientes', 'appdipo_consentimientos', 'appdipo_registros', 'appdipo_habitos', 'appdipo_checkins', 'appdipo_metas', 'appdipo_tratamiento_eventos'].map(traerTodo));
+    const { filas, nAceptan, nTotal } = construirFilasExport(pacs, cons, regs, habs, chks, metas, evs);
+    if(!filas.length){
+      msg.style.color = 'var(--coral)';
+      msg.textContent = nAceptan ? 'Los pacientes que aceptaron todavía no tienen datos cargados.' : `Ningún paciente aceptó todavía (${nTotal} en total). No hay datos para exportar.`;
+      return;
+    }
+    descargarArchivo(`appdipo_datos_${fechaISOProf(new Date())}.csv`, aCSV(filas, VARIABLES_EXPORT.map(v => v[0]), modo));
+    msg.textContent = `Listo: ${nAceptan} de ${nTotal} pacientes aceptaron el uso de sus datos · ${filas.length} filas (paciente-semana).`;
+  }catch(e){
+    console.error(e);
+    msg.style.color = 'var(--coral)';
+    msg.textContent = 'No se pudo exportar: ' + e.message + ' (¿corriste mejoras_v4.sql?)';
+  }finally{
+    botones.forEach(b => b.disabled = false);
+  }
+}
+document.getElementById('btnExpComa').addEventListener('click', () => exportarDatos('coma'));
+document.getElementById('btnExpExcel').addEventListener('click', () => exportarDatos('excel'));
+document.getElementById('btnDiccionario').addEventListener('click', () => {
+  descargarArchivo('appdipo_diccionario_variables.csv', aCSV(VARIABLES_EXPORT.map(([variable, descripcion]) => ({ variable, descripcion })), ['variable', 'descripcion'], 'coma'));
+});
 
 // ═══ HABILITAR / RESTABLECER ACCESO ═══
 document.getElementById('btnHabilitarAcceso').addEventListener('click', habilitarAcceso);
