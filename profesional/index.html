@@ -318,6 +318,25 @@
   .btn-quitar-obj{background:none; border:1px solid var(--coral); color:var(--coral); padding:5px 10px; border-radius:7px; font-size:0.75rem; font-weight:600; cursor:pointer; flex-shrink:0;}
   .btn-cancelar-obj{background:none; border:none; color:var(--texto-suave); font-size:0.82rem; cursor:pointer; margin-left:12px;}
 
+  /* ---------- SEGUIMIENTO: FILTROS, TURNO, DEVOLUCIÓN, METAS ---------- */
+  .filtros{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;}
+  .filtro{border:1.5px solid var(--gris); background:var(--blanco); border-radius:20px; padding:8px 14px; font-family:inherit; font-size:0.82rem; font-weight:600; color:var(--texto-suave); cursor:pointer;}
+  .filtro.sel{background:#E6F1FA; border-color:var(--azul); color:var(--azul);}
+  .filtro.alerta.sel{background:#FCEBEA; border-color:var(--coral); color:var(--coral);}
+  .paciente-card .lado{display:flex; flex-direction:column; align-items:flex-end; gap:6px;}
+  .chip-turno{font-size:0.7rem; font-weight:600; color:var(--azul); background:#E6F1FA; padding:3px 9px; border-radius:20px;}
+  .plantillas{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;}
+  .plantilla{border:1.5px solid var(--gris); background:var(--fondo); border-radius:20px; padding:7px 12px; font-family:inherit; font-size:0.78rem; font-weight:600; color:var(--texto); cursor:pointer;}
+  .plantilla:hover{border-color:var(--azul); color:var(--azul);}
+  .devo-hist{margin-top:16px; border-top:1px solid #F0F0F0; padding-top:10px;}
+  .devo-hist-item{padding:9px 2px; border-bottom:1px solid #F0F0F0; font-size:0.84rem;}
+  .devo-hist-item:last-child{border-bottom:none;}
+  .devo-hist-item .meta{font-size:0.72rem; color:var(--texto-suave); margin-bottom:3px; display:flex; justify-content:space-between;}
+  .leido{color:#1F9D6D; font-weight:600;} .sin-leer{color:var(--coral); font-weight:600;}
+  .meta-sem{font-size:0.78rem; font-weight:700; color:var(--azul); margin:12px 0 4px;}
+  .meta-sem:first-child{margin-top:0;}
+  .meta-fila{display:flex; justify-content:space-between; gap:10px; padding:6px 2px; font-size:0.85rem;}
+
   /* ---------- RESUMEN PARA HISTORIA CLÍNICA ---------- */
   .hc-fechas{display:flex; gap:12px; margin-bottom:2px;}
   .hc-fechas .campo{flex:1;}
@@ -418,6 +437,11 @@
       <div class="obj-ali-guardado" id="tipGuardadoMsg">✓ Tip guardado.</div>
     </div>
 
+    <div class="filtros" id="filtrosLista">
+      <button type="button" class="filtro sel" data-filtro="todos">Todos</button>
+      <button type="button" class="filtro alerta" data-filtro="inactivos">Sin cargar hace 3+ días</button>
+      <button type="button" class="filtro" data-filtro="turnos">Turno en los próximos 7 días</button>
+    </div>
     <input type="text" class="buscador" id="buscador" placeholder="Buscar por nombre o DNI...">
     <div class="lista-pacientes" id="listaPacientes">
       <div class="vacio">Cargando pacientes...</div>
@@ -457,6 +481,35 @@
           <div class="label">ÚLTIMA CARGA</div>
         </div>
       </div>
+    </div>
+
+    <div class="card">
+      <h3>📅 Próximo turno</h3>
+      <p style="font-size:0.82rem;color:var(--texto-suave);margin:0 0 14px;">El paciente lo ve en el inicio de la app, con los días que faltan.</p>
+      <div class="campo">
+        <label for="inTurno">Fecha y hora</label>
+        <input type="datetime-local" id="inTurno">
+      </div>
+      <button class="btn btn-primary" id="btnGuardarTurno" style="width:auto;padding:10px 22px;">💾 Guardar turno</button>
+      <button class="btn-cancelar-obj" id="btnQuitarTurno" type="button">Quitar turno</button>
+      <div class="obj-ali-guardado" id="turnoMsg">✓ Turno guardado.</div>
+    </div>
+
+    <div class="card">
+      <h3>💬 Devolución al paciente</h3>
+      <p style="font-size:0.82rem;color:var(--texto-suave);margin:0 0 14px;">El paciente la ve en el inicio de la app, marcada como nueva hasta que la lea. Tocá una plantilla para empezar y editala.</p>
+      <div class="plantillas" id="plantillasDevo"></div>
+      <div class="campo">
+        <textarea id="inDevolucion" rows="3" maxlength="600" placeholder="Escribí tu mensaje..."></textarea>
+      </div>
+      <button class="btn btn-primary" id="btnEnviarDevolucion" style="width:auto;padding:10px 22px;">📨 Enviar mensaje</button>
+      <div class="obj-ali-guardado" id="devoMsg">✓ Mensaje enviado.</div>
+      <div class="devo-hist" id="historialDevoluciones"></div>
+    </div>
+
+    <div class="card">
+      <h3>🎯 Metas semanales del paciente</h3>
+      <div id="metasPaciente"><div class="vacio">Cargando...</div></div>
     </div>
 
     <div class="card">
@@ -834,25 +887,29 @@ async function cargarPacientes(){
 
   // Para cada paciente, buscamos su último registro (fecha) para mostrar alerta si hace mucho no carga
   const conUltimaFecha = await Promise.all((data || []).map(async p=>{
-    const { data: ultimo } = await sb
-      .from('appdipo_registros')
-      .select('fecha')
-      .eq('dni', p.dni)
-      .order('fecha', { ascending: false })
-      .limit(1)
-      .maybeSingle();
-    return { ...p, ultima_carga: ultimo ? ultimo.fecha : null };
+    const [{ data: ultimoReg }, { data: ultimoHab }] = await Promise.all([
+      sb.from('appdipo_registros').select('fecha').eq('dni', p.dni).order('fecha', { ascending: false }).limit(1).maybeSingle(),
+      sb.from('appdipo_habitos').select('fecha').eq('dni', p.dni).order('fecha', { ascending: false }).limit(1).maybeSingle()
+    ]);
+    const fechas = [ultimoReg && ultimoReg.fecha, ultimoHab && ultimoHab.fecha].filter(Boolean).sort();
+    return { ...p, ultima_carga: fechas.length ? fechas[fechas.length - 1] : null };
   }));
 
   pacientesCache = conUltimaFecha;
-  renderizarLista(pacientesCache);
+  aplicarFiltros();
 }
 
+function aFechaLocalP(str){            // 'YYYY-MM-DD' → fecha local (sin desfase de UTC)
+  const [y, m, d] = String(str).slice(0, 10).split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
 function diasDesde(fechaStr){
   if(!fechaStr) return null;
-  const dias = Math.floor((Date.now() - new Date(fechaStr).getTime()) / 86400000);
-  return dias;
+  const hoy = new Date();
+  const h0 = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+  return Math.round((h0 - aFechaLocalP(fechaStr)) / 86400000);
 }
+const escP = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function renderizarLista(lista){
   const cont = document.getElementById('listaPacientes');
@@ -866,15 +923,18 @@ function renderizarLista(lista){
     const dias = diasDesde(p.ultima_carga);
     let badge;
     if(dias === null) badge = '<span class="badge sin-datos">Sin registros</span>';
-    else if(dias <= 7) badge = `<span class="badge ok">Hace ${dias === 0 ? 'hoy' : dias + ' días'}</span>`;
+    else if(dias < 3) badge = `<span class="badge ok">Cargó ${dias === 0 ? 'hoy' : (dias === 1 ? 'ayer' : 'hace 2 días')}</span>`;
     else badge = `<span class="badge alerta">Hace ${dias} días</span>`;
+
+    const t = turnoDe(p);
+    const chipTurno = t ? `<span class="chip-turno">📅 ${t.toLocaleDateString('es-AR', { weekday:'short', day:'2-digit', month:'2-digit' })} ${t.toLocaleTimeString('es-AR', { hour:'2-digit', minute:'2-digit', hour12:false })}</span>` : '';
 
     return `<div class="paciente-card" data-dni="${p.dni}">
       <div>
-        <div class="nombre">${nombre}</div>
+        <div class="nombre">${escP(nombre)}</div>
         <div class="dni">DNI ${p.dni}</div>
       </div>
-      ${badge}
+      <div class="lado">${badge}${chipTurno}</div>
     </div>`;
   }).join('');
 
@@ -883,19 +943,38 @@ function renderizarLista(lista){
   });
 }
 
-document.getElementById('buscador').addEventListener('input', e=>{
-  const q = e.target.value.trim().toLowerCase();
-  const filtrada = pacientesCache.filter(p=>{
+// ═══ FILTROS DE SEGUIMIENTO ═══
+let filtroLista = 'todos';
+function turnoDe(p){
+  if(!p || !p.proximo_turno) return null;
+  const t = new Date(p.proximo_turno);
+  return (isNaN(t) || t.getTime() < Date.now() - 3600000) ? null : t;
+}
+const esInactivo = p => { const d = diasDesde(p.ultima_carga); return d === null || d >= 3; };
+const turnoProximo = p => { const t = turnoDe(p); return !!t && (t.getTime() - Date.now()) <= 7 * 86400000; };
+
+function aplicarFiltros(){
+  const q = document.getElementById('buscador').value.trim().toLowerCase();
+  let lista = pacientesCache.filter(p=>{
     const nombre = p.pacientes ? `${p.pacientes.nombre || ''} ${p.pacientes.apellido || ''}`.toLowerCase() : '';
     return nombre.includes(q) || p.dni.includes(q);
   });
-  renderizarLista(filtrada);
-});
+  if(filtroLista === 'inactivos') lista = lista.filter(esInactivo);
+  if(filtroLista === 'turnos') lista = lista.filter(turnoProximo).sort((a, b) => turnoDe(a) - turnoDe(b));
+  const nIn = pacientesCache.filter(esInactivo).length, nTu = pacientesCache.filter(turnoProximo).length;
+  document.querySelector('[data-filtro="inactivos"]').textContent = `Sin cargar hace 3+ días (${nIn})`;
+  document.querySelector('[data-filtro="turnos"]').textContent = `Turno en los próximos 7 días (${nTu})`;
+  document.querySelectorAll('.filtro').forEach(b => b.classList.toggle('sel', b.dataset.filtro === filtroLista));
+  renderizarLista(lista);
+}
+document.getElementById('buscador').addEventListener('input', aplicarFiltros);
+document.querySelectorAll('.filtro').forEach(b=> b.addEventListener('click', ()=>{ filtroLista = b.dataset.filtro; aplicarFiltros(); }));
 
 // ═══ FICHA DE PACIENTE ═══
 document.getElementById('btnVolver').addEventListener('click', ()=>{
   vistaFicha.style.display = 'none';
   vistaApp.style.display = 'block';
+  aplicarFiltros();
 });
 
 async function abrirFicha(dni){
@@ -923,6 +1002,12 @@ async function abrirFicha(dni){
 
   document.querySelectorAll('.acordeon-item').forEach(item => item.classList.remove('abierto'));
   SECCIONES_INFO_PROF.forEach(s => limpiarFormContenido(s, true));
+
+  renderTurnoFicha();
+  document.getElementById('inDevolucion').value = '';
+  renderPlantillas();
+  cargarDevolucionesProf(dni);
+  cargarMetasProf(dni);
 
   const { data: registros, error } = await sb
     .from('appdipo_registros')
@@ -1407,6 +1492,102 @@ function sugerirCalcio(){
   ayuda.textContent = `≈ ${mg} mg/día (referencia OMS) → ${porciones} porciones sugeridas. Podés ajustarlo antes de guardar.`;
 }
 
+// ═══ PRÓXIMO TURNO ═══
+function aInputLocal(d){
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function renderTurnoFicha(){
+  document.getElementById('turnoMsg').style.display = 'none';
+  const t = pacienteSeleccionado && pacienteSeleccionado.proximo_turno ? new Date(pacienteSeleccionado.proximo_turno) : null;
+  document.getElementById('inTurno').value = t && !isNaN(t) ? aInputLocal(t) : '';
+}
+async function guardarTurno(valor){
+  if(!pacienteSeleccionado) return;
+  const iso = valor ? new Date(valor).toISOString() : null;
+  const { error } = await sb.from('appdipo_pacientes').update({ proximo_turno: iso }).eq('dni', pacienteSeleccionado.dni);
+  if(error){ console.error(error); alert('No se pudo guardar el turno: ' + error.message); return; }
+  pacienteSeleccionado.proximo_turno = iso;
+  const enCache = pacientesCache.find(p => p.dni === pacienteSeleccionado.dni);
+  if(enCache) enCache.proximo_turno = iso;
+  const msg = document.getElementById('turnoMsg');
+  msg.textContent = iso ? '✓ Turno guardado.' : '✓ Turno quitado.';
+  msg.style.display = 'block';
+  setTimeout(()=>{ msg.style.display = 'none'; }, 4000);
+}
+document.getElementById('btnGuardarTurno').addEventListener('click', ()=>{
+  const v = document.getElementById('inTurno').value;
+  if(!v){ alert('Elegí fecha y hora del turno.'); return; }
+  guardarTurno(v);
+});
+document.getElementById('btnQuitarTurno').addEventListener('click', ()=>{
+  document.getElementById('inTurno').value = '';
+  guardarTurno(null);
+});
+
+// ═══ DEVOLUCIÓN AL PACIENTE ═══
+const PLANTILLAS_DEVOLUCION = [
+  { t:'Muy buena semana',  m:'¡Muy buena semana, {nombre}! Se nota el esfuerzo. Seguí así.' },
+  { t:'Retomar',           m:'{nombre}, te noto con menos registros estos días. No pasa nada: retomá con lo de hoy y, si querés, lo charlamos.' },
+  { t:'Constancia',        m:'¡Felicitaciones por tu constancia, {nombre}! Cada registro me ayuda a acompañarte mejor.' },
+  { t:'Alimentación',      m:'Vi que venís cumpliendo tus objetivos de alimentación. ¡Excelente, {nombre}!' },
+  { t:'Antes del turno',   m:'{nombre}, se acerca tu turno. Si tenés dudas o algo que quieras contarme, anotalo para charlarlo.' },
+];
+function primerNombre(){
+  const n = pacienteSeleccionado && pacienteSeleccionado.pacientes ? (pacienteSeleccionado.pacientes.nombre || '') : '';
+  const w = n.trim().split(/\s+/)[0] || '';
+  return w ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : 'Hola';
+}
+function renderPlantillas(){
+  const cont = document.getElementById('plantillasDevo');
+  cont.innerHTML = PLANTILLAS_DEVOLUCION.map((p, i) => `<button type="button" class="plantilla" data-i="${i}">${p.t}</button>`).join('');
+  cont.querySelectorAll('.plantilla').forEach(b => b.addEventListener('click', ()=>{
+    document.getElementById('inDevolucion').value = PLANTILLAS_DEVOLUCION[b.dataset.i].m.replace(/\{nombre\}/g, primerNombre());
+    document.getElementById('inDevolucion').focus();
+  }));
+}
+async function cargarDevolucionesProf(dni){
+  const cont = document.getElementById('historialDevoluciones');
+  cont.innerHTML = '';
+  const { data, error } = await sb.from('appdipo_devoluciones').select('*').eq('dni', dni).order('created_at', { ascending:false }).limit(5);
+  if(error){ console.warn('[devoluciones]', error.message); cont.innerHTML = '<div class="obj-act-lista-txt">No se pudo cargar el historial (¿corriste mejoras_v3.sql?).</div>'; return; }
+  if(!data || !data.length){ cont.innerHTML = '<div class="obj-act-lista-txt">Todavía no le enviaste mensajes.</div>'; return; }
+  cont.innerHTML = '<div class="obj-act-lista-txt" style="margin-bottom:6px;">Últimos mensajes enviados</div>' + data.map(d => `<div class="devo-hist-item">
+    <div class="meta"><span>${new Date(d.created_at).toLocaleDateString('es-AR', { day:'2-digit', month:'short' })}</span><span class="${d.leido_at ? 'leido' : 'sin-leer'}">${d.leido_at ? '✓ Leído' : 'Sin leer'}</span></div>
+    ${escP(d.mensaje)}</div>`).join('');
+}
+document.getElementById('btnEnviarDevolucion').addEventListener('click', async ()=>{
+  if(!pacienteSeleccionado) return;
+  const area = document.getElementById('inDevolucion');
+  const mensaje = area.value.trim();
+  if(!mensaje){ alert('Escribí el mensaje antes de enviarlo.'); return; }
+  const btn = document.getElementById('btnEnviarDevolucion');
+  btn.disabled = true; btn.textContent = 'Enviando...';
+  const { error } = await sb.from('appdipo_devoluciones').insert({ dni: pacienteSeleccionado.dni, mensaje, creado_por: usuarioActual ? usuarioActual.email : null });
+  btn.disabled = false; btn.textContent = '📨 Enviar mensaje';
+  if(error){ console.error(error); alert('No se pudo enviar: ' + error.message); return; }
+  area.value = '';
+  const msg = document.getElementById('devoMsg');
+  msg.style.display = 'block';
+  setTimeout(()=>{ msg.style.display = 'none'; }, 4000);
+  cargarDevolucionesProf(pacienteSeleccionado.dni);
+});
+
+// ═══ METAS SEMANALES (solo lectura) ═══
+async function cargarMetasProf(dni){
+  const cont = document.getElementById('metasPaciente');
+  cont.innerHTML = '<div class="vacio" style="padding:16px 0;">Cargando...</div>';
+  const { data, error } = await sb.from('appdipo_metas').select('*').eq('dni', dni).order('semana_inicio', { ascending:false }).limit(24);
+  if(error){ console.warn('[metas]', error.message); cont.innerHTML = '<div class="obj-act-lista-txt">No se pudieron cargar las metas (¿corriste mejoras_v3.sql?).</div>'; return; }
+  if(!data || !data.length){ cont.innerHTML = '<div class="vacio" style="padding:16px 0;">El paciente todavía no eligió metas.</div>'; return; }
+  const porSemana = {};
+  data.forEach(m => { (porSemana[m.semana_inicio] = porSemana[m.semana_inicio] || []).push(m); });
+  const total = data.filter(m => m.cumplida != null).length, ok = data.filter(m => m.cumplida === true).length;
+  cont.innerHTML = (total ? `<div class="obj-act-lista-txt" style="margin-bottom:8px;">Cumplidas: <b>${ok}</b> de ${total} respondidas</div>` : '') +
+    Object.keys(porSemana).sort().reverse().slice(0, 6).map(k => `<div class="meta-sem">Semana del ${aFechaLocalP(k).toLocaleDateString('es-AR', { day:'2-digit', month:'2-digit' })}</div>` +
+      porSemana[k].map(m => `<div class="meta-fila"><span>${escP(m.texto)}</span><span class="${m.cumplida === true ? 'leido' : ''}">${m.cumplida === true ? '✓ Cumplida' : (m.cumplida === false ? 'No cumplida' : 'Sin responder')}</span></div>`).join('')).join('');
+}
+
 // ═══ HABILITAR / RESTABLECER ACCESO ═══
 document.getElementById('btnHabilitarAcceso').addEventListener('click', habilitarAcceso);
 
@@ -1501,7 +1682,7 @@ function renderizarTabla(registros){
   }
 
   tbody.innerHTML = invertidos.map(r=>{
-    const fecha = new Date(r.fecha).toLocaleDateString('es-AR', { day:'2-digit', month:'short', year:'numeric' });
+    const fecha = aFechaLocalP(r.fecha).toLocaleDateString('es-AR', { day:'2-digit', month:'short', year:'numeric' });
     return `<tr>
       <td>${fecha}</td>
       <td>${r.peso_kg != null ? r.peso_kg + ' kg' : '—'}</td>
@@ -1531,7 +1712,7 @@ async function cargarHabitosRecientes(dni){
   const objetivosAct = (pacienteSeleccionado && pacienteSeleccionado.objetivos_actividad || []).filter(o => o && o.id);
 
   cont.innerHTML = data.map(h=>{
-    const fecha = new Date(h.fecha).toLocaleDateString('es-AR', { weekday:'short', day:'2-digit', month:'short' });
+    const fecha = aFechaLocalP(h.fecha).toLocaleDateString('es-AR', { weekday:'short', day:'2-digit', month:'short' });
     const dash = h.alimentacion_dash_json || {};
     const huevo = dash.huevo || 0;
 
