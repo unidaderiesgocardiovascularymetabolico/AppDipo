@@ -189,6 +189,19 @@
   .estado.ok{background:var(--verde-claro); color:var(--verde);}
   .estado.pendiente{background:var(--naranja-claro); color:var(--naranja);}
   .estado.neutro{background:#F0F1F3; color:var(--texto-suave);}
+
+  .med-grupo-tit{font-size:.78rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--texto-suave); margin:14px 0 8px;}
+  .med-item{border:1.5px solid var(--gris); border-radius:14px; padding:12px 14px; margin-bottom:8px; background:#fff;}
+  .med-nombre{font-weight:700; color:var(--azul); font-size:1rem;}
+  .med-det{font-size:.92rem; margin-top:2px;}
+  .med-desde{font-size:.8rem; color:var(--texto-suave); margin-top:4px;}
+  .comp-bloque{border:1.5px solid var(--gris); border-radius:16px; padding:14px; margin-bottom:12px; background:#fff;}
+  .comp-cab{display:flex; justify-content:space-between; align-items:baseline; gap:10px;}
+  .comp-nom{font-weight:700;}
+  .comp-val{font-size:1.7rem; font-weight:700; color:var(--azul);} .comp-val small{font-size:.9rem; margin-left:2px;}
+  .comp-dif{display:inline-block; font-size:.82rem; font-weight:600; margin-top:4px; padding:3px 10px; border-radius:999px; background:#F3F4F6; color:#4B5563;}
+  .comp-dif.bien{background:var(--verde-claro); color:#166B4A;}
+  .comp-ayuda{font-size:.84rem; color:var(--texto-suave); margin:6px 0 4px;}
   .menu-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;}
   .menu-grid .menu-grande{
     flex-direction:column; align-items:flex-start; gap:12px;
@@ -1065,6 +1078,16 @@
 
         <div class="menu-etiqueta">Mi seguimiento</div>
         <div class="menu-grid">
+        <button type="button" class="menu-grande" data-ir="medicacion">
+          <span class="menu-icono ic-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-35 12 12)"/><line x1="9.2" y1="8.6" x2="14.8" y2="15.4"/></svg></span>
+          <span class="menu-texto"><span class="menu-titulo">Mi medicación</span><span class="menu-sub">Lo que indicó mi médico/a</span><span class="estado neutro" id="estadoMedicacion">Cargando...</span></span>
+          <svg class="menu-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+        </button>
+        <button type="button" class="menu-grande" data-ir="composicion">
+          <span class="menu-icono ic-azul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 8v6M8 10l4-2 4 2M9 21l3-7 3 7"/></svg></span>
+          <span class="menu-texto"><span class="menu-titulo">Mi composición corporal</span><span class="menu-sub">Grasa, músculo y bioimpedancia</span><span class="estado neutro" id="estadoComposicion">Cargando...</span></span>
+          <svg class="menu-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+        </button>
         <button type="button" class="menu-grande" data-ir="medidas">
           <span class="menu-icono ic-azul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8.5" width="18" height="7" rx="1.5"/><path d="M7 8.5v3M11 8.5v2M15 8.5v3M19 8.5v2"/></svg></span>
           <span class="menu-texto"><span class="menu-titulo">Mis medidas</span><span class="menu-sub">Peso, medidas y foto</span></span>
@@ -1298,6 +1321,16 @@
             <div class="vacio">Cargando...</div>
           </div>
         </div>
+      </div>
+
+      <!-- ---- MI MEDICACIÓN (viene de la historia clínica, automática) ---- -->
+      <div class="panel" id="panel-medicacion">
+        <div class="card" id="cardMedicacion"><div class="vacio">Cargando...</div></div>
+      </div>
+
+      <!-- ---- MI COMPOSICIÓN CORPORAL (bioimpedancia, automática) ---- -->
+      <div class="panel" id="panel-composicion">
+        <div class="card" id="cardComposicion"><div class="vacio">Cargando...</div></div>
       </div>
 
       <!-- ---- MI META DE LA SEMANA ---- -->
@@ -1922,7 +1955,8 @@ const TITULOS_PANEL = {
   resumen:'Resumen de la semana', historial:'Mi evolución',
   informacion:'Información importante', ayuda:'Ayuda',
   metas:'Mi meta de la semana', mensajes:'Mensajes de mi médico/a',
-  checkin:'Cómo me fue esta semana'
+  checkin:'Cómo me fue esta semana',
+  medicacion:'Mi medicación', composicion:'Mi composición corporal'
 };
 // Pantallas que cuelgan de otra (el "Volver" lleva a la de arriba, no al inicio)
 const PADRE_PANEL = { 'info-detalle': 'Información' };
@@ -1949,6 +1983,8 @@ function mostrarPanel(nombre, titulo){
   if(nombre === 'historial'){ cargarProgreso(); cargarHistorial(); cargarAntropometriaClinica(); }
   if(nombre === 'metas') cargarMetas();
   if(nombre === 'checkin') cargarCheckin();
+  if(nombre === 'medicacion') cargarMedicacionPac();
+  if(nombre === 'composicion') cargarComposicion();
   if(nombre === 'mensajes') abrirMensajes();
   if(nombre === 'habitos') cargarPanelHabitos();
   if(nombre === 'resumen') cargarResumenSemanal();
@@ -2025,6 +2061,7 @@ async function actualizarEstadoInicio(){
     else setEstado('estadoConstancia', fechas.length ? 'Retomá esta semana' : 'Empezá hoy', 'neutro');
 
     renderRecordatorio(fechas);
+    actualizarEstadoClinico();
   }catch(e){
     console.error('[actualizarEstadoInicio]', e);
     setEstado('estadoAnimo', 'Tocá para abrir', 'neutro');
@@ -3072,6 +3109,118 @@ function _antCompletarCalculados(ant){
   });
 }
 
+
+// ═══ MI MEDICACIÓN y COMPOSICIÓN CORPORAL: datos que carga el consultorio (URCyM), por DNI ═══
+let medClinica = [];   // medicación activa de la HC
+let antClinica = null; // antropometría de la HC (paciente_tablas, tipo 'ant')
+
+async function traerMedClinica(){
+  if(!pacienteActual) return [];
+  const { data, error } = await sb.from('medicacion').select('grupo,farmaco,dosis,frecuencia,fecha_inicio')
+    .eq('dni_paciente', pacienteActual.dni).eq('activo', true).order('grupo');
+  if(error){ console.warn('[medicacion clínica]', error.message, '(si el consultorio ya la cargó y no aparece, falta correr mejoras_v5.sql)'); return []; }
+  medClinica = data || [];
+  return medClinica;
+}
+async function traerAntClinica(){
+  if(!pacienteActual) return null;
+  const { data, error } = await sb.from('paciente_tablas').select('datos')
+    .eq('dni_paciente', pacienteActual.dni).eq('tipo', 'ant').maybeSingle();
+  if(error){ console.warn('[antropometría clínica]', error.message); return null; }
+  let ant = null;
+  try { ant = data?.datos ? JSON.parse(data.datos) : null; } catch(e){ ant = null; }
+  if(!ant || !ant.columnas || !ant.filas) return null;
+  _antCompletarCalculados(ant);
+  antClinica = ant;
+  return ant;
+}
+const GRUPO_MED_TXT = { Antihipertensivo:'Presión arterial', 'Antidiabético':'Diabetes / glucosa', Antiobesidad:'Tratamiento de la obesidad',
+  Hipolipemiante:'Colesterol y grasas', Antiagregante:'Protección cardiovascular', Anticoagulante:'Anticoagulación', 'Antiarrítmico':'Ritmo cardíaco', Otro:'Otros', otros:'Otros' };
+
+async function cargarMedicacionPac(){
+  const cont = document.getElementById('cardMedicacion');
+  cont.innerHTML = '<div class="vacio">Cargando...</div>';
+  const meds = await traerMedClinica();
+  if(!meds.length){
+    cont.innerHTML = '<h3>💊 Mi medicación</h3><div class="vacio">Tu médico/a todavía no cargó tu medicación. Cuando lo haga, va a aparecer acá automáticamente.</div>';
+    return;
+  }
+  const grupos = {};
+  meds.forEach(m => { (grupos[m.grupo || 'Otro'] = grupos[m.grupo || 'Otro'] || []).push(m); });
+  const fIni = iso => iso ? aFechaLocal(iso).toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric'}) : '';
+  const html = Object.keys(grupos).map(g => `
+    <div class="med-grupo-tit">${escH(GRUPO_MED_TXT[g] || g)}</div>
+    ${grupos[g].map(m => `<div class="med-item">
+      <div class="med-nombre">${escH(m.farmaco)}</div>
+      <div class="med-det">${[m.dosis, m.frecuencia].filter(Boolean).map(escH).join(' · ') || 'Consultá la indicación con tu médico/a'}</div>
+      ${m.fecha_inicio ? `<div class="med-desde">Desde ${fIni(m.fecha_inicio)}</div>` : ''}
+    </div>`).join('')}`).join('');
+  cont.innerHTML = `<h3>💊 Mi medicación</h3>
+    <p class="campo-opcional-label" style="margin:0 0 10px;">Esta es la medicación que tu médico/a tiene registrada hoy. No cambies ni suspendas nada sin consultarle.</p>
+    ${html}`;
+  // línea de tiempo de cambios (si el profesional la cargó en AppDipo)
+  try{
+    const { data } = await sb.from('appdipo_tratamiento_eventos').select('*').eq('dni', pacienteActual.dni).order('fecha', { ascending:false }).limit(8);
+    if(data && data.length){
+      const ET = { inicio:'Inicio', cambio_dosis:'Cambio de dosis', cambio_medicacion:'Cambio de medicación', suspension:'Suspensión', otro:'Otro' };
+      cont.insertAdjacentHTML('beforeend', `<div class="med-grupo-tit" style="margin-top:18px;">Cambios en mi tratamiento</div>` +
+        data.map(e => `<div class="med-item"><div class="med-nombre">${escH(ET[e.tipo] || e.tipo)}${e.medicamento ? ' · ' + escH(e.medicamento) : ''}</div>
+        <div class="med-det">${[e.dosis].filter(Boolean).map(escH).join('')}</div><div class="med-desde">${fIni(e.fecha)}</div></div>`).join(''));
+    }
+  }catch(e){}
+}
+
+const COMP_ITEMS = [
+  { key:'PctGrasa',      nombre:'% de grasa',     unidad:'%', color:'#E25247', bajaEsBueno:true,  ayuda:'Lo ideal es que baje de a poco.' },
+  { key:'PctMusculo',    nombre:'% de músculo',   unidad:'%', color:'#4DBCBE', bajaEsBueno:false, ayuda:'Cuidar el músculo es parte del tratamiento.' },
+  { key:'GrasaVisceral', nombre:'Grasa visceral', unidad:'',  color:'#3089CA', bajaEsBueno:true,  ayuda:'Es la grasa que rodea los órganos; baja con el tratamiento.' }
+];
+function _antSerie(ant, key){
+  const out = [];
+  ant.columnas.forEach((f, ci) => { const v = _antGet(ant, key, ci); if(v != null && f) out.push({ f, v }); });
+  return out.sort((a, b) => a.f < b.f ? -1 : 1);
+}
+async function cargarComposicion(){
+  const cont = document.getElementById('cardComposicion');
+  cont.innerHTML = '<div class="vacio">Cargando...</div>';
+  const ant = await traerAntClinica();
+  const series = ant ? COMP_ITEMS.map(it => ({ it, pts: _antSerie(ant, it.key) })).filter(x => x.pts.length) : [];
+  if(!series.length){
+    cont.innerHTML = '<h3>⚖️ Mi composición corporal</h3><div class="vacio">Todavía no hay mediciones de bioimpedancia cargadas. Cuando tu médico/a las cargue, vas a verlas acá automáticamente.</div>';
+    return;
+  }
+  const ult = series.map(x => x.pts[x.pts.length - 1].f).sort().pop();
+  const bloques = series.map(({ it, pts }) => {
+    const a = pts[pts.length - 1], b = pts.length > 1 ? pts[pts.length - 2] : null;
+    let dif = '';
+    if(b){
+      const d = Math.round((a.v - b.v) * 10) / 10;
+      if(d === 0) dif = '<span class="comp-dif igual">Sin cambios desde la medición anterior</span>';
+      else { const bien = (d < 0) === it.bajaEsBueno; dif = `<span class="comp-dif ${bien ? 'bien' : 'neutro'}">${d > 0 ? '▲' : '▼'} ${fmt1(Math.abs(d))}${it.unidad} desde la medición anterior</span>`; }
+    }
+    return `<div class="comp-bloque">
+      <div class="comp-cab"><div class="comp-nom">${it.nombre}</div><div class="comp-val">${fmt1(a.v)}<small>${it.unidad}</small></div></div>
+      ${dif}<div class="comp-ayuda">${it.ayuda}</div>
+      ${graficoLinea(pts, it.color, it.unidad)}
+    </div>`;
+  }).join('');
+  cont.innerHTML = `<h3>⚖️ Mi composición corporal</h3>
+    <p class="campo-opcional-label" style="margin:0 0 12px;">Última medición: ${aFechaLocal(ult).toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric'})}. Son mediciones del consultorio; el número de la balanza no cuenta toda la historia: lo importante es la tendencia.</p>
+    ${bloques}`;
+}
+async function actualizarEstadoClinico(){
+  try{
+    const meds = await traerMedClinica();
+    setEstado('estadoMedicacion', meds.length ? `${meds.length} ${meds.length === 1 ? 'medicamento' : 'medicamentos'}` : 'Aún sin cargar', meds.length ? 'ok' : 'neutro');
+  }catch(e){ setEstado('estadoMedicacion', 'Tocá para abrir', 'neutro'); }
+  try{
+    const ant = await traerAntClinica();
+    const n = ant ? COMP_ITEMS.filter(it => _antSerie(ant, it.key).length).length : 0;
+    if(n){ const fs = COMP_ITEMS.flatMap(it => _antSerie(ant, it.key).map(p => p.f)).sort(); setEstado('estadoComposicion', 'Última: ' + aFechaLocal(fs[fs.length - 1]).toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit'}), 'ok'); }
+    else setEstado('estadoComposicion', 'Aún sin mediciones', 'neutro');
+  }catch(e){ setEstado('estadoComposicion', 'Tocá para abrir', 'neutro'); }
+}
+
 async function cargarAntropometriaClinica(){
   if(!pacienteActual) return;
   const cont = document.getElementById('listaAntropometriaClinica');
@@ -3539,7 +3688,8 @@ async function cargarCheckin(){
 }
 function renderCheckin(){
   const cont = document.getElementById('cardCheckin');
-  const med = medicacionVigente(tratamientoPac);
+  let med = medicacionVigente(tratamientoPac);
+  if(!med){ const o = medClinica.find(m => m.grupo === 'Antiobesidad'); if(o) med = { medicamento:o.farmaco, dosis:o.dosis || '' }; }
   const slider = (k, tit, ayuda, izq, der) => `<div class="ck-preg"><div class="ck-tit">${tit}</div><div class="ck-ayuda">${ayuda}</div>
     <div class="ck-val" id="ckv_${k}">${ck[k] == null ? 'Deslizá para elegir' : ck[k]}</div>
     <input type="range" min="0" max="10" step="1" value="${ck[k] == null ? 5 : ck[k]}" data-ck="${k}" class="${ck[k] == null ? 'sin' : ''}" aria-label="${tit}">
