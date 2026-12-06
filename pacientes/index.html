@@ -96,6 +96,7 @@
   }
   .btn:active{transform:scale(0.98);}
   .btn-primary{background:var(--coral); color:var(--blanco);}
+  .btn-secondary{background:var(--azul-claro); color:var(--azul); border:0;}
   .btn-primary:disabled{opacity:0.6; cursor:default;}
   .error-msg{
     color:var(--coral);
@@ -329,8 +330,6 @@
   .act-tile{display:inline-flex !important; flex-direction:column; align-items:center; gap:3px; min-width:84px; padding:10px 8px !important; border-radius:14px !important; font-weight:700; font-size:.8rem;}
   .act-tile i{font-style:normal; font-size:1.5rem; line-height:1;}
   .act-ayuda{font-size:.78rem; color:var(--texto-suave); margin-top:8px; text-align:center;}
-  #panel-habitos [data-sec=alim]{display:none !important;}
-  #panel-habitos #resumenAlimentos{display:none !important;}
   .cu-hero{background:linear-gradient(135deg,#2770A8,#3BB0B2); color:#fff; border-radius:22px; padding:22px 18px; text-align:center; margin-bottom:14px; box-shadow:0 10px 24px rgba(39,112,168,.3);}
   .cu-hero-ic{font-size:2.4rem; line-height:1;} .cu-hero-t{font-family:'Amiko',serif; font-weight:700; font-size:1.3rem; margin:8px 0 4px;} .cu-hero-s{font-size:.88rem; line-height:1.45; opacity:.95;}
   .cu-hero-b{margin-top:14px; width:100%; border:none; border-radius:14px; background:#fff; color:#1F3A57; font-family:inherit; font-weight:800; font-size:1.02rem; padding:14px; cursor:pointer; box-shadow:0 6px 14px rgba(0,0,0,.18);}
@@ -347,6 +346,20 @@
   .eg-t{font-family:'Amiko',serif; font-weight:700; font-size:1.15rem; color:#1F3A57; margin-bottom:6px;} .evo-graf svg{width:100%; height:auto; display:block;}
   .eg-leyenda{display:flex; gap:16px; font-size:.78rem; font-weight:700; color:#5B6670; margin:4px 0 8px;} .eg-leyenda i{display:inline-block; width:18px; height:5px; border-radius:3px; margin-right:6px; vertical-align:middle;}
   .eg-s{font-size:.88rem; line-height:1.5; margin:0; color:#2B2B2B;}
+  .cr-box{background:#fff; border-radius:22px; padding:16px 14px; box-shadow:0 8px 22px rgba(20,60,90,.1); border:2px solid #DCEBF7;}
+  .cr-tit{font-family:'Amiko',serif; font-weight:700; font-size:1.25rem; color:#1F3A57; margin-bottom:4px;} .cr-intro{font-size:.88rem; line-height:1.5; color:#2B2B2B; margin-bottom:12px;}
+  .cr-fila{display:flex; gap:10px; align-items:stretch; background:#F4F9FD; border-radius:14px; padding:10px; margin-bottom:8px; border:2px solid transparent;}
+  .cr-fila.ctrl{background:#FFF4E2; border-color:#F0C36B;} .cr-fila.prox{border-color:#2E86C9; box-shadow:0 4px 14px rgba(46,134,201,.25);} .cr-fila.pasado{opacity:.62;}
+  .cr-sem{width:54px; border-radius:10px; background:#2E86C9; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; flex:none;} .cr-sem small{font-size:.58rem; font-weight:700; opacity:.9;} .cr-sem b{font-size:1.5rem; line-height:1;}
+  .cr-dia{width:78px; flex:none; display:flex; flex-direction:column; justify-content:center;} .cr-dia b{color:#1F3A57; font-size:.95rem;} .cr-dia span{font-size:.78rem; color:#5B6670; font-weight:700; text-transform:capitalize;}
+  .cr-txt{font-size:.85rem; line-height:1.4; color:#2B2B2B; flex:1; align-self:center;} .cr-ok{color:#1F9D6D; font-weight:800; font-size:.75rem; margin-top:3px;} .cr-prox{display:inline-block; background:#2E86C9; color:#fff; font-weight:800; font-size:.7rem; padding:2px 9px; border-radius:10px; margin-top:4px;}
+  .cr-control{display:flex; gap:10px; background:#EAF7F0; border-radius:14px; padding:12px; font-size:.86rem; line-height:1.45; margin-top:10px; align-items:flex-start;} .cr-sub{font-size:.76rem; color:#5B6670; margin-top:4px;}
+  .cr-nota{font-size:.8rem; color:#5B6670; margin-top:10px; line-height:1.45;}
+  .aclar{background:#F4F9FD; border-radius:12px; margin:0 0 12px; border:1px solid #DCEBF7;} .aclar summary{cursor:pointer; list-style:none; padding:10px 12px; font-weight:800; font-size:.82rem; color:#2E86C9; display:flex; align-items:center; gap:6px;} .aclar summary::-webkit-details-marker{display:none;} .aclar summary::after{content:'▾'; margin-left:auto;} .aclar[open] summary::after{content:'▴';}
+  .aclar .ac-cuerpo{padding:0 12px 12px; font-size:.83rem; line-height:1.5; color:#2B2B2B;}
+  .modo-card{background:linear-gradient(135deg,#2E86C9,#34567A); color:#fff; border-radius:22px; padding:18px 16px; margin-bottom:14px; box-shadow:0 10px 26px rgba(30,70,110,.25);} .modo-card h3{font-family:'Amiko',serif; font-size:1.3rem; margin:0 0 4px; color:#fff;} .modo-card p{font-size:.86rem; margin:0 0 12px; opacity:.95; line-height:1.45;}
+  .modo-op{display:flex; align-items:center; gap:12px; width:100%; text-align:left; background:#fff; color:#1F3A57; border:0; border-radius:16px; padding:12px 14px; margin-bottom:8px; cursor:pointer; font-family:inherit;} .modo-op .mi{font-size:1.7rem;} .modo-op b{display:block; font-size:.98rem;} .modo-op small{display:block; font-size:.78rem; color:#5B6670; line-height:1.35; font-weight:600;}
+  .modo-linea{font-size:.8rem; color:#5B6670; text-align:center; margin:2px 0 14px;} .modo-linea button{border:0; background:none; color:#2E86C9; font-weight:800; font-size:.8rem; cursor:pointer; text-decoration:underline; font-family:inherit;}
   .fx-temas{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 0 14px;}
   .fx-tema{display:flex; align-items:center; justify-content:center; gap:7px; border:2px solid #CFE3F3; background:#fff; color:#2770A8; border-radius:14px; padding:12px 8px; font-family:inherit; font-weight:800; font-size:.86rem; cursor:pointer; line-height:1.15;}
   .fx-tema.on{background:linear-gradient(135deg,#2770A8,#3BB0B2); border-color:transparent; color:#fff; box-shadow:0 6px 14px rgba(39,112,168,.3);}
@@ -1491,6 +1504,7 @@
         <button type="button" class="inbody-btn" id="btnInBody" aria-label="InBody, próximamente"><img alt="InBody" src="data:image/png;base64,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"><span class="ib-t"><b>Tu composición corporal, medida con InBody</b><small>Músculo, grasa y agua de tu cuerpo, en tu celular.</small><span class="ib-pill">Próximamente</span></span></button>
         <div id="cardRecordatorio" style="display:none;"></div>
         <div id="cardTurno" style="display:none;"></div>
+        <div id="cardModo"></div>
 
         <button type="button" class="gran-btn g-azul" data-ir="miinfo">
           <span class="gran-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M5.8 16c.6-1.6 1.8-2.2 3.2-2.2s2.6.6 3.2 2.2M14.5 10h4M14.5 13.5h3"/></svg></span>
@@ -1540,6 +1554,19 @@
           <span class="gran-flecha"><svg class="menu-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg></span>
         </button>
 
+        <div id="hogarExtra" style="display:none;">
+        <button type="button" class="menu-grande" data-ir="metas" >
+          <span class="menu-icono ic-coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span>
+          <span class="menu-texto"><span class="menu-titulo">Mi meta de la semana</span><span class="menu-sub">Una cosa concreta que quiero lograr</span><span class="estado neutro" id="estadoMeta">Cargando...</span></span>
+          <svg class="menu-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+        </button>
+        <button type="button" class="menu-grande" data-ir="dudas" >
+          <span class="menu-icono ic-azul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path d="M9.7 9.5a2.4 2.4 0 1 1 3.4 2.2c-.7.4-1.1.8-1.1 1.6"/><line x1="12" y1="16.3" x2="12.01" y2="16.3"/></svg></span>
+          <span class="menu-texto"><span class="menu-titulo">Mi duda para consultar</span><span class="menu-sub">Anotala acá y la leemos juntos en el consultorio</span></span>
+          <svg class="menu-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+        </button>
+        </div>
+        <div id="modoLinea" class="modo-linea"></div>
         <div class="card" id="cardTipDia" style="display:none;">
           <h3>💡 Tip del día</h3>
           <div id="textoTipDia"></div>
@@ -1672,10 +1699,6 @@
           </div>
         </div>
 
-        <button type="button" class="gran-btn g-teal" data-ir="checkin" style="margin-bottom:14px;">
-          <span class="gran-ico" style="font-size:1.8rem;display:flex;align-items:center;justify-content:center;">🥗</span>
-          <span class="gran-txt"><span class="gran-tit">Mi alimentación</span><span class="gran-sub">Ahora la contás una sola vez por semana, el día de tu aplicación, en “Cómo me fue esta semana”.</span></span>
-        </button>
         <div class="card" data-sec="alim" style="padding-bottom:6px;"><details class="nota-imp"><summary>⚠️ Importante leer</summary><div class="nota-cuerpo">Los objetivos de alimentación que ves acá son los <b>parámetros GENERALES de un patrón alimentario mediterráneo</b>. Son un punto de partida: se pueden <b>ajustar y personalizar</b> para tener en cuenta tus individualidades (edad, enfermedades, gustos, cultura, horarios). Además, según la <b>actividad física</b> que hagas, tus necesidades pueden cambiar: <b>consultá a un/a especialista en nutrición</b> para adaptarlos a vos.</div></details></div>
         <div class="card" data-sec="alim">
           <h3>🥗 Alimentación DASH de hoy</h3>
@@ -1803,11 +1826,6 @@
           <span class="menu-texto"><span class="menu-titulo">Actividad física y descanso</span><span class="menu-sub">Minutos, sueño, pasos y pantalla</span><span class="estado neutro" id="estadoAct">Cargando...</span></span>
           <svg class="menu-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
         </button>
-        <button type="button" class="menu-grande" data-ir="medidas" >
-          <span class="menu-icono ic-azul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8.5" width="18" height="7" rx="1.5"/><path d="M7 8.5v3M11 8.5v2M15 8.5v3M19 8.5v2"/></svg></span>
-          <span class="menu-texto"><span class="menu-titulo">Mis medidas</span><span class="menu-sub">Peso, cintura y foto</span></span>
-          <svg class="menu-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
-        </button>
         <button type="button" class="menu-grande" data-ir="metas" >
           <span class="menu-icono ic-coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span>
           <span class="menu-texto"><span class="menu-titulo">Mi meta de la semana</span><span class="menu-sub">Una cosa concreta que quiero lograr</span><span class="estado neutro" id="estadoMeta">Cargando...</span></span>
@@ -1846,6 +1864,11 @@
       <div class="panel" id="panel-evolucion">
         <div id="evoResumen"><div class="vacio">Cargando...</div></div>
         <div class="menu-etiqueta">Ver más</div>
+        <button type="button" class="menu-grande" data-ir="medidas" >
+          <span class="menu-icono ic-azul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8.5" width="18" height="7" rx="1.5"/><path d="M7 8.5v3M11 8.5v2M15 8.5v3M19 8.5v2"/></svg></span>
+          <span class="menu-texto"><span class="menu-titulo">Mis medidas</span><span class="menu-sub">Cargar peso, cintura y foto</span></span>
+          <svg class="menu-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+        </button>
         <button type="button" class="menu-grande" data-ir="composicion" >
           <span class="menu-icono ic-azul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M8 9a4 4 0 0 1 8 0"/><path d="M12 9l1.6-2"/></svg></span>
           <span class="menu-texto"><span class="menu-titulo">Mi composición corporal</span><span class="menu-sub">Grasa, músculo y bioimpedancia</span><span class="estado neutro" id="estadoComposicion">Cargando...</span></span>
@@ -1889,6 +1912,10 @@
 
       <!-- ---- AYUDA ---- -->
       <div class="panel" id="panel-ayuda">
+        <div class="card" style="text-align:center;">
+          <button type="button" class="btn btn-secondary" id="btnDiag" style="width:100%;">🔧 Revisar que todo funcione</button>
+          <div id="diagRes" style="text-align:left;margin-top:10px;"></div>
+        </div>
         <div class="card">
           <h3>Cómo usar AppDipo pacientes</h3>
           <div class="ayuda-paso">
@@ -1909,7 +1936,7 @@
           </div>
           <div class="ayuda-paso">
             <div class="ayuda-num">5</div>
-            <div class="ayuda-txt"><b>Mis medidas</b>: peso, medidas y foto (opcional), cuando tu médico/a te lo indique.</div>
+            <div class="ayuda-txt"><b>Mis medidas</b>: están en <b>Mi evolución</b>. Peso, cintura y foto (opcional), cuando tu médico/a te lo indique.</div>
           </div>
           <div class="ayuda-paso">
             <div class="ayuda-num">6</div>
@@ -2590,7 +2617,7 @@ const TITULOS_PANEL = {
 };
 // A qué pantalla "cuelga" cada una (el botón Volver dice a dónde lleva)
 const PADRE_PANEL = {
-  registro:'Mi día', habitos:'Mi día', medidas:'Mi día', metas:'Mi día', dudas:'Mi día',
+  registro:'Mi día', habitos:'Mi día', medidas:'Mi evolución', metas:'Mi día', dudas:'Mi día',
   composicion:'Mi evolución', historial:'Mi evolución', resumen:'Mi evolución',
   'info-detalle':'Información', receta:'Mi tratamiento'
 };
@@ -2623,6 +2650,7 @@ async function obtenerInicio(){
     if(!error && data){ nombre = data.nombre || null; ing = data.primer_ingreso || null; proxConsultaFecha = data.proxima_consulta_fecha || null; turnoReservadoFecha = data.turno_reservado_fecha || null; fechaPrimeraAplicacion = data.fecha_primera_aplicacion || null; primeraDeUrcym = !!data.primera_de_urcym; tratUrcym = Array.isArray(data.tratamientos) ? data.tratamientos : []; semaMarca = data.sema_marca || null; }
     else if(error) console.warn('[mi_inicio] falta mejoras_v7.sql:', error.message);
   }catch(e){}
+  await cargarModoReg();
   try{ const { data: lk } = await sb.from('appdipo_config').select('valor').eq('clave', 'turnos_link').maybeSingle(); if(lk && /^https?:\/\//i.test((lk.valor || '').trim())) linkTurnos = lk.valor.trim(); }catch(e){}
   if(!fechaPrimeraAplicacion){ try{ fechaPrimeraAplicacion = localStorage.getItem('appdipo_primera_' + pacienteActual.dni) || null; }catch(e){} }
   const clave = 'appdipo_ingreso_' + pacienteActual.dni;
@@ -2701,6 +2729,78 @@ document.addEventListener('click', e=>{
   }
 });
 
+
+// ═══ FORMA DE REGISTRAR: todos los días / una vez por semana / por ahora no ═══
+let modoReg = null;   // 'diario' | 'semanal' | 'ninguno' | null (todavía no eligió)
+const MODOS_REG = [
+  ['diario', '📅', 'Todos los días', 'Unos minutos por día: cómo me siento, qué como y cuánto me muevo. Veo mi evolución día a día.'],
+  ['semanal', '🗓️', 'Una vez por semana', 'Un solo registro por semana, el día de mi aplicación. Veo mi evolución semana a semana.'],
+  ['ninguno', '🌿', 'Por ahora no', 'Solo veo mi información, mis medidas y lo que carga mi equipo. Lo puedo cambiar cuando quiera.']
+];
+async function cargarModoReg(){
+  if(!pacienteActual) return;
+  let m = null; const clave = 'appdipo_modo_' + pacienteActual.dni;
+  try{ m = localStorage.getItem(clave); }catch(e){}
+  try{
+    const { data, error } = await sb.rpc('appdipo_mi_modo');
+    if(!error && data) m = data;
+    else if(!error && !data && m){ sb.rpc('appdipo_guardar_modo', { p_modo: m }).then(() => {}, () => {}); }
+    else if(error) console.warn('[modo] falta mejoras_v17.sql:', error.message);
+  }catch(e){}
+  modoReg = MODOS_REG.some(x => x[0] === m) ? m : null;
+  try{ if(modoReg) localStorage.setItem(clave, modoReg); }catch(e){}
+}
+async function elegirModoReg(m){
+  modoReg = m;
+  try{ localStorage.setItem('appdipo_modo_' + pacienteActual.dni, m); }catch(e){}
+  try{ const { error } = await sb.rpc('appdipo_guardar_modo', { p_modo: m }); if(error) console.warn('[modo] falta mejoras_v17.sql:', error.message); }catch(e){}
+  aplicarModoInicio();
+  mostrarToast(m === 'diario' ? 'Listo: registrás todos los días ✓' : m === 'semanal' ? 'Listo: registrás una vez por semana ✓' : 'Listo, sin registros por ahora ✓');
+}
+let modoCambiando = false;
+function aplicarModoInicio(){
+  const card = document.getElementById('cardModo'); if(!card) return;
+  const mostrarElegir = modoReg == null || modoCambiando;
+  card.innerHTML = mostrarElegir ? `<div class="modo-card"><h3>¿Cómo querés llevar tu registro?</h3><p>Elegí lo que te resulte más cómodo. Solo vas a ver lo que elijas, y lo podés cambiar cuando quieras.</p>
+    ${MODOS_REG.map(x => `<button type="button" class="modo-op" data-modo-reg="${x[0]}"><span class="mi">${x[1]}</span><span><b>${x[2]}</b><small>${x[3]}</small></span></button>`).join('')}
+    ${modoReg ? '<button type="button" class="modo-op" data-modo-reg="__cancelar" style="justify-content:center;font-weight:800;">Cancelar</button>' : ''}</div>` : '';
+  const q = sel => document.querySelector(sel);
+  const dia = q('#panel-inicio [data-ir="dia"]'), ck = q('#btnCheckinHome'), ex = q('#hogarExtra');
+  if(dia) dia.style.display = (modoReg === 'diario' && !modoCambiando) ? '' : 'none';
+  if(ck) ck.style.display = (modoReg === 'semanal' && !modoCambiando) ? '' : 'none';
+  if(ex) ex.style.display = (modoReg && modoReg !== 'diario') ? '' : 'none';
+  const det = q('#panel-evolucion [data-ir="resumen"]'); if(det) det.style.display = modoReg === 'diario' ? '' : 'none';
+  const ln = document.getElementById('modoLinea');
+  if(ln) ln.innerHTML = (modoReg && !modoCambiando) ? `Mi registro: <b>${MODOS_REG.find(x => x[0] === modoReg)[2]}</b> · <button type="button" id="btnCambiarModo">Cambiar</button>` : '';
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-modo-reg]');
+  if(b){ if(b.dataset.modoReg === '__cancelar'){ modoCambiando = false; aplicarModoInicio(); return; } modoCambiando = false; elegirModoReg(b.dataset.modoReg); return; }
+  if(e.target.id === 'btnCambiarModo'){ modoCambiando = true; aplicarModoInicio(); window.scrollTo(0, 0); }
+});
+
+
+// ═══ DIAGNÓSTICO (para el equipo): qué conexiones con el consultorio están andando ═══
+async function diagnosticoApp(){
+  const out = document.getElementById('diagRes'); out.innerHTML = '<div class="vacio">Revisando…</div>';
+  const pruebas = [
+    ['Inicio y próxima consulta (mejoras_v15)', async () => { const r = await sb.rpc('appdipo_mi_inicio'); if(r.error) throw r.error; return r.data && r.data.proxima_consulta_fecha ? 'próxima consulta: ' + r.data.proxima_consulta_fecha : 'funciona (todavía no hay próxima consulta cargada)'; }],
+    ['Turno de la agenda de URCyM (mejoras_v15)', async () => { const r = await sb.rpc('appdipo_mi_turno'); if(r.error) throw r.error; return r.data ? 'turno: ' + r.data.fecha + ' ' + r.data.hora : 'funciona (no hay turno futuro para este paciente en la agenda)'; }],
+    ['Medicación y antropometría de la HC (mejoras_v15)', async () => { const r = await sb.rpc('appdipo_mi_clinica'); if(r.error) throw r.error; const d = r.data || {}; return (d.medicacion ? d.medicacion.length : 0) + ' medicamentos · ' + (d.ant ? 'tabla de antropometría cargada' : 'sin tabla de antropometría'); }],
+    ['Estadio de Edmonton (mejoras_v16)', async () => { const r = await sb.rpc('appdipo_mi_eoss'); if(r.error) throw r.error; return (r.data || []).length + ' estadificaciones'; }],
+    ['Forma de registrar (mejoras_v17)', async () => { const r = await sb.rpc('appdipo_mi_modo'); if(r.error) throw r.error; return 'guardada: ' + (r.data || 'sin elegir'); }],
+    ['Check-in con alimentación y bienestar (mejoras_v16)', async () => { const r = await sb.from('appdipo_checkins').select('alim_semana, who5_total, dosis_snapshot').limit(1); if(r.error) throw r.error; return 'columnas nuevas OK'; }],
+    ['Avisos al celular (mejoras_v14)', async () => { const r = await sb.from('appdipo_push').select('dni').limit(1); return r.error && /does not exist|schema cache|relation/i.test(r.error.message) ? (() => { throw r.error; })() : 'tabla OK'; }]
+  ];
+  let html = '';
+  for(const [nombre, fn] of pruebas){
+    try{ const m = await fn(); html += `<div style="padding:6px 0;border-bottom:1px solid #E7EEF5;font-size:.84rem;">✅ <b>${nombre}</b><br><span style="color:#5B6670;">${escH(String(m))}</span></div>`; }
+    catch(e){ html += `<div style="padding:6px 0;border-bottom:1px solid #E7EEF5;font-size:.84rem;">❌ <b>${nombre}</b><br><span style="color:#C0392B;">${escH(e && e.message ? e.message : String(e))}</span><br><span style="color:#5B6670;">Falta correr ese archivo SQL en Supabase.</span></div>`; }
+  }
+  out.innerHTML = html;
+}
+document.addEventListener('click', e => { if(e.target.id === 'btnDiag') diagnosticoApp(); });
+
 // ═══ ESTADO AUTOMÁTICO EN EL INICIO (qué falta cargar hoy) ═══
 function setEstado(id, texto, clase){
   const el = document.getElementById(id);
@@ -2717,6 +2817,7 @@ async function actualizarEstadoInicio(){
   const inicioHoy = new Date(); inicioHoy.setHours(0,0,0,0);
 
   renderCardTurno();
+  aplicarModoInicio();
   actualizarEstadoMeta();
   actualizarEstadoCheckin();
 
@@ -3042,11 +3143,12 @@ function renderLineaDia(){
 function renderizarListaDash(){
   const cont = document.getElementById('listaAlimentacionDash');
   renderLineaDia();
-  cont.innerHTML = CATALOGO_DASH.map(item=>{
+  const aclaObj = `<details class="aclar"><summary>🎯 Mis objetivos de alimentación</summary><div class="ac-cuerpo">${CATALOGO_DASH.map(it => { const o = obtenerObjetivoDash(it.key); return `<div>${it.icono} ${it.nombre}: <b>${o != null ? fmtN(o) + ' porciones por día' : 'sin objetivo fijo'}</b></div>`; }).join('')}</div></details>`;
+  cont.innerHTML = aclaObj + CATALOGO_DASH.map(item=>{
     const cantidad = estadoDash[item.key] || 0;
     const objetivo = obtenerObjetivoDash(item.key);
     const cumplido = objetivo != null && cantidad >= objetivo;
-    const metaTexto = objetivo != null ? `Objetivo: ${fmtN(objetivo)} porciones/día` : 'Se registra sin objetivo fijo';
+    const metaTexto = '';
     const abierto = dashPanelesAbiertos.has(item.key);
     const vals = valoresPorcion(objetivo, cantidad);
     const botones = vals.map((v, i)=>{
@@ -3063,7 +3165,7 @@ function renderizarListaDash(){
           <span class="dash-icono">${item.icono}</span>
           <div class="dash-info">
             <div class="nombre">${item.nombre}</div>
-            <div class="meta ${cumplido ? 'cumplido' : ''}">${metaTexto}${cumplido ? ' ✓ ¡Completo!' : ''}</div>
+            <div class="meta ${cumplido ? 'cumplido' : ''}">${cumplido ? '✓ ¡Completo!' : ''}</div>
           </div>
         </div>
         <div class="dash-cant">${fmtN(cantidad)}${objetivo != null ? ' / ' + fmtN(objetivo) : ''}</div>
@@ -3277,14 +3379,12 @@ function renderAvisoActividad(){
   const c = document.getElementById('cardAvisoAct');
   if(!c) return;
   if(usaOMS()){
-    c.innerHTML = `<div class="aviso-oms">
-      <h3>📏 Objetivos estándar de la OMS</h3>
-      <p>Son <b>metas generales</b> para personas de tu edad, no un plan hecho a tu medida. Tu médico/a los va a <b>personalizar y adaptar a tus antecedentes</b> (corazón, presión, diabetes, articulaciones, medicación y lo que corresponda).</p>
-      <p>La actividad física tiene que ser <b>supervisada y progresiva</b>: empezá de a poco, aumentá de a poco el tiempo y la intensidad, y no te saltees los controles. Si todavía no llegás a estas metas, no pasa nada: <b>moverte un poco ya suma más que no moverte</b>.</p>
-      <p class="alto"><b>Frená y consultá</b> si sentís dolor u opresión en el pecho, falta de aire desproporcionada, mareos, palpitaciones o desmayo.</p>
-    </div>`;
+    c.innerHTML = `<details class="aclar"><summary>📏 Aclaración sobre los objetivos de actividad (OMS)</summary><div class="ac-cuerpo">
+      <p style="margin:0 0 8px;">Son <b>metas generales</b> para personas de tu edad, no un plan hecho a tu medida. Tu médico/a los va a <b>personalizar y adaptar a tus antecedentes</b> (corazón, presión, diabetes, articulaciones, medicación y lo que corresponda).</p>
+      <p style="margin:0 0 8px;">La actividad física tiene que ser <b>supervisada y progresiva</b>: empezá de a poco, aumentá de a poco el tiempo y la intensidad, y no te saltees los controles. Si todavía no llegás a estas metas, no pasa nada: <b>moverte un poco ya suma más que no moverte</b>.</p>
+      <p style="margin:0;color:#B3392E;"><b>Frená y consultá</b> si sentís dolor u opresión en el pecho, falta de aire desproporcionada, mareos, palpitaciones o desmayo.</p></div></details>`;
   } else {
-    c.innerHTML = `<div class="aviso-pers"><b>Objetivos personalizados por tu médico/a.</b> Avanzá de forma progresiva y supervisada: si algo te cae mal o tenés síntomas, frená y consultá.</div>`;
+    c.innerHTML = `<details class="aclar"><summary>🎯 Objetivos personalizados por tu médico/a</summary><div class="ac-cuerpo">Avanzá de forma progresiva y supervisada: si algo te cae mal o tenés síntomas, frená y consultá.</div></details>`;
   }
 }
 
@@ -3333,10 +3433,10 @@ function renderizarObjetivosActividadPaciente(){
     return `
       <div class="obj-semanal" data-obj-id="${obj.id}">
         <div class="obj-semanal-header">
-          <span class="obj-semanal-titulo">${etiqueta}${esOms ? '<span class="tag-oms">Estándar OMS</span>' : ''}</span>
+          <span class="obj-semanal-titulo">${etiqueta}</span>
           <span class="obj-semanal-progreso-texto">${total} / ${pr.meta} ${pr.unidad}</span>
         </div>
-        ${obj.ref ? `<div class="obj-ref">${obj.ref}</div>` : ''}
+        ${obj.ref ? `<details class="aclar" style="margin:6px 0 0;"><summary>ℹ️ ¿De dónde sale esta meta?</summary><div class="ac-cuerpo">${obj.ref}${esOms ? '<br><span style="color:#5B6670;">Es el estándar de la OMS; tu médico/a puede ajustarlo a tu caso.</span>' : ''}</div></details>` : ''}
         <div class="dash-progress-track"><div class="dash-progress-fill ${cumplido ? 'cumplido' : ''}" style="width:${pct}%"></div></div>
 
         <div class="mini-label" style="margin-top:12px;">Cargado para este día:</div>
@@ -4406,6 +4506,32 @@ async function cargarFarmaco(){
   if(!farmacoSel || !lista.includes(farmacoSel)) farmacoSel = lista[0];
   renderFarmaco(mios.length > 0, lista);
 }
+
+// Cronograma de las primeras 4 semanas (mismo que se entrega en la consulta de inicio), con las fechas calculadas desde la 1ª aplicación
+function cardCronograma(){
+  const t = infoTratamiento();
+  const hoy = fechaISO(new Date());
+  const diaN = n => { if(!t || !t.f) return null; const d = aFechaLocal(t.f); d.setDate(d.getDate() + n - 1); return d; };
+  const fmtD = d => d ? d.toLocaleDateString('es-AR', { weekday:'short', day:'2-digit', month:'2-digit' }) : '';
+  const FILAS = [
+    [1, 1, '💉 <b>1ª aplicación</b> · empezás a contar desde acá'],
+    [2, 8, '💉 2ª aplicación'],
+    [3, 15, '💉 3ª aplicación<br>📅 <b>PRIMERA CONSULTA DE CONTROL</b>: pedí el turno para este día o los siguientes', true],
+    [4, 22, '💉 4ª aplicación · es la última de la caja: <b>la consulta tiene que ser antes de comprar la próxima</b>, así ajustamos la dosis']
+  ];
+  let prox = null;
+  if(t && t.f){ for(const f of FILAS){ const d = diaN(f[1]); if(fechaISO(d) >= hoy){ prox = f[1]; break; } } }
+  const filas = FILAS.map(f => { const d = diaN(f[1]); const pasado = d && fechaISO(d) < hoy; const esProx = prox === f[1];
+    return `<div class="cr-fila ${f[3] ? 'ctrl' : ''} ${pasado ? 'pasado' : ''} ${esProx ? 'prox' : ''}"><div class="cr-sem"><small>Semana</small><b>${f[0]}</b></div><div class="cr-dia"><b>Día ${f[1]}</b>${d ? '<span>' + fmtD(d) + '</span>' : '<span>___ / ___</span>'}</div><div class="cr-txt">${f[2]}${pasado ? '<div class="cr-ok">✓ Hecha</div>' : esProx ? '<div class="cr-prox">Próxima</div>' : ''}</div></div>`; }).join('');
+  const intro = t && t.f
+    ? `Empezaste el <b>${aFechaLocal(t.f).toLocaleDateString('es-AR', { day:'numeric', month:'long', year:'numeric' })}</b> (Día 1). Aplicate <b>una vez por semana, siempre el mismo día</b>.`
+    : `Todavía no empezaste: el <b>Día 1 es el día que te aplicás la primera dosis</b> (no el día que comprás la medicación). Desde ahí, aplicate <b>una vez por semana, siempre el mismo día</b>. Cuando tengas la fecha, cargala en “Día de aplicación” y acá se completan las fechas solas.`;
+  const ctrlD = diaN(15);
+  const ctrlTxt = (proxConsultaFecha && proxConsultaFecha >= hoy) ? `Tu próxima consulta indicada es el <b>${aFechaLocal(proxConsultaFecha).toLocaleDateString('es-AR', { weekday:'long', day:'numeric', month:'long' })}</b>.` : (ctrlD ? `Tu primer control te corresponde a partir del <b>${fmtD(ctrlD)}</b>.` : 'Tu primer control es con la <b>3ª aplicación (Día 15)</b>.');
+  return `<div class="cr-box"><div class="cr-tit">🗓️ Tu cronograma de aplicación</div><div class="cr-intro">${intro}</div>${filas}
+    <div class="cr-control">📅 <div><b>¿Cuándo es tu primer control?</b><br>Con la <b>3ª aplicación (Día 15)</b> y siempre <b>antes de comprar la próxima caja</b>. ${ctrlTxt}<div class="cr-sub">Esta fecha no es un turno reservado: solicitalo con anticipación.</div></div></div>
+    <div class="cr-nota">💡 La dosis se va ajustando en cada control (en general cada 4 semanas). No la cambies por tu cuenta.</div></div>`;
+}
 let farmTema = 'farmaco';
 function renderFarmaco(tiene, lista){
   const cont = document.getElementById('farmacoContenido');
@@ -4420,31 +4546,27 @@ function renderFarmaco(tiene, lista){
     L.descuento ? `<a class="fx-btn blanco" href="${escH(L.descuento)}" target="_blank" rel="noopener">🏷️ Conseguir mi descuento</a>` : ''
   ].join('');
   const sintChips = SINTOMAS.map(x => `<button type="button" class="sx-chip" data-sx="${x.k}">${x.t}</button>`).join('');
-  const TEMAS = [['farmaco','Farmacoterapia','💊'], ['dia','Día de aplicación','📅'], ['receta','Solicitar receta','📝'], ['alarma','Pautas de alarma','🚨']];
-  const temaBar = `<div class="fx-temas">${TEMAS.map(t => `<button type="button" class="fx-tema ${t[0] === farmTema ? 'on' : ''} ${t[0] === 'alarma' ? 'al' : ''}" data-ftema="${t[0]}"><span>${t[2]}</span>${t[1]}</button>`).join('')}</div>`;
+  const TEMAS = [['farmaco','Farmacoterapia','💊'], ['dia','Día de aplicación','📅'], ['receta','Solicitar receta','📝'], ['crono','Cronograma','🗓️']];
+  const temaBar = `<div class="fx-temas">${TEMAS.map(t => `<button type="button" class="fx-tema ${t[0] === farmTema ? 'on' : ''}" data-ftema="${t[0]}"><span>${t[2]}</span>${t[1]}</button>`).join('')}</div>`;
   const secciones = {
     farmaco: `${aviso}${tiene ? cardTratamientoIndicado() : ''}
       <div class="fx-hero"><h3>${f.nombre}</h3><p>${f.marcas} · se aplica ${f.frec}${tiene && dosis ? ' · tu dosis: <b>' + escH(dosis) + '</b>' : ''}</p><p>${f.que}</p>
         ${acciones ? `<div class="fx-acciones">${acciones}</div>` : ''}</div>
       <div class="fx-guia"><b>Puntos prácticos.</b> En la guía (“Lo que tengo que saber”) tenés cada tema explicado con todo el detalle. Acá te dejamos solo lo más práctico para tener a mano.<button type="button" data-ir="informacion">Abrir la guía</button></div>
+      <div class="fx-alarma">🚨 <b>Si tenés un dolor de panza fuerte que no se va, vómitos que no paran, hinchazón de cara o garganta o dificultad para respirar:</b> andá a una guardia o llamá a emergencias. No esperes al próximo turno.</div>
+      <details class="fx-sec rojo"><summary>🚨 Señales de alarma completas y “¿qué me pasa?”</summary><div class="fx-cuerpo">${FX_ALARMAS}<div class="card" style="margin-top:14px;box-shadow:none;border:1px solid #F0D6D3;"><h3>¿Tenés algún síntoma? Tocá el que te pasa</h3><div class="sx-chips">${sintChips}</div><div id="sxResultado"></div></div></div></details>
       <details class="fx-sec"><summary>🧊 Cuidados y conservación</summary><div class="fx-cuerpo">${LI(f.guardar)}</div></details>
       <details class="fx-sec"><summary>🤢 Efectos frecuentes y qué hacer</summary><div class="fx-cuerpo">${FX_FRECUENTES}</div></details>
       <details class="fx-sec"><summary>📌 Cosas a tener en cuenta</summary><div class="fx-cuerpo">${FX_TENER_EN_CUENTA}${f.extra ? '<p style="margin-top:10px;">' + f.extra + '</p>' : ''}</div></details>`,
     dia: `${tiene ? cardPrimeraAplicacion() : '<div class="aviso"><span class="ai">ℹ️</span><div>Cuando tu médico/a registre tu tratamiento, vas a ver acá tu día de aplicación.</div></div>'}
       <details class="fx-sec" open><summary>⏰ Me olvidé una dosis</summary><div class="fx-cuerpo"><p>${f.olvido}</p></div></details>
       <div class="fx-acciones" style="margin-top:12px;">
-        <button type="button" class="fx-btn coral" data-ir="checkin">Contar cómo me fue esta semana</button>
+        ${modoReg === 'semanal' ? '<button type="button" class="fx-btn coral" data-ir="checkin">Contar cómo me fue esta semana</button>' : ''}
         <button type="button" class="fx-btn suave" id="btnFxDuda">Anotar una duda para mi turno</button>
       </div>`,
     receta: `<button type="button" class="rc-btn" data-ir="receta"><span style="font-size:1.7rem;">💊</span><span>Pedir receta<small>Elegí qué medicación necesitás y solicitala desde acá</small></span></button>
       <p class="campo-opcional-label" style="margin:12px 2px 0;">Pedila con unos días de anticipación, antes de que se te termine la medicación. La receta te llega por mail.</p>`,
-    alarma: `<div class="fx-alarma">🚨 <b>Si tenés un dolor de panza fuerte que no se va, vómitos que no paran, hinchazón de cara o garganta o dificultad para respirar:</b> andá a una guardia o llamá a emergencias. No esperes al próximo turno.</div>
-      <details class="fx-sec rojo" open><summary>🚨 Señales de alarma</summary><div class="fx-cuerpo">${FX_ALARMAS}</div></details>
-      <div class="card" style="margin-top:14px;">
-        <h3>¿Tenés algún síntoma? Tocá el que te pasa</h3>
-        <div class="sx-chips">${sintChips}</div>
-        <div id="sxResultado"></div>
-      </div>`
+    crono: cardCronograma()
   };
   cont.innerHTML = `${temaBar}${lista.length > 1 ? tabs : ''}${secciones[farmTema] || secciones.farmaco}
     <p class="fx-aviso">Esta información es general y no reemplaza la indicación de tu médico/a. Ante cualquier duda, consultá antes de cambiar nada.</p>`;
@@ -4793,6 +4915,7 @@ async function cargarEvolucion(){
   fotosCache = (medi.data || []).filter(x => x.foto_url);
   let html = evoGraficoMedidas(medi.data || [], ant) + evoFotosHTML(fotosCache);
 
+  if(modoReg === 'diario'){
   // 1) BIENESTAR
   {
     const pts = (reg.data || []).map(r => ({ f:r.fecha, v:Number(r.animo) }));
@@ -4807,17 +4930,8 @@ async function cargarEvolucion(){
         : cls === 'igual' ? `Tu ánimo se mantiene estable (<b>${fmt1(c.act)}</b> sobre 7). Sostener el bienestar durante el tratamiento también es un logro.`
         : `Tu ánimo promedio bajó de <b>${fmt1(c.ini)}</b> a <b>${fmt1(c.act)}</b> (sobre 7). Si querés, contáselo a tu médico/a en “Mi duda para consultar”: estamos para acompañarte.`;
     }
-    const w5 = (chk.data || []).filter(x => x.who5_total != null);
-    if(w5.length){
-      const vals = w5.map(x => x.who5_total * 4), ultv = vals[vals.length - 1];
-      cls = vals.length >= 2 ? (ultv - vals[0] >= 8 ? 'mejoro' : (ultv - vals[0] <= -8 ? 'trabajar' : 'igual')) : (ultv >= 52 ? 'igual' : 'trabajar');
-      txt = `Tu índice de bienestar (OMS) está en <b>${ultv}</b> de 100.` + (vals.length >= 2 ? (cls === 'mejoro' ? ` Empezaste en ${vals[0]}: venís sintiéndote mejor.` : cls === 'igual' ? ' Se mantiene estable.' : ` Empezaste en ${vals[0]}. Si querés contarlo, escribilo en “Mi duda para consultar”: estamos para acompañarte.`) : (ultv >= 52 ? ' Con la próxima medición vemos cómo evolucionás.' : ' Si querés contarlo, escribilo en “Mi duda para consultar”: estamos para acompañarte.'));
-      tarjetas.push({ cls, pos: cls === 'mejoro' });
-      html += evoCard(cls, '🌤️', 'Bienestar', VER[cls], txt, vals, '#E25247');
-    } else {
-      tarjetas.push({ cls, pos: cls === 'mejoro' });
-      html += evoCard(cls, '🙂', 'Bienestar', VER[cls], txt, spark, '#E25247');
-    }
+    tarjetas.push({ cls, pos: cls === 'mejoro' });
+    html += evoCard(cls, '🙂', 'Bienestar', VER[cls], txt, spark, '#E25247');
   }
   // 2) ACTIVIDAD FÍSICA
   {
@@ -4846,6 +4960,58 @@ async function cargarEvolucion(){
     tarjetas.push({ cls, pos: cls === 'mejoro' });
     html += evoCard(cls, '🏃', 'Actividad física', VER[cls], txt, pcts, '#2E9FA1');
   }
+  // 3) PATRÓN ALIMENTARIO
+  {
+    const grupos = CATALOGO_DASH.filter(g => g.key !== 'huevo' && obtenerObjetivoDash(g.key) != null);
+    const sem = {};
+    (hab.data || []).forEach(h => {
+      const j = h.alimentacion_dash_json; if(!j || !grupos.length) return;
+      const objT = grupos.reduce((a, g) => a + obtenerObjetivoDash(g.key), 0);
+      const logT = grupos.reduce((a, g) => a + Math.min(j[g.key] || 0, obtenerObjetivoDash(g.key)), 0);
+      if(logT === 0) return; // día sin carga real: no penaliza
+      const k = claveSemana(aFechaLocal(h.fecha)); (sem[k] = sem[k] || []).push(logT / objT * 100);
+    });
+    const claves = Object.keys(sem).sort();
+    const pcts = claves.map(k => sem[k].reduce((a, b) => a + b, 0) / sem[k].length);
+    let cls = 'sin', txt = grupos.length ? 'Todavía no cargaste alimentación. Con unos días ya empiezo a mostrarte tu patrón.' : 'Tu médico/a todavía no cargó tus objetivos de alimentación.';
+    if(claves.length){
+      txt = `En tu última semana con datos cumpliste en promedio el <b>${Math.round(pcts[pcts.length - 1])}%</b> de tus porciones.`;
+      const c = inicioVsActual(claves.map((k, i) => ({ f:k, v:pcts[i] })), 7, 14);
+      if(c){
+        const d = c.act - c.ini;
+        cls = d >= 5 ? 'mejoro' : (d <= -5 ? 'trabajar' : 'igual');
+        txt += cls === 'mejoro' ? ` Al principio estabas en ${Math.round(c.ini)}%: tu alimentación viene mejorando.` : cls === 'igual' ? ' Tu patrón se mantiene estable.' : ` Al principio estabas en ${Math.round(c.ini)}%. Elegí un solo grupo para reforzar esta semana y usalo como meta.`;
+      }
+    }
+    tarjetas.push({ cls, pos: cls === 'mejoro' });
+    html += evoCard(cls, '🥗', 'Patrón alimentario', VER[cls], txt, pcts, '#3089CA');
+  }
+  } else if(modoReg === 'semanal'){
+  // 1) BIENESTAR (índice OMS, cada ~15 días)
+  {
+    const w5 = (chk.data || []).filter(x => x.who5_total != null);
+    let cls = 'sin', txt = 'Cada 15 días te hago 5 preguntas cortas sobre cómo te sentiste. Con dos mediciones te muestro cómo venís.', vals = [];
+    if(w5.length){
+      vals = w5.map(x => x.who5_total * 4); const ultv = vals[vals.length - 1];
+      cls = vals.length >= 2 ? (ultv - vals[0] >= 8 ? 'mejoro' : (ultv - vals[0] <= -8 ? 'trabajar' : 'igual')) : (ultv >= 52 ? 'igual' : 'trabajar');
+      txt = `Tu índice de bienestar (OMS) está en <b>${ultv}</b> de 100.` + (vals.length >= 2 ? (cls === 'mejoro' ? ` Empezaste en ${vals[0]}: venís sintiéndote mejor.` : cls === 'igual' ? ' Se mantiene estable.' : ` Empezaste en ${vals[0]}. Si querés contarlo, escribilo en “Mi duda para consultar”: estamos para acompañarte.`) : (ultv >= 52 ? ' Con la próxima medición vemos cómo evolucionás.' : ' Si querés contarlo, escribilo en “Mi duda para consultar”: estamos para acompañarte.'));
+    }
+    tarjetas.push({ cls, pos: cls === 'mejoro' });
+    html += evoCard(cls, '🌤️', 'Bienestar', VER[cls], txt, vals, '#E25247');
+  }
+  // 2) ACTIVIDAD FÍSICA (semanal)
+  {
+    const filas = (chk.data || []).filter(x => x.alim_semana && x.alim_semana.af_dias != null);
+    const pcts = filas.map(x => Math.min(100, x.alim_semana.af_dias / 5 * 100));
+    let cls = 'sin', txt = 'Una vez por semana contás cuántos días te moviste. Con dos semanas te muestro cómo venís.';
+    if(filas.length){
+      const u = filas[filas.length - 1].alim_semana;
+      txt = `Esta semana te moviste <b>${u.af_dias} ${u.af_dias === 1 ? 'día' : 'días'}</b> y hiciste fuerza <b>${u.af_fuerza ?? 0} ${(u.af_fuerza ?? 0) === 1 ? 'día' : 'días'}</b>. La meta de la OMS: moverte la mayoría de los días y sumar fuerza 2 veces por semana.`;
+      if(filas.length >= 2){ const d = pcts[pcts.length - 1] - pcts[0]; cls = d >= 10 ? 'mejoro' : (d <= -10 ? 'trabajar' : 'igual'); txt += cls === 'mejoro' ? ' Te movés más que al principio. ¡Excelente!' : cls === 'igual' ? ' Venís sosteniendo tu ritmo.' : ' Una caminata corta ya suma: podemos ajustar la meta juntos.'; }
+    }
+    tarjetas.push({ cls, pos: cls === 'mejoro' });
+    html += evoCard(cls, '🏃', 'Actividad física', VER[cls], txt, pcts, '#2E9FA1');
+  }
   // 3) PATRÓN ALIMENTARIO (semanal, desde “Cómo me fue esta semana”)
   {
     const filas = (chk.data || []).filter(x => x.alim_semana);
@@ -4863,6 +5029,19 @@ async function cargarEvolucion(){
     }
     tarjetas.push({ cls, pos: cls === 'mejoro' });
     html += evoCard(cls, '🥗', 'Patrón alimentario', VER[cls], txt, pcts, '#3089CA');
+  }
+  // 3b) HAMBRE Y SACIEDAD (check-in semanal)
+  {
+    const f = (chk.data || []).filter(x => x.hambre != null && x.saciedad != null);
+    let cls = 'sin', txt = 'Con dos check-ins te muestro cómo cambian tu hambre y tu saciedad.';
+    if(f.length >= 2){
+      const a0 = f[0], a1 = f[f.length - 1], dh = a1.hambre - a0.hambre, ds = a1.saciedad - a0.saciedad;
+      cls = (dh <= -1 || ds >= 1) ? 'mejoro' : ((dh >= 1 && ds <= -1) ? 'trabajar' : 'igual');
+      txt = `Tu hambre pasó de <b>${a0.hambre}</b> a <b>${a1.hambre}</b> y tu saciedad de <b>${a0.saciedad}</b> a <b>${a1.saciedad}</b> (sobre 10). ` + (cls === 'mejoro' ? 'Es lo que busca el tratamiento: más saciedad y menos hambre.' : cls === 'igual' ? 'Se mantienen parecidas.' : 'Contáselo a tu médico/a en la consulta: podemos ajustar el plan.');
+    }
+    tarjetas.push({ cls, pos: cls === 'mejoro' });
+    html += evoCard(cls, '🍽️', 'Hambre y saciedad', VER[cls], txt, f.map(x => x.saciedad - x.hambre + 10), '#8B6FD1');
+  }
   }
   // 4) MASA MUSCULAR (kg de músculo si hay peso en la misma fecha; si no, % músculo)
   {
@@ -5058,6 +5237,7 @@ function calcularConstancia(fechas){
 
 // ── Recordatorio automático en el inicio ──
 function renderRecordatorio(fechas){
+  if(modoReg !== 'diario'){ const el0 = document.getElementById('cardRecordatorio'); if(el0){ el0.style.display = 'none'; el0.innerHTML = ''; } return; }
   const el = document.getElementById('cardRecordatorio');
   const ultima = fechas.length ? fechas.slice().sort().pop() : null;
   const dias = ultima ? diasEntre(aFechaLocal(ultima), new Date()) : null;
@@ -5421,6 +5601,7 @@ const ALIM_SEM = [
   { k:'ultraprocesados', t:'Ultraprocesados y snacks', ic:'🍟', q:'Comí ultraprocesados o snacks', inv:true }, { k:'azucaradas', t:'Bebidas azucaradas', ic:'🥤', q:'Tomé bebidas azucaradas', inv:true },
   { k:'alcohol', t:'Alcohol', ic:'🍷', q:'Tomé alcohol', inv:true }, { k:'agua', t:'Agua (1,5 litros o más)', ic:'💧', q:'Tomé agua suficiente' }
 ];
+const AF_SEM = [ { k:'af_dias', ic:'🚶', q:'Me moví al menos 30 minutos (caminar, bici, deporte…)' }, { k:'af_fuerza', ic:'🏋️', q:'Hice ejercicios de fuerza (pesas, bandas, mi peso corporal)' } ];
 const PROT_OPC = [['siempre', 'En todas'], ['a_veces', 'En algunas'], ['casi_nunca', 'Casi nunca']];
 const SALT_OPC = [['no', 'No'], ['alguna_vez', 'Alguna vez'], ['seguido', 'Seguido']];
 // Bienestar: Índice de Bienestar de la OMS (WHO-5), 5 ítems, últimas 2 semanas. Puntaje bruto 0-25.
@@ -5462,8 +5643,8 @@ async function cargarCheckin(){
     ? { hambre:p.hambre, saciedad:p.saciedad, antojos:p.antojos, efectos:[...(p.efectos || [])], ninguno:!(p.efectos || []).length,
         intens:p.efectos_intensidad, adh:(p.adherencia_med && p.adherencia_med !== 'no_corresponde') ? p.adherencia_med : null, coment:p.comentario || '', previo:true }
     : { hambre:null, saciedad:null, antojos:null, efectos:[], ninguno:false, intens:null, adh:null, coment:'', previo:false };
-  ck.alim = {}; ck.prot = null; ck.salt = null; ck.w5 = [null, null, null, null, null];
-  if(p && p.alim_semana){ const a = p.alim_semana; ALIM_SEM.forEach(g => { if(a[g.k] != null) ck.alim[g.k] = a[g.k]; }); ck.prot = a.proteina || null; ck.salt = a.salteo || null; }
+  ck.alim = {}; ck.af = {}; ck.prot = null; ck.salt = null; ck.w5 = [null, null, null, null, null];
+  if(p && p.alim_semana){ const a = p.alim_semana; ALIM_SEM.forEach(g => { if(a[g.k] != null) ck.alim[g.k] = a[g.k]; }); AF_SEM.forEach(g => { if(a[g.k] != null) ck.af[g.k] = a[g.k]; }); ck.prot = a.proteina || null; ck.salt = a.salteo || null; }
   renderCheckin();
 }
 function renderCheckinHecho(p){
@@ -5509,6 +5690,9 @@ function renderCheckin(){
     ${ALIM_SEM.map(g => `<div class="al-fila"><div class="al-t"><span>${g.ic}</span>${g.q}</div><div class="al-dias">${[0,1,2,3,4,5,6,7].map(n => `<button type="button" class="${ck.alim[g.k] === n ? 'on' + (g.inv ? ' inv' : '') : ''}" data-al="${g.k}" data-n="${n}">${n}</button>`).join('')}</div></div>`).join('')}
     <div class="ck-preg"><div class="ck-tit">Proteína (carne, pescado, huevo, legumbres, lácteos) en las comidas principales</div><div class="opc-ck">${PROT_OPC.map(([v, t]) => `<button type="button" class="${ck.prot === v ? 'on' : ''}" data-pro="${v}">${t}</button>`).join('')}</div></div>
     <div class="ck-preg"><div class="ck-tit">¿Salteaste comidas por falta de hambre?</div><div class="opc-ck">${SALT_OPC.map(([v, t]) => `<button type="button" class="${ck.salt === v ? 'on' : ''}" data-sal="${v}">${t}</button>`).join('')}</div></div>
+    <div class="ck-sec-tit">🏃 Mi actividad física esta semana</div>
+    ${AF_SEM.map(g => `<div class="al-fila"><div class="al-t"><span>${g.ic}</span>${g.q}</div><div class="al-dias">${[0,1,2,3,4,5,6,7].map(n => `<button type="button" class="${ck.af[g.k] === n ? 'on' : ''}" data-af="${g.k}" data-n="${n}">${n}</button>`).join('')}</div></div>`).join('')}
+    <p class="campo-opcional-label" style="margin:2px 0 10px;">Días de los 7. Lo que recomienda la OMS: moverte la mayoría de los días y hacer fuerza 2 veces por semana.</p>
     ${who5Toca ? `<div class="ck-sec-tit">🌤️ Mi bienestar</div><p class="campo-opcional-label" style="margin:0 0 8px;">En las <b>últimas 2 semanas</b>… (cada 15 días)</p>
       ${WHO5.map((t, i) => `<div class="ck-preg"><div class="ck-tit">${t}</div><div class="w5-opc">${WHO5_OPC.map(([v, l]) => `<button type="button" class="${ck.w5[i] === v ? 'on' : ''}" data-w5="${i}" data-v="${v}">${l}</button>`).join('')}</div></div>`).join('')}` : ''}
     <div class="ck-preg"><div class="ck-tit">¿Algo más que quieras contarle a tu médico/a? <span style="font-weight:500;color:var(--texto-suave);">(opcional)</span></div>
@@ -5532,6 +5716,7 @@ document.addEventListener('click', e=>{
     renderCheckin(); return;
   }
   const al = e.target.closest('[data-al]'); if(al){ ck.alim[al.dataset.al] = Number(al.dataset.n); const y = window.scrollY; renderCheckin(); window.scrollTo(0, y); return; }
+  const af = e.target.closest('[data-af]'); if(af){ ck.af[af.dataset.af] = Number(af.dataset.n); const y = window.scrollY; renderCheckin(); window.scrollTo(0, y); return; }
   const pr = e.target.closest('[data-pro]'); if(pr){ ck.prot = pr.dataset.pro; const y = window.scrollY; renderCheckin(); window.scrollTo(0, y); return; }
   const sl = e.target.closest('[data-sal]'); if(sl){ ck.salt = sl.dataset.sal; const y = window.scrollY; renderCheckin(); window.scrollTo(0, y); return; }
   const w5 = e.target.closest('[data-w5]'); if(w5){ ck.w5[Number(w5.dataset.w5)] = Number(w5.dataset.v); const y = window.scrollY; renderCheckin(); window.scrollTo(0, y); return; }
@@ -5547,6 +5732,7 @@ async function guardarCheckin(){
   if(efectos.length && !ck.intens){ mostrarToast('Contanos qué tan fuerte fue', false); return; }
   if(med && !ck.adh){ mostrarToast('Contestá si tomaste la medicación', false); return; }
   if(ALIM_SEM.some(g => ck.alim[g.k] == null)){ mostrarToast('Completá los días de cada alimento (son 10 toques)', false); return; }
+  if(AF_SEM.some(g => ck.af[g.k] == null)){ mostrarToast('Contanos cuántos días te moviste y cuántos hiciste fuerza', false); return; }
   if(!ck.prot || !ck.salt){ mostrarToast('Contestá las dos preguntas de proteína y comidas', false); return; }
   if(who5Toca && ck.w5.some(v => v == null)){ mostrarToast('Contestá las 5 preguntas de bienestar', false); return; }
   const alerta = efectos.length > 0 && (ck.intens >= 2 || efectos.includes('vomitos') || efectos.includes('dolor_abdominal'));
@@ -5561,7 +5747,7 @@ async function guardarCheckin(){
   };
   const tI = (typeof infoTratamiento === 'function') ? infoTratamiento() : null;
   const extra = {
-    alim_semana: Object.assign({}, ck.alim, { proteina: ck.prot, salteo: ck.salt }),
+    alim_semana: Object.assign({}, ck.alim, ck.af, { proteina: ck.prot, salteo: ck.salt }),
     dosis_snapshot: ((tratUrcym[0] && (tratUrcym[0].droga || '') + ' ' + (tratUrcym[0].dosis || '')) || (med ? ((med.medicamento || '') + ' ' + (med.dosis || '')) : '')).trim() || null,
     semana_trat: tI && tI.semana ? tI.semana : null
   };
