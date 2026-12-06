@@ -1058,7 +1058,7 @@ async function abrirFicha(dni){
     ? `${pacienteSeleccionado.pacientes.nombre || ''} ${pacienteSeleccionado.pacientes.apellido || ''}`.trim()
     : '(sin nombre)';
   document.getElementById('fichaNombre').textContent = nombre;
-  document.getElementById('fichaDni').textContent = `DNI ${dni}`;
+  document.getElementById('fichaDni').textContent = `DNI ${dni}` + ((typeof pacienteSeleccionado !== 'undefined' && pacienteSeleccionado && pacienteSeleccionado.ocupacion) ? ' · ' + pacienteSeleccionado.ocupacion : '');
 
   vistaApp.style.display = 'none';
   vistaFicha.style.display = 'block';
