@@ -2792,6 +2792,7 @@ async function diagnosticoApp(){
     ['Turno de la agenda de URCyM (mejoras_v15)', async () => { const r = await sb.rpc('appdipo_mi_turno'); if(r.error) throw r.error; return r.data ? 'turno: ' + r.data.fecha + ' ' + r.data.hora : 'funciona (no hay turno futuro para este paciente en la agenda)'; }],
     ['Medicación y antropometría de la HC (mejoras_v15)', async () => { const r = await sb.rpc('appdipo_mi_clinica'); if(r.error) throw r.error; const d = r.data || {}; return (d.medicacion ? d.medicacion.length : 0) + ' medicamentos · ' + (d.ant ? 'tabla de antropometría cargada' : 'sin tabla de antropometría'); }],
     ['Estadio de Edmonton (mejoras_v16)', async () => { const r = await sb.rpc('appdipo_mi_eoss'); if(r.error) throw r.error; return (r.data || []).length + ' estadificaciones'; }],
+    ['Qué encuentra la app para este paciente (mejoras_v17)', async () => { const r = await sb.rpc('appdipo_diag'); if(r.error) throw r.error; const d = r.data || {}; const ev = d.ultimas_evoluciones || [], tn = d.turnos_futuros_que_coinciden || []; return 'DNI ' + d.dni + ' · ' + d.evoluciones + ' evoluciones' + (ev.length ? ' · última con próx. consulta: ' + (ev.find(e => e.prox_fecha) ? ev.find(e => e.prox_fecha).prox_fecha : 'ninguna de las 3 últimas la tiene') : '') + ' · turnos en agenda que coinciden: ' + tn.length + (tn.length ? ' (' + tn.map(t => t.clave + ' ' + (t.estado || '')).join(', ') + ')' : '') + ' · la app muestra próxima consulta: ' + (proxConsultaFecha || 'ninguna') + ', turno: ' + (turnoAgenda ? turnoAgenda.fecha : 'ninguno'); }],
     ['Forma de registrar (mejoras_v17)', async () => { const r = await sb.rpc('appdipo_mi_modo'); if(r.error) throw r.error; return 'guardada: ' + (r.data || 'sin elegir'); }],
     ['Check-in con alimentación y bienestar (mejoras_v16)', async () => { const r = await sb.from('appdipo_checkins').select('alim_semana, who5_total, dosis_snapshot').limit(1); if(r.error) throw r.error; return 'columnas nuevas OK'; }],
     ['Avisos al celular (mejoras_v14)', async () => { const r = await sb.from('appdipo_push').select('dni').limit(1); return r.error && /does not exist|schema cache|relation/i.test(r.error.message) ? (() => { throw r.error; })() : 'tabla OK'; }]
@@ -5326,6 +5327,12 @@ function renderCardTurno(){
       : `Tu turno sugerido es el <b>${fechaLarga(t.fecha)}</b> (${cuando.toLowerCase()}). Reservalo desde ya, con anticipación, para conseguir el horario que más te convenga.`;
     el.style.display = 'block';
     el.innerHTML = `<div class="turno-aviso ${fuerte ? 'fuerte' : ''}"><div class="ta-tit">${tit}</div><div class="ta-txt">${txt}</div><div class="fx-acciones">${btnReservar}${btnYa}</div></div>`;
+  } else if(!t.confirmado && !t.reservado && t.dias > 15){
+    el.style.display = 'block';
+    el.innerHTML = `<div class="turno-aviso"><div class="ta-tit">📅 Tu próxima consulta</div><div class="ta-txt">Tu médico/a te sugirió volver el <b>${fechaLarga(t.fecha)}</b> (faltan ${t.dias} días). Cuando se acerque, te aviso para que reserves tu turno.</div></div>`;
+  } else if(t.reservado && !t.confirmado){
+    el.style.display = 'block';
+    el.innerHTML = `<div class="turno-aviso"><div class="ta-tit">✅ Turno reservado</div><div class="ta-txt">Tu consulta es alrededor del <b>${fechaLarga(t.fecha)}</b>. ¡Te esperamos!</div></div>`;
   } else if(t.confirmado && t.dias >= 0 && t.dias <= 14){
     const tit = t.dias === 0 ? '📅 ¡Tu turno es hoy!' : (t.dias === 1 ? '📅 Tu turno es mañana' : '📅 Tu próximo turno está confirmado');
     el.style.display = 'block';
