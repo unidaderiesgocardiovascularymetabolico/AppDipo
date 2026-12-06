@@ -190,6 +190,11 @@
   .estado.pendiente{background:var(--naranja-claro); color:var(--naranja);}
   .estado.neutro{background:#F0F1F3; color:var(--texto-suave);}
 
+  .med-bloque{border-radius:18px; overflow:hidden; margin-bottom:14px; box-shadow:0 6px 18px rgba(20,60,90,.13); border:1.5px solid var(--gris); background:#fff;}
+  .med-bloque-cab{background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; display:flex; align-items:center; gap:10px; padding:13px 16px;}
+  .med-bloque-ic{font-size:1.5rem;} .med-bloque-t{font-family:'Amiko',serif; font-weight:700; font-size:1.05rem; flex:1;}
+  .med-bloque-n{background:rgba(255,255,255,.25); border-radius:999px; min-width:26px; height:26px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.85rem;}
+  .med-bloque-cuerpo{padding:12px 12px 4px;}
   .med-grupo-tit{font-size:.78rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--texto-suave); margin:14px 0 8px;}
   .med-item{border:1.5px solid var(--gris); border-radius:14px; padding:12px 14px; margin-bottom:8px; background:#fff;}
   .med-nombre{font-weight:700; color:var(--azul); font-size:1rem;}
@@ -221,7 +226,8 @@
   .hero-anillo circle{fill:none; stroke-width:8; stroke-linecap:round;}
   .hero-anillo .bg{stroke:rgba(255,255,255,.25);}
   .hero-anillo .fg{stroke:#fff; transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1);}
-  .hero-num{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:'Amiko',serif; font-weight:700; font-size:1.3rem;}
+  .hero-num small{display:block; font-family:'Encode Sans',sans-serif; font-size:.6rem; font-weight:600; opacity:.85; margin-top:-2px; text-align:center;}
+  .hero-num{text-align:center; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:'Amiko',serif; font-weight:700; font-size:1.3rem;}
   .hero-t1{font-family:'Amiko',serif; font-weight:700; font-size:1.2rem; line-height:1.2;}
   .hero-t2{font-size:.88rem; opacity:.92; margin-top:4px; line-height:1.35;}
   .gran-btn{
@@ -235,6 +241,11 @@
   .g-azul{background:linear-gradient(135deg,#3089CA,#2770A8);}
   .g-teal{background:linear-gradient(135deg,#4DBCBE,#2E9FA1);}
   .g-coral{background:linear-gradient(135deg,#EE6A5F,#D4443A);}
+  .g-ambar{background:linear-gradient(135deg,#EDA93C,#D97F2A);}
+  .g-violeta{background:linear-gradient(135deg,#7B6CD9,#5B4BB8);}
+  .g-celeste{background:linear-gradient(135deg,#43B3D6,#2F86C4);}
+  .gran-mini{min-height:96px; padding:16px 18px;}
+  .gran-btn.bloq{filter:saturate(.3) brightness(1.04); opacity:.88;}
   .g-noche{background:linear-gradient(135deg,#34567A,#1F3A57);}
   .gran-ico{width:62px; height:62px; border-radius:20px; background:rgba(255,255,255,.2); display:flex; align-items:center; justify-content:center; flex-shrink:0; position:relative; z-index:1;}
   .gran-ico svg{width:34px; height:34px;}
@@ -274,6 +285,22 @@
   .sx-res{border-radius:14px; padding:14px; font-size:.9rem; line-height:1.5; margin-bottom:10px;}
   .sx-res.leve{background:var(--verde-claro);} .sx-res.consultar{background:var(--naranja-claro);} .sx-res.urgente{background:#FDECEA; border:2px solid #E25247;}
   .sx-nivel{font-weight:700; margin-bottom:4px;}
+  .nota-imp{background:#FFF6E0; border:2px solid #F0C36B; border-radius:14px; margin:4px 0 12px;}
+  .nota-imp summary{cursor:pointer; list-style:none; font-weight:700; color:#8A5A00; padding:12px 14px; display:flex; align-items:center; min-height:46px;}
+  .nota-imp summary::-webkit-details-marker{display:none;} .nota-imp summary::after{content:'Tocá para leer'; margin-left:auto; font-size:.75rem; font-weight:600; opacity:.8;}
+  .nota-imp[open] summary::after{content:'Cerrar';}
+  .nota-cuerpo{padding:0 14px 14px; font-size:.9rem; line-height:1.5; color:#5C4300;}
+  .turno-aviso{background:linear-gradient(135deg,#E8F3FB,#F2FAFA); border:2px solid #9CCBEA; border-radius:18px; padding:16px; margin-bottom:14px;}
+  .turno-aviso.fuerte{background:linear-gradient(135deg,#FFF1EF,#FFF8E8); border-color:#EE8A80;}
+  .ta-tit{font-family:'Amiko',serif; font-weight:700; font-size:1.08rem; margin-bottom:6px;} .ta-txt{font-size:.92rem; line-height:1.45;}
+  .turno-ok{background:var(--verde-claro); color:#166B4A; font-weight:700; border-radius:12px; padding:12px 14px; margin-top:10px; font-size:.92rem;}
+  .fx-primera{background:#fff; border:2px solid var(--azul); border-radius:18px; padding:16px; margin-bottom:14px; box-shadow:0 6px 18px rgba(20,60,90,.1);}
+  .fx-primera.pend{border-color:#EDA93C; background:#FFFBF2;}
+  .fp-tit{font-family:'Amiko',serif; font-weight:700; font-size:1.05rem; color:var(--azul);} .fp-fecha{font-weight:700; font-size:1.15rem; margin-top:2px;}
+  .fp-txt{font-size:.9rem; line-height:1.45;} .fp-hint{font-size:.8rem; color:var(--texto-suave); margin-top:6px;}
+  .fp-fila{display:flex; justify-content:space-between; align-items:center; gap:12px;}
+  .fp-sem{background:var(--azul); color:#fff; border-radius:16px; padding:8px 14px; text-align:center; min-width:84px;} .fp-sem b{font-size:1.7rem; display:block; line-height:1.1; font-family:'Amiko',serif;} .fp-sem small{font-size:.62rem; opacity:.9; display:block; line-height:1.15;}
+  .fp-cambiar{background:none; border:none; color:var(--azul); font-weight:700; font-family:inherit; cursor:pointer; padding:8px 0 0; font-size:.85rem;}
   .fx-aviso{font-size:.76rem; color:var(--texto-suave); margin:14px 4px; line-height:1.45;}
   /* evolución */
   .evo-head{background:linear-gradient(135deg,#34567A,#3089CA); color:#fff; border-radius:22px; padding:20px; margin-bottom:14px; box-shadow:0 10px 24px rgba(20,60,90,.2);}
@@ -1074,6 +1101,36 @@
   .dia-semana-btn.futuro{opacity:0.4; cursor:default;}
   .calendario-etiqueta{font-size:0.82rem; color:var(--texto-suave); margin-top:12px; text-align:center;}
   .vacio-semana{text-align:center; color:var(--texto-suave); font-size:0.9rem; padding:24px 16px; line-height:1.5;}
+  /* ═══ Cuestionarios ═══ */
+  .ef-caja{background:#fff;border-radius:22px;padding:22px 18px;box-shadow:0 6px 24px rgba(48,137,202,.14);margin:6px 0 16px;}
+  .ef-intro{text-align:center;}
+  .ef-gran-ico{font-size:3.2rem;line-height:1;margin-bottom:6px;}
+  .ef-caja h2{margin:0 0 8px;color:var(--azul);font-size:1.35rem;}
+  .ef-reglas{list-style:none;padding:0;margin:14px 0;text-align:left;font-size:.95rem;line-height:1.45;}
+  .ef-reglas li{background:#F3F9FD;border-radius:12px;padding:10px 12px;margin-bottom:8px;}
+  .ef-go{display:block;width:100%;border:none;border-radius:16px;padding:16px;font-size:1.1rem;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--azul),var(--teal));cursor:pointer;margin-top:10px;}
+  .ef-link{display:inline-block;margin:4px 0 8px;color:var(--azul);font-weight:700;text-decoration:none;border:1.5px solid var(--azul);border-radius:12px;padding:9px 14px;}
+  .ef-prog{height:10px;background:#E6EEF5;border-radius:6px;overflow:hidden;}
+  .ef-prog-b{height:100%;background:linear-gradient(90deg,var(--azul),var(--teal));border-radius:6px;transition:width .3s;}
+  .ef-cuenta{font-size:.8rem;color:#7a8a99;margin:6px 0 14px;text-align:right;}
+  .ef-q{font-size:1.25rem;font-weight:700;line-height:1.35;color:#23384a;margin-bottom:18px;min-height:3.4em;}
+  .ef-opc{display:grid;gap:9px;}
+  .ef-op{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid #DCE8F2;background:#fff;border-radius:16px;padding:14px 16px;font-size:1.05rem;font-weight:600;color:#23384a;cursor:pointer;}
+  .ef-op .ef-e{font-size:1.5rem;}
+  .ef-op:active,.ef-op.on{border-color:var(--azul);background:#EAF4FB;}
+  .ef-ayuda-btn{margin-top:14px;background:none;border:none;color:var(--azul);font-weight:700;font-size:.95rem;cursor:pointer;padding:6px 0;}
+  .ef-ayuda{background:#FFF8E6;border-left:4px solid #EDA93C;border-radius:10px;padding:11px 13px;font-size:.93rem;line-height:1.45;color:#5a4a1c;}
+  .ef-nav{display:flex;justify-content:space-between;margin-top:12px;}
+  .ef-atras{background:none;border:none;color:#7a8a99;font-size:.95rem;cursor:pointer;padding:6px 0;}
+  .ef-res{margin:8px 0;}
+  .ef-fila{background:#fff;border-radius:16px;padding:13px 14px;margin-bottom:10px;box-shadow:0 2px 10px rgba(0,0,0,.05);}
+  .ef-fila-t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:1rem;}
+  .ef-nivel{color:#fff;border-radius:20px;padding:3px 11px;font-size:.78rem;font-weight:700;white-space:nowrap;}
+  .ef-barra{height:12px;background:#EEF3F7;border-radius:7px;overflow:hidden;margin:9px 0 6px;}
+  .ef-barra div{height:100%;border-radius:7px;}
+  .ef-fila-s{font-size:.84rem;color:#5d6e7e;line-height:1.4;}
+  .ef-cmp{display:inline-block;margin-left:6px;font-weight:700;}
+  .ef-cmp.baja{color:#2c8f91;} .ef-cmp.sube{color:#c2680e;} .ef-cmp.igual{color:#7a8a99;}
 </style>
 </head>
 <body>
@@ -1141,19 +1198,35 @@
           <span class="gran-txt"><span class="gran-tit">Mi información</span><span class="gran-sub">Mis medicaciones y mi próximo turno</span><span class="estado neutro" id="estadoInfo">Cargando...</span></span>
           <span class="gran-flecha"><svg class="menu-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg></span>
         </button>
+        <button type="button" class="gran-btn g-ambar" data-ir="informacion">
+          <span class="gran-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span>
+          <span class="gran-txt"><span class="gran-tit">Lo que tengo que saber</span><span class="gran-sub">Lo que mi médico/a preparó para mí</span><span class="estado neutro">Para leer con calma</span></span>
+          <span class="gran-flecha"><svg class="menu-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg></span>
+        </button>
         <button type="button" class="gran-btn g-teal" data-ir="farmaco">
           <span class="gran-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3.5l4.5 4.5M14 5.5l4.5 4.5M6 15l8-8 4.5 4.5-8 8H6z"/><path d="M4 20l2-2"/><line x1="11" y1="10" x2="14" y2="13"/></svg></span>
-          <span class="gran-txt"><span class="gran-tit">Mi tratamiento farmacológico</span><span class="gran-sub">Cómo aplicarlo, cuidados y qué hacer si algo me cae mal</span><span class="estado neutro" id="estadoFarmaco">Cargando...</span></span>
+          <span class="gran-txt"><span class="gran-tit">Mi tratamiento farmacológico</span><span class="gran-sub">Toda la información que necesitás y debés conocer</span><span class="estado neutro" id="estadoFarmaco">Cargando...</span></span>
           <span class="gran-flecha"><svg class="menu-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg></span>
         </button>
         <button type="button" class="gran-btn g-coral" data-ir="dia">
           <span class="gran-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg></span>
-          <span class="gran-txt"><span class="gran-tit">Mi día</span><span class="gran-sub">Cómo me siento, alimentación, actividad y mis dudas</span><span class="estado neutro" id="estadoDia">Cargando...</span></span>
+          <span class="gran-txt"><span class="gran-tit">Mi día</span><span class="gran-sub">Registremos cómo te sentís, tu alimentación, actividad física y dudas</span><span class="estado neutro" id="estadoDia">Cargando...</span></span>
+          <span class="gran-flecha"><svg class="menu-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg></span>
+        </button>
+        <button type="button" class="gran-btn gran-mini g-celeste" id="btnCheckinHome" data-ir="checkin">
+          <span class="gran-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2 12 6 12 9 5 13 19 16 12 22 12"/></svg></span>
+          <span class="gran-txt"><span class="gran-tit">Cómo me fue esta semana</span><span class="gran-sub" id="subCheckin">Hambre, saciedad y cómo me cae el tratamiento</span><span class="estado neutro" id="estadoCheckin">Cargando...</span></span>
           <span class="gran-flecha"><svg class="menu-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg></span>
         </button>
         <button type="button" class="gran-btn g-noche" data-ir="evolucion">
           <span class="gran-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 17 9 11 13 15 21 6"/><polyline points="15 6 21 6 21 12"/></svg></span>
           <span class="gran-txt"><span class="gran-tit">Mi evolución</span><span class="gran-sub">Bienestar, hábitos, músculo y grasa visceral</span><span class="estado neutro" id="estadoConstancia">Cargando...</span></span>
+          <span class="gran-flecha"><svg class="menu-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg></span>
+        </button>
+
+        <button type="button" class="gran-btn g-violeta" data-ir="cuestionarios">
+          <span class="gran-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>
+          <span class="gran-txt"><span class="gran-tit">Mis cuestionarios</span><span class="gran-sub">Breves y fáciles: nos ayudan a armar tu plan</span><span class="estado neutro" id="estadoCuest">Cargando...</span></span>
           <span class="gran-flecha"><svg class="menu-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg></span>
         </button>
 
@@ -1282,6 +1355,7 @@
           </div>
         </div>
 
+        <div class="card" data-sec="alim" style="padding-bottom:6px;"><details class="nota-imp"><summary>⚠️ Importante leer</summary><div class="nota-cuerpo">Los objetivos de alimentación que ves acá son los <b>parámetros GENERALES de un patrón alimentario mediterráneo</b>. Son un punto de partida: se pueden <b>ajustar y personalizar</b> para tener en cuenta tus individualidades (edad, enfermedades, gustos, cultura, horarios). Además, según la <b>actividad física</b> que hagas, tus necesidades pueden cambiar: <b>consultá a un/a especialista en nutrición</b> para adaptarlos a vos.</div></details></div>
         <div class="card" data-sec="alim">
           <h3>🥗 Alimentación DASH de hoy</h3>
           <p class="campo-opcional-label" style="margin-bottom:12px;">Tocá un botón por cada porción que comas. Cuando completás las porciones de un grupo, se pinta en verde y se suma a la línea de arriba. Si te equivocás, tocá de nuevo para sacarla. Tocá "¿Qué cuenta acá?" si tenés dudas sobre algún grupo.</p>
@@ -1386,12 +1460,7 @@
           <span class="menu-texto"><span class="menu-titulo">Mensajes de mi médico/a</span><span class="menu-sub">Devoluciones y recomendaciones</span><span class="estado neutro" id="estadoMensajes">Cargando...</span></span>
           <svg class="menu-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
         </button>
-        <button type="button" class="menu-grande" data-ir="informacion" >
-          <span class="menu-icono ic-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h5"/></svg></span>
-          <span class="menu-texto"><span class="menu-titulo">Información importante</span><span class="menu-sub">Lo que mi médico/a preparó para mí</span></span>
-          <svg class="menu-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
-        </button>
-        <button type="button" class="menu-grande" id="btnDatosPersonales">
+                <button type="button" class="menu-grande" id="btnDatosPersonales">
           <span class="menu-icono ic-azul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c0-4.2 3.4-6.5 7.5-6.5s7.5 2.3 7.5 6.5"/></svg></span>
           <span class="menu-texto"><span class="menu-titulo">Mis datos personales</span><span class="menu-sub">Edad, sexo y altura</span></span>
           <svg class="menu-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
@@ -1430,16 +1499,16 @@
           <span class="menu-texto"><span class="menu-titulo">Mi meta de la semana</span><span class="menu-sub">Una cosa concreta que quiero lograr</span><span class="estado neutro" id="estadoMeta">Cargando...</span></span>
           <svg class="menu-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
         </button>
-        <button type="button" class="menu-grande" data-ir="checkin" >
-          <span class="menu-icono ic-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2 12 6 12 9 5 13 19 16 12 22 12"/></svg></span>
-          <span class="menu-texto"><span class="menu-titulo">Cómo me fue esta semana</span><span class="menu-sub">Hambre, saciedad y cómo me cae el tratamiento</span><span class="estado neutro" id="estadoCheckin">Cargando...</span></span>
-          <svg class="menu-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
-        </button>
         <button type="button" class="menu-grande" data-ir="dudas" >
           <span class="menu-icono ic-azul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path d="M9.7 9.5a2.4 2.4 0 1 1 3.4 2.2c-.7.4-1.1.8-1.1 1.6"/><line x1="12" y1="16.3" x2="12.01" y2="16.3"/></svg></span>
-          <span class="menu-texto"><span class="menu-titulo">Mi duda para consultar</span><span class="menu-sub">Anotala acá y la ve mi médico/a</span></span>
+          <span class="menu-texto"><span class="menu-titulo">Mi duda para consultar</span><span class="menu-sub">Anotala acá y la leemos juntos en el consultorio</span></span>
           <svg class="menu-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
         </button>
+      </div>
+
+      <!-- ---- MIS CUESTIONARIOS ---- -->
+      <div class="panel" id="panel-cuestionarios">
+        <div id="cuestContenido"><div class="vacio">Cargando...</div></div>
       </div>
 
       <!-- ---- MI EVOLUCIÓN ---- -->
@@ -1569,6 +1638,11 @@
       </div>
     </div>
 
+    <div class="campo">
+      <label for="perfilOcupacion">Oficio, empleo o profesión (opcional)</label>
+      <input type="text" id="perfilOcupacion" maxlength="80" placeholder="Ej: docente, albañil, administrativa, jubilado...">
+    </div>
+
     <div class="campo-condicional" id="campoEmbarazo">
       <div class="campo-si-no">
         <span class="nombre">¿Estás embarazada?</span>
@@ -1599,7 +1673,7 @@
   <div class="consent-box">
     <h3>Tus datos y la investigación</h3>
     <p>En AppDipo cargás tu peso, tus medidas, tus hábitos, cómo te sentís y cómo te va con el tratamiento. Con esa información tu médico/a te acompaña mejor.</p>
-    <p>Además, los datos de muchas personas juntas pueden ayudar a entender qué funciona mejor en el tratamiento de la obesidad. Por eso te pedimos permiso para usarlos en investigación.</p>
+    <p><b>Nos ayudaría mucho, como equipo, contar con tus datos para investigaciones que impacten en la salud de todos los pacientes.</b> Los datos de muchas personas juntas permiten entender qué funciona mejor en el tratamiento de la obesidad. Por eso te pedimos permiso para usarlos.</p>
     <ul>
       <li>Se usarían <b>sin tu nombre ni tu DNI</b>: solo con un código.</li>
       <li>Se analizarían junto con los de otras personas. Si se publica algo, nadie podrá identificarte.</li>
@@ -1751,6 +1825,7 @@ const modalPerfil = document.getElementById('modalPerfil');
 const perfilEdad = document.getElementById('perfilEdad');
 const perfilSexo = document.getElementById('perfilSexo');
 const perfilAltura = document.getElementById('perfilAltura');
+const perfilOcupacion = document.getElementById('perfilOcupacion');
 const perfilEmbarazo = document.getElementById('perfilEmbarazo');
 const perfilMenopausia = document.getElementById('perfilMenopausia');
 const campoEmbarazo = document.getElementById('campoEmbarazo');
@@ -1793,6 +1868,7 @@ function abrirModalPerfil(obligatorio){
   perfilEdad.value = pacienteActual?.edad ?? '';
   perfilSexo.value = pacienteActual?.sexo ?? '';
   perfilAltura.value = pacienteActual?.altura_cm ?? '';
+  perfilOcupacion.value = pacienteActual?.ocupacion ?? '';
   perfilEmbarazo.checked = !!pacienteActual?.embarazo;
   perfilMenopausia.checked = !!pacienteActual?.menopausia;
   actualizarVisibilidadCamposPerfil();
@@ -1831,12 +1907,15 @@ async function guardarPerfil(){
     embarazo: campoEmbarazo.classList.contains('mostrar') ? perfilEmbarazo.checked : false,
     menopausia: campoMenopausia.classList.contains('mostrar') ? perfilMenopausia.checked : false
   };
-
-  const { data: actualizados, error } = await sb
+  const ocup = perfilOcupacion.value.trim();
+  let { data: actualizados, error } = await sb
     .from('appdipo_pacientes')
-    .update(payload)
+    .update({ ...payload, ocupacion: ocup || null })
     .eq('dni', pacienteActual.dni)
     .select();
+  if(error && /ocupacion/i.test(error.message || '')){   // todavía no se corrió mejoras_v8.sql
+    ({ data: actualizados, error } = await sb.from('appdipo_pacientes').update(payload).eq('dni', pacienteActual.dni).select());
+  } else if(!error) payload.ocupacion = ocup || null;
 
   btn.disabled = false;
   btn.textContent = 'Guardar datos';
@@ -2048,8 +2127,11 @@ async function cargarPaciente(){
     }
 
     pacienteActual = data;
-    const nombre = data.pacientes ? `${data.pacientes.nombre || ''}`.trim() : '';
-    document.getElementById('nombrePaciente').textContent = nombre || 'Paciente';
+    let nombre = data.pacientes ? `${data.pacientes.nombre || ''}`.trim() : '';
+    const nomRpc = await obtenerInicio();
+    try{ traerCuestionarios(); }catch(e){}
+    if(!nombre) nombre = nomRpc || '';
+    document.getElementById('nombrePaciente').textContent = nombreBonito(nombre) || 'Hola';
 
     vistaLogin.style.display = 'none';
     vistaApp.style.display = 'flex';
@@ -2096,21 +2178,61 @@ const TITULOS_PANEL = {
   miinfo:'Mi información', farmaco:'Mi tratamiento farmacológico', dia:'Mi día', evolucion:'Mi evolución',
   registro:'¿Cómo me siento hoy?', habitos:'Mis hábitos', medidas:'Mis medidas',
   resumen:'Detalle de la semana', historial:'Peso, cintura y logros', composicion:'Mi composición corporal',
-  informacion:'Información importante', ayuda:'Ayuda',
+  informacion:'Lo que tengo que saber', ayuda:'Ayuda', cuestionarios:'Mis cuestionarios',
   metas:'Mi meta de la semana', mensajes:'Mensajes de mi médico/a',
   checkin:'Cómo me fue esta semana', dudas:'Mi duda para consultar'
 };
 // A qué pantalla "cuelga" cada una (el botón Volver dice a dónde lleva)
 const PADRE_PANEL = {
-  registro:'Mi día', habitos:'Mi día', medidas:'Mi día', metas:'Mi día', checkin:'Mi día', dudas:'Mi día',
-  mensajes:'Mi información', informacion:'Mi información',
+  registro:'Mi día', habitos:'Mi día', medidas:'Mi día', metas:'Mi día', dudas:'Mi día',
+  mensajes:'Mi información',
   composicion:'Mi evolución', historial:'Mi evolución', resumen:'Mi evolución',
   'info-detalle':'Información'
 };
 
 function saludoSegunHora(){
   const h = new Date().getHours();
-  return h < 12 ? 'Buen día,' : (h < 20 ? 'Buenas tardes,' : 'Buenas noches,');
+  const pools = {
+    man:['☀️','🌞','🌈','🌻','💪','✨','🚀','😄'],
+    tar:['🌤️','💪','🌿','😄','✨','🚀','🍀','🌟'],
+    noc:['🌙','⭐','🌟','😊','✨','🍀','💫']
+  };
+  const k = h < 12 ? 'man' : (h < 20 ? 'tar' : 'noc');
+  const e = pools[k][Math.floor(Math.random() * pools[k].length)];
+  const t = k === 'man' ? '¡Buen día!' : (k === 'tar' ? '¡Buenas tardes!' : '¡Buenas noches!');
+  return t + ' ' + e;
+}
+// El emoji del saludo va cambiando mientras la persona está en el inicio
+setInterval(() => {
+  const el = document.getElementById('saludoHora');
+  if(el && el.offsetParent !== null && document.getElementById('panel-inicio').classList.contains('active')) el.textContent = saludoSegunHora();
+}, 8000);
+
+// ── Nombre e inicio del recorrido (día 0 = primera vez que abre la app) ──
+let primerIngreso = null; // 'YYYY-MM-DD' local
+let proxConsultaFecha = null, turnoReservadoFecha = null, linkTurnos = '';
+async function obtenerInicio(){
+  let nombre = null, ing = null;
+  try{
+    const { data, error } = await sb.rpc('appdipo_mi_inicio');
+    if(!error && data){ nombre = data.nombre || null; ing = data.primer_ingreso || null; proxConsultaFecha = data.proxima_consulta_fecha || null; turnoReservadoFecha = data.turno_reservado_fecha || null; fechaPrimeraAplicacion = data.fecha_primera_aplicacion || null; primeraDeUrcym = !!data.primera_de_urcym; tratUrcym = Array.isArray(data.tratamientos) ? data.tratamientos : []; }
+    else if(error) console.warn('[mi_inicio] falta mejoras_v7.sql:', error.message);
+  }catch(e){}
+  try{ const { data: lk } = await sb.from('appdipo_config').select('valor').eq('clave', 'turnos_link').maybeSingle(); if(lk && /^https?:\/\//i.test((lk.valor || '').trim())) linkTurnos = lk.valor.trim(); }catch(e){}
+  if(!fechaPrimeraAplicacion){ try{ fechaPrimeraAplicacion = localStorage.getItem('appdipo_primera_' + pacienteActual.dni) || null; }catch(e){} }
+  const clave = 'appdipo_ingreso_' + pacienteActual.dni;
+  let local = null;
+  try{ local = localStorage.getItem(clave); }catch(e){}
+  if(ing){ primerIngreso = fechaISO(new Date(ing)); }
+  else {
+    primerIngreso = local || fechaISO(new Date());
+    try{ localStorage.setItem(clave, primerIngreso); }catch(e){}
+  }
+  return nombre;
+}
+function nombreBonito(n){
+  const w = String(n || '').trim().split(/\s+/)[0] || '';
+  return w ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : '';
 }
 
 function mostrarPanel(nombre, titulo, modo){
@@ -2133,6 +2255,7 @@ function mostrarPanel(nombre, titulo, modo){
   if(nombre === 'checkin') cargarCheckin();
   if(nombre === 'miinfo'){ renderCardTurno(); cargarMedicacionPac(); renderObjetivos(); }
   if(nombre === 'farmaco') cargarFarmaco();
+  if(nombre === 'cuestionarios') cargarCuestionarios();
   if(nombre === 'dia') actualizarEstadoInicio();
   if(nombre === 'evolucion'){ cargarEvolucion(); actualizarEstadoClinico(); }
   if(nombre === 'dudas') cargarDudas();
@@ -2164,7 +2287,10 @@ window.addEventListener('popstate', e=>{
 document.getElementById('btnVolver').addEventListener('click', volverAtras);
 document.addEventListener('click', e=>{
   const btn = e.target.closest('[data-ir]');
-  if(btn) irA(btn.dataset.ir, btn.dataset.titulo, btn.dataset.modo);
+  if(btn){
+    if(btn.dataset.ir === 'checkin'){ const ck0 = checkinHabilitado(); if(!ck0.ok){ mostrarToast(ck0.msg, false); return; } }
+    irA(btn.dataset.ir, btn.dataset.titulo, btn.dataset.modo);
+  }
 });
 
 // ═══ ESTADO AUTOMÁTICO EN EL INICIO (qué falta cargar hoy) ═══
@@ -3288,8 +3414,26 @@ async function traerAntClinica(){
   antClinica = ant;
   return ant;
 }
-const GRUPO_MED_TXT = { Antihipertensivo:'Presión arterial', 'Antidiabético':'Diabetes / glucosa', Antiobesidad:'Tratamiento de la obesidad',
-  Hipolipemiante:'Colesterol y grasas', Antiagregante:'Protección cardiovascular', Anticoagulante:'Anticoagulación', 'Antiarrítmico':'Ritmo cardíaco', Otro:'Otros', otros:'Otros' };
+// Cada bloque tiene su identidad. Semaglutida, tirzepatida y liraglutida (y otros antiobesidad) van siempre a Adiposidad.
+const MED_BLOQUES = {
+  adiposidad:{ t:'Adiposidad (obesidad)', ic:'🎯', c1:'#4DBCBE', c2:'#2E9FA1' },
+  dislipemia:{ t:'Dislipemia (colesterol)', ic:'🩸', c1:'#EE6A5F', c2:'#D4443A' },
+  presion:{ t:'Presión arterial', ic:'❤️', c1:'#3089CA', c2:'#2770A8' },
+  diabetes:{ t:'Diabetes / glucosa', ic:'🍬', c1:'#8B6FD1', c2:'#6B4FB5' },
+  cardio:{ t:'Protección cardiovascular', ic:'🛡️', c1:'#34567A', c2:'#1F3A57' },
+  otros:{ t:'Otros medicamentos', ic:'💊', c1:'#7A8794', c2:'#5B6670' }
+};
+const RX_ADIPOSIDAD = /semaglut|obetide|ozempic|wegovy|tirzepat|dutide|mounjaro|liraglut|saxenda|victoza|orlistat|naltrex|bupropi|fentermin|setmelan|dulaglut/i;
+function bloqueMed(m){
+  if(RX_ADIPOSIDAD.test(m.farmaco || '')) return 'adiposidad';
+  const g = String(m.grupo || '').toLowerCase();
+  if(/obes|adipos/.test(g)) return 'adiposidad';
+  if(/lip|colest|estatin/.test(g)) return 'dislipemia';
+  if(/hipert|presi/.test(g)) return 'presion';
+  if(/diab|glu|hipogluc/.test(g)) return 'diabetes';
+  if(/agreg|coag|antiarr|cardio/.test(g)) return 'cardio';
+  return 'otros';
+}
 
 async function cargarMedicacionPac(){
   const cont = document.getElementById('cardMedicacion');
@@ -3300,15 +3444,18 @@ async function cargarMedicacionPac(){
     return;
   }
   const grupos = {};
-  meds.forEach(m => { (grupos[m.grupo || 'Otro'] = grupos[m.grupo || 'Otro'] || []).push(m); });
+  meds.forEach(m => { const k = bloqueMed(m); (grupos[k] = grupos[k] || []).push(m); });
   const fIni = iso => iso ? aFechaLocal(iso).toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric'}) : '';
-  const html = Object.keys(grupos).map(g => `
-    <div class="med-grupo-tit">${escH(GRUPO_MED_TXT[g] || g)}</div>
-    ${grupos[g].map(m => `<div class="med-item">
-      <div class="med-nombre">${escH(m.farmaco)}</div>
-      <div class="med-det">${[m.dosis, m.frecuencia].filter(Boolean).map(escH).join(' · ') || 'Consultá la indicación con tu médico/a'}</div>
-      ${m.fecha_inicio ? `<div class="med-desde">Desde ${fIni(m.fecha_inicio)}</div>` : ''}
-    </div>`).join('')}`).join('');
+  const orden = Object.keys(MED_BLOQUES).filter(k => grupos[k]);
+  const html = orden.map(k => { const B = MED_BLOQUES[k]; return `
+    <div class="med-bloque" style="--c1:${B.c1}; --c2:${B.c2};">
+      <div class="med-bloque-cab"><span class="med-bloque-ic">${B.ic}</span><span class="med-bloque-t">${B.t}</span><span class="med-bloque-n">${grupos[k].length}</span></div>
+      <div class="med-bloque-cuerpo">${grupos[k].map(m => `<div class="med-item">
+        <div class="med-nombre">${escH(m.farmaco)}</div>
+        <div class="med-det">${[m.dosis, m.frecuencia].filter(Boolean).map(escH).join(' · ') || 'Consultá la indicación con tu médico/a'}</div>
+        ${m.fecha_inicio ? `<div class="med-desde">Desde ${fIni(m.fecha_inicio)}</div>` : ''}
+      </div>`).join('')}</div>
+    </div>`; }).join('');
   cont.innerHTML = `<h3>💊 Mi medicación</h3>
     <p class="campo-opcional-label" style="margin:0 0 10px;">Esta es la medicación que tu médico/a tiene registrada hoy. No cambies ni suspendas nada sin consultarle.</p>
     ${html}`;
@@ -3317,7 +3464,7 @@ async function cargarMedicacionPac(){
     const { data } = await sb.from('appdipo_tratamiento_eventos').select('*').eq('dni', pacienteActual.dni).order('fecha', { ascending:false }).limit(8);
     if(data && data.length){
       const ET = { inicio:'Inicio', cambio_dosis:'Cambio de dosis', cambio_medicacion:'Cambio de medicación', suspension:'Suspensión', otro:'Otro' };
-      cont.insertAdjacentHTML('beforeend', `<div class="med-grupo-tit" style="margin-top:18px;">Cambios en mi tratamiento</div>` +
+      cont.insertAdjacentHTML('beforeend', `<div class="med-grupo-tit" style="margin-top:10px;">Cambios en mi tratamiento</div>` +
         data.map(e => `<div class="med-item"><div class="med-nombre">${escH(ET[e.tipo] || e.tipo)}${e.medicamento ? ' · ' + escH(e.medicamento) : ''}</div>
         <div class="med-det">${[e.dosis].filter(Boolean).map(escH).join('')}</div><div class="med-desde">${fIni(e.fecha)}</div></div>`).join(''));
     }
@@ -3366,15 +3513,21 @@ async function actualizarEstadoClinico(){
   let meds = [];
   try{
     meds = await traerMedClinica();
-    const t = pacienteActual && pacienteActual.proximo_turno ? new Date(pacienteActual.proximo_turno) : null;
-    const turnoOk = t && !isNaN(t) && t.getTime() >= Date.now() - 3600000;
-    if(turnoOk) setEstado('estadoInfo', 'Turno: ' + t.toLocaleDateString('es-AR', { day:'2-digit', month:'2-digit' }), 'ok');
+    const t = turnoActual();
+    const ddmm = t ? aFechaLocal(t.fecha).toLocaleDateString('es-AR', { day:'2-digit', month:'2-digit' }) : '';
+    if(t && t.confirmado) setEstado('estadoInfo', 'Turno: ' + ddmm, 'ok');
+    else if(t && t.reservado) setEstado('estadoInfo', 'Turno reservado ✓', 'ok');
+    else if(t && t.dias <= 15) setEstado('estadoInfo', 'Reservá tu turno · ' + ddmm, 'pendiente');
+    else if(t) setEstado('estadoInfo', 'Turno sugerido: ' + ddmm, 'neutro');
     else setEstado('estadoInfo', meds.length ? `${meds.length} ${meds.length === 1 ? 'medicamento' : 'medicamentos'}` : 'Ver mis datos', 'neutro');
   }catch(e){ setEstado('estadoInfo', 'Tocá para abrir', 'neutro'); }
   try{
     try{ const { data } = await sb.from('appdipo_tratamiento_eventos').select('*').eq('dni', pacienteActual.dni).order('fecha', { ascending:false }).limit(20); if(data) tratamientoPac = data; }catch(e){}
     const mios = detectarFarmacos();
-    setEstado('estadoFarmaco', mios.length ? FARMACOS[mios[0]].nombre + ' · ' + FARMACOS[mios[0]].frec : 'Información y cuidados', mios.length ? 'ok' : 'neutro');
+    const ti = infoTratamiento();
+    setEstado('estadoFarmaco', mios.length ? (ti && ti.semana ? 'Semana ' + ti.semana + ' · ' : '') + FARMACOS[mios[0]].nombre : 'Información y cuidados', mios.length ? (fechaPrimeraAplicacion ? 'ok' : 'pendiente') : 'neutro');
+    if(mios.length && !fechaPrimeraAplicacion) setEstado('estadoFarmaco', 'Cargá tu primera aplicación', 'pendiente');
+    actualizarBotonCheckin();
   }catch(e){ setEstado('estadoFarmaco', 'Tocá para abrir', 'neutro'); }
   try{
     const ant = await traerAntClinica();
@@ -3390,15 +3543,16 @@ async function actualizarEstadoClinico(){
 function renderHero(fechas, c){
   const semana = obtenerDiasSemanaActual().map(fechaISO);
   const n = semana.filter(f => fechas.includes(f)).length;
+  const d = Math.max(0, Math.round(dif(primerIngreso || fechaISO(new Date()), fechaISO(new Date()))));
+  const dia = d % 7, sem = Math.floor(d / 7) + 1;
   const arco = document.getElementById('heroArco');
-  if(arco) arco.style.strokeDashoffset = String(213.63 * (1 - n / 7));
-  document.getElementById('heroNum').textContent = n + '/7';
+  if(arco) arco.style.strokeDashoffset = String(213.63 * (1 - dia / 7));
+  document.getElementById('heroNum').innerHTML = `<span>${dia}/7<small>día</small></span>`;
   let t1, t2;
-  if(n === 0){ t1 = 'Empecemos la semana'; t2 = 'Cargá tu primer día: con un minuto alcanza.'; }
-  else if(n <= 2){ t1 = '¡Buen comienzo!'; t2 = 'Ya sumaste ' + n + (n === 1 ? ' día' : ' días') + ' esta semana.'; }
-  else if(n <= 5){ t1 = '¡Semana activa!'; t2 = 'Llevás ' + n + ' de 7 días cargados. Seguí así.'; }
-  else { t1 = '¡Semana casi completa!'; t2 = 'Esto es constancia de verdad. ¡Felicitaciones!'; }
-  if(c && c.racha >= 2) t2 += ' · ' + c.racha + ' semanas seguidas';
+  if(d === 0){ t1 = '¡Hoy empieza tu camino! 🌱'; t2 = 'Este es tu día 0. Contanos cómo te sentís: con un minuto alcanza.'; }
+  else if(dia === 0){ t1 = '¡Arranca tu semana ' + sem + '! 🚀'; t2 = 'Nuevo ciclo de 7 días. ¡Vamos con todo!'; }
+  else { t1 = 'Día ' + dia + ' de 7 · semana ' + sem; t2 = n === 0 ? 'Todavía no cargaste nada esta semana. ¡Hoy es un buen día para empezar!' : 'Cargaste ' + n + (n === 1 ? ' día' : ' días') + ' esta semana. ¡Seguí así!'; }
+  if(d > 0 && c && c.racha >= 2) t2 += ' · ' + c.racha + ' semanas seguidas';
   document.getElementById('heroT1').textContent = t1;
   document.getElementById('heroT2').textContent = t2;
 }
@@ -3430,8 +3584,83 @@ function renderObjetivos(){
   if(pacienteActual.objetivo_sueno_horas) filas.push(`<div class="resumen-item"><span class="resumen-icono">😴</span><span>Sueño: <b>${pacienteActual.objetivo_sueno_horas} hs</b> por noche</span></div>`);
   if(pacienteActual.objetivo_pasos_diarios) filas.push(`<div class="resumen-item"><span class="resumen-icono">👟</span><span>Pasos: <b>${Number(pacienteActual.objetivo_pasos_diarios).toLocaleString('es-AR')}</b> por día</span></div>`);
   cont.innerHTML = filas.length
-    ? `<h3>🎯 Mis objetivos</h3>${filas.join('')}`
+    ? `<h3>🎯 Mis objetivos</h3><details class="nota-imp"><summary>⚠️ Importante leer</summary><div class="nota-cuerpo">Los objetivos de alimentación que ves acá son los <b>parámetros GENERALES de un patrón alimentario mediterráneo</b>. Son un punto de partida: se pueden <b>ajustar y personalizar</b> para tener en cuenta tus individualidades (edad, enfermedades, gustos, cultura, horarios). Además, según la <b>actividad física</b> que hagas, tus necesidades pueden cambiar: <b>consultá a un/a especialista en nutrición</b> para adaptarlos a vos.</div></details>${filas.join('')}`
     : '<h3>🎯 Mis objetivos</h3><div class="vacio">Tu médico/a todavía no cargó tus objetivos.</div>';
+}
+
+
+// ═══ PRIMERA APLICACIÓN: de acá se calcula todo (semana de tratamiento, día de aplicación, check-in) ═══
+let fechaPrimeraAplicacion = null;   // 'YYYY-MM-DD'
+let primeraDeUrcym = false, tratUrcym = [];   // tratamiento cargado por el equipo en URCyM ("Nuevo tratamiento")
+const DIAS_SEM = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+function claveFarmacoActual(){ return detectarFarmacos()[0] || null; }
+function infoTratamiento(){
+  const f = fechaPrimeraAplicacion; if(!f) return null;
+  const k = claveFarmacoActual();
+  const diario = k === 'liraglutida';
+  const hoy = fechaISO(new Date());
+  const d = Math.round(dif(f, hoy));
+  const wd = aFechaLocal(f).getDay();
+  let prox = hoy;
+  if(!diario){ const h = aFechaLocal(hoy); const delta = (wd - h.getDay() + 7) % 7; h.setDate(h.getDate() + delta); prox = fechaISO(h); }
+  const dp = Math.round(dif(hoy, prox));
+  return { f, k, diario, semana: d >= 0 ? Math.floor(d / 7) + 1 : 0, dias:d, diaNombre: DIAS_SEM[wd], prox, diasProx: dp, hoyEsDia: dp === 0 };
+}
+function checkinHabilitado(){
+  const tiene = detectarFarmacos().length > 0;
+  if(!tiene && !fechaPrimeraAplicacion) return { ok:true, sub:'Hambre, saciedad y cómo me cae el tratamiento', estado:null };
+  const t = infoTratamiento();
+  if(!t) return { ok:false, msg:'Primero contanos la fecha de tu primera aplicación, en “Mi tratamiento farmacológico”.', sub:'Primero cargá tu primera aplicación', estado:'Falta tu primera aplicación' };
+  if(t.hoyEsDia) return { ok:true, sub:'Hoy es tu día de aplicación: contanos cómo te fue', estado:null };
+  const cuando = t.diasProx === 1 ? 'mañana' : `el ${t.diaNombre}`;
+  return { ok:false, msg:`Se habilita el día de tu aplicación: ${cuando}.`, sub:'Se habilita los días de aplicación', estado:`Se habilita ${cuando}` };
+}
+let checkinHechoSemana = null;
+function actualizarBotonCheckin(){
+  const btn = document.getElementById('btnCheckinHome'); if(!btn) return;
+  const h = checkinHabilitado();
+  btn.classList.toggle('bloq', !h.ok);
+  const sub = document.getElementById('subCheckin'); if(sub) sub.textContent = h.sub;
+  if(!h.ok) setEstado('estadoCheckin', '🔒 ' + h.estado, 'neutro');
+  else if(checkinHechoSemana === true) setEstado('estadoCheckin', 'Listo esta semana ✓', 'ok');
+  else if(checkinHechoSemana === false) setEstado('estadoCheckin', 'Hoy podés hacerlo', 'pendiente');
+  else setEstado('estadoCheckin', 'Tocá para abrir', 'neutro');
+}
+async function guardarPrimeraAplicacion(f){
+  if(!f){ mostrarToast('Elegí una fecha', false); return; }
+  if(f > fechaISO(new Date())){ mostrarToast('La fecha no puede ser futura', false); return; }
+  const { error } = await sb.rpc('appdipo_set_primera_aplicacion', { p_fecha: f });
+  if(error) console.warn('[primera aplicación] falta mejoras_v9.sql:', error.message);
+  fechaPrimeraAplicacion = f;
+  try{ localStorage.setItem('appdipo_primera_' + pacienteActual.dni, f); }catch(e){}
+  mostrarToast('Listo, guardamos tu primera aplicación ✓');
+  actualizarBotonCheckin(); actualizarEstadoClinico();
+  if(document.getElementById('panel-farmaco').classList.contains('active')) cargarFarmaco();
+}
+function cardTratamientoIndicado(){
+  const x = tratUrcym[0]; if(!x || (!x.droga && !x.dosis)) return '';
+  const fm = s => s ? aFechaLocal(s).toLocaleDateString('es-AR', { day:'numeric', month:'long', year:'numeric' }) : '';
+  const prev = tratUrcym.slice(1, 4).filter(y => y.droga || y.dosis);
+  return `<div class="fx-primera"><div class="fp-tit">📋 Mi tratamiento indicado</div>
+    <div class="fp-fecha">${escH(x.droga || '')}${x.dosis ? ' · ' + escH(x.dosis) : ''}</div>
+    <div class="fp-txt" style="margin-top:6px;">${x.fecha_inicio ? 'Inicio: <b>' + fm(x.fecha_inicio) + '</b>' : ''}${x.fecha_control ? '<br>Control pautado: <b>' + fm(x.fecha_control) + '</b>' : ''}</div>
+    ${prev.length ? '<div class="fp-hint">Anteriores: ' + prev.map(y => escH((y.droga || '') + (y.dosis ? ' ' + y.dosis : '')) + (y.fecha_inicio ? ' (' + fm(y.fecha_inicio) + ')' : '')).join(' · ') + '</div>' : ''}</div>`;
+}
+function cardPrimeraAplicacion(){
+  const t = infoTratamiento();
+  const sug = (medClinica.find(m => detectarFarmacos().some(k => FARMACOS[k].rx.test(m.farmaco)) && m.fecha_inicio) || {}).fecha_inicio || null;
+  if(!t){
+    return `<div class="fx-primera pend"><div class="fp-tit">📅 ¿Cuándo fue tu primera aplicación?</div>
+      <div class="fp-txt">Es lo primero que necesitamos: con esa fecha calculamos en qué semana de tratamiento estás, qué día te toca aplicarte y cuándo podés contarnos cómo te fue.</div>
+      <input type="date" id="inPrimeraApl" class="duda-txt" style="min-height:0;height:50px;margin-top:10px;" max="${fechaISO(new Date())}" ${sug ? 'value="' + sug + '"' : ''}>
+      ${sug ? `<div class="fp-hint">Tu médico/a registró el inicio el ${aFechaLocal(sug).toLocaleDateString('es-AR')}. Si es otra la fecha de tu primera aplicación, cambiala.</div>` : ''}
+      <button type="button" class="btn btn-primary" id="btnGuardarPrimera" style="margin-top:10px;">Guardar</button></div>`;
+  }
+  const proxTxt = t.diario ? 'Te aplicás todos los días' : (t.hoyEsDia ? '<b>¡Hoy te toca aplicarte!</b>' : `Próxima aplicación: <b>${DIAS_SEM[aFechaLocal(t.prox).getDay()]} ${aFechaLocal(t.prox).toLocaleDateString('es-AR', { day:'numeric', month:'numeric' })}</b> (${t.diasProx === 1 ? 'mañana' : 'en ' + t.diasProx + ' días'})`);
+  return `<div class="fx-primera"><div class="fp-fila"><div><div class="fp-tit">📅 Mi primera aplicación</div><div class="fp-fecha">${aFechaLocal(t.f).toLocaleDateString('es-AR', { day:'numeric', month:'long', year:'numeric' })}</div></div><div class="fp-sem"><b>${t.semana || '–'}</b><small>semana de tratamiento</small></div></div>
+    <div class="fp-txt" style="margin-top:8px;">${t.diario ? 'Aplicación diaria' : 'Te aplicás los <b>' + t.diaNombre + '</b>'} · ${proxTxt}</div>
+    ${primeraDeUrcym ? '<div class="fp-hint">Fecha registrada por tu equipo médico.</div>' : '<button type="button" class="fp-cambiar" id="btnCambiarPrimera">Cambiar fecha</button>'}
+    <div id="cambiarPrimeraWrap" style="display:none;margin-top:8px;"><input type="date" id="inPrimeraApl" class="duda-txt" style="min-height:0;height:50px;" max="${fechaISO(new Date())}" value="${t.f}"><button type="button" class="btn btn-primary" id="btnGuardarPrimera" style="margin-top:8px;">Guardar</button></div></div>`;
 }
 
 // ── Tratamiento farmacológico ──
@@ -3445,7 +3674,7 @@ const LINKS_FARMACOS = {
 const LI = arr => '<ul>' + arr.map(x => '<li>' + x + '</li>').join('') + '</ul>';
 const FARMACOS = {
   semaglutida:{
-    nombre:'Semaglutida', marcas:'Ozempic®, Wegovy®', frec:'1 vez por semana', rx:/semaglut/i,
+    nombre:'Semaglutide', marcas:'Obetide®, Ozempic®, Wegovy®', frec:'1 vez por semana', rx:/semaglut|obetide|ozempic|wegovy/i,
     que:'Es un medicamento que imita una hormona del intestino (GLP-1). Te da más saciedad, reduce el hambre y las ganas de picar, y ayuda a bajar de peso y a mejorar el metabolismo. Funciona mejor junto con la alimentación y la actividad física que venís trabajando.',
     aplicar:[ 'Aplicala <b>una vez por semana, el mismo día</b>, a cualquier hora, con o sin comida.',
       'Lugares: <b>abdomen</b> (a unos 5 cm del ombligo), <b>muslo</b> o <b>parte de arriba del brazo</b>. Cambiá de lugar en cada aplicación.',
@@ -3458,7 +3687,7 @@ const FARMACOS = {
       'Protegela de la luz y del calor. No la dejes en el auto ni al sol.', 'No compartas la lapicera con nadie.' ]
   },
   tirzepatida:{
-    nombre:'Tirzepatida', marcas:'Mounjaro®', frec:'1 vez por semana', rx:/tirzepat/i,
+    nombre:'Tirzepatide', marcas:'Dutide®, Mounjaro®', frec:'1 vez por semana', rx:/tirzepat|dutide|mounjaro/i,
     que:'Actúa sobre dos hormonas del intestino (GIP y GLP-1). Aumenta la saciedad, reduce el apetito y ayuda a bajar de peso y a mejorar el metabolismo. Funciona mejor junto con la alimentación y la actividad física que venís trabajando.',
     aplicar:[ 'Aplicala <b>una vez por semana, el mismo día</b>, a cualquier hora, con o sin comida.',
       'Lugares: <b>abdomen</b>, <b>muslo</b> o <b>parte de arriba del brazo</b>. Cambiá de lugar en cada aplicación.',
@@ -3473,7 +3702,7 @@ const FARMACOS = {
     extra:'<b>Anticonceptivos orales:</b> la tirzepatida puede disminuir su efecto. Consultá con tu médico/a; en general se recomienda sumar un método de barrera durante 4 semanas después de empezar y después de cada aumento de dosis.'
   },
   liraglutida:{
-    nombre:'Liraglutida', marcas:'Saxenda®, Victoza®', frec:'1 vez por día', rx:/liraglut/i,
+    nombre:'Liraglutide', marcas:'Saxenda®, Victoza®', frec:'1 vez por día', rx:/liraglut|saxenda|victoza/i,
     que:'Imita una hormona del intestino (GLP-1). Te da más saciedad, reduce el hambre y las ganas de picar, y ayuda a bajar de peso. Funciona mejor junto con la alimentación y la actividad física que venís trabajando.',
     aplicar:[ 'Aplicala <b>una vez por día, a la misma hora</b>, con o sin comida.',
       'Lugares: <b>abdomen</b>, <b>muslo</b> o <b>parte de arriba del brazo</b>. Cambiá de lugar en cada aplicación.',
@@ -3528,7 +3757,7 @@ const SINTOMAS = [
 let farmacoSel = null, linksCfg = null;
 
 function detectarFarmacos(){
-  const nombres = [...medClinica.map(m => m.farmaco), ...tratamientoPac.map(e => e.medicamento)].filter(Boolean);
+  const nombres = [...tratUrcym.slice(0, 1).map(x => x.droga), ...medClinica.map(m => m.farmaco), ...tratamientoPac.map(e => e.medicamento)].filter(Boolean);
   return Object.keys(FARMACOS).filter(k => nombres.some(n => FARMACOS[k].rx.test(n)));
 }
 async function traerLinksFarmacos(){
@@ -3562,18 +3791,19 @@ function renderFarmaco(tiene, lista){
   const f = FARMACOS[farmacoSel], L = (linksCfg || LINKS_FARMACOS)[farmacoSel] || {};
   const tabs = lista.length > 1 ? `<div class="fx-tabs">${lista.map(k => `<button type="button" class="fx-tab ${k === farmacoSel ? 'on' : ''}" data-fx="${k}">${FARMACOS[k].nombre}</button>`).join('')}</div>` : '';
   const aviso = tiene ? '' : '<div class="aviso"><span class="ai">ℹ️</span><div>Tu médico/a todavía no registró un tratamiento de este tipo. Mientras tanto, podés leer la información de cada medicamento.</div></div>';
-  const dosis = (medClinica.find(m => f.rx.test(m.farmaco)) || {}).dosis;
+  const dosis = ((tratUrcym.find(x => f.rx.test(x.droga || '')) || {}).dosis) || (medClinica.find(m => f.rx.test(m.farmaco)) || {}).dosis;
   const acciones = [
     L.video ? `<a class="fx-btn blanco" href="${escH(L.video)}" target="_blank" rel="noopener">▶ Ver video de aplicación</a>` : '',
     L.descuento ? `<a class="fx-btn blanco" href="${escH(L.descuento)}" target="_blank" rel="noopener">🏷️ Conseguir mi descuento</a>` : ''
   ].join('');
   const sintChips = SINTOMAS.map(x => `<button type="button" class="sx-chip" data-sx="${x.k}">${x.t}</button>`).join('');
   cont.innerHTML = `${aviso}
+    ${tiene ? cardTratamientoIndicado() + cardPrimeraAplicacion() : ''}
     <div class="fx-alarma">🚨 <b>Si tenés un dolor de panza fuerte que no se va, vómitos que no paran, hinchazón de cara o garganta o dificultad para respirar:</b> andá a una guardia o llamá a emergencias. No esperes al próximo turno.</div>
     ${tabs}
     <div class="fx-hero"><h3>${f.nombre}</h3><p>${f.marcas} · se aplica ${f.frec}${tiene && dosis ? ' · tu dosis: <b>' + escH(dosis) + '</b>' : ''}</p><p>${f.que}</p>
       ${acciones ? `<div class="fx-acciones">${acciones}</div>` : ''}</div>
-    <details class="fx-sec" open><summary>💉 Cómo aplicarla</summary><div class="fx-cuerpo">${LI(f.aplicar)}</div></details>
+    <details class="fx-sec" open><summary>💉 Cómo aplicarla</summary><div class="fx-cuerpo">${L.video ? `<a class="fx-btn suave" style="margin-bottom:10px;" href="${escH(L.video)}" target="_blank" rel="noopener">▶ Ver el video paso a paso</a>` : ""}${LI(f.aplicar)}</div></details>
     <details class="fx-sec"><summary>⏰ Me olvidé una dosis</summary><div class="fx-cuerpo"><p>${f.olvido}</p></div></details>
     <details class="fx-sec"><summary>🧊 Cuidados y conservación</summary><div class="fx-cuerpo">${LI(f.guardar)}</div></details>
     <details class="fx-sec"><summary>🤢 Efectos frecuentes y qué hacer</summary><div class="fx-cuerpo">${FX_FRECUENTES}</div></details>
@@ -3586,19 +3816,192 @@ function renderFarmaco(tiene, lista){
     </div>
     <div class="fx-acciones" style="margin-top:12px;">
       <button type="button" class="fx-btn coral" data-ir="checkin">Contar cómo me fue esta semana</button>
-      <button type="button" class="fx-btn suave" id="btnFxDuda">Dejar una duda para mi médico/a</button>
+      <button type="button" class="fx-btn suave" id="btnFxDuda">Anotar una duda para mi turno</button>
     </div>
     <p class="fx-aviso">Esta información es general y no reemplaza la indicación de tu médico/a. Ante cualquier duda, consultá antes de cambiar nada.</p>`;
+  const bg = document.getElementById('btnGuardarPrimera');
+  if(bg) bg.addEventListener('click', () => guardarPrimeraAplicacion(document.getElementById('inPrimeraApl').value));
+  const bc = document.getElementById('btnCambiarPrimera');
+  if(bc) bc.addEventListener('click', () => { document.getElementById('cambiarPrimeraWrap').style.display = 'block'; bc.style.display = 'none'; });
   cont.querySelectorAll('[data-fx]').forEach(b => b.addEventListener('click', () => { farmacoSel = b.dataset.fx; renderFarmaco(tiene, lista); }));
   cont.querySelectorAll('[data-sx]').forEach(b => b.addEventListener('click', () => {
     cont.querySelectorAll('[data-sx]').forEach(x => x.classList.remove('on')); b.classList.add('on');
     const x = SINTOMAS.find(z => z.k === b.dataset.sx);
     const etiq = { leve:'Suele ser leve', consultar:'Conviene consultar', urgente:'Puede ser urgente' }[x.nivel];
     document.getElementById('sxResultado').innerHTML = `<div class="sx-res ${x.nivel}"><div class="sx-nivel">${etiq}</div>${x.txt || f.olvido}</div>
-      <button type="button" class="fx-btn suave" id="btnSxAvisar" style="width:100%;">Avisarle a mi médico/a</button>`;
+      <button type="button" class="fx-btn suave" id="btnSxAvisar" style="width:100%;">Anotarlo para mi turno</button>`;
     document.getElementById('btnSxAvisar').addEventListener('click', () => { dudaPrefill = { tipo:'sintoma', texto:'Síntoma: ' + x.t + '. ' }; irA('dudas'); });
   }));
   document.getElementById('btnFxDuda').addEventListener('click', () => { dudaPrefill = { tipo:'duda', texto:'' }; irA('dudas'); });
+}
+
+// ═══ CUESTIONARIO EFCA (Escala de Fenotipos de Comportamiento Alimentario · Anger, Formoso, Katz) ═══
+// 16 ítems, escala 1–5 (nunca → siempre), ítem 9 invertido. Subescalas y puntos de corte: Anger et al., Nutr Hosp 2022.
+const EFCA_ESCALA = [
+  { v:1, t:'Nunca', e:'🚫' }, { v:2, t:'Rara vez', e:'🌱' }, { v:3, t:'A veces', e:'⚖️' },
+  { v:4, t:'Casi siempre', e:'🔥' }, { v:5, t:'Siempre', e:'💯' }
+];
+const EFCA_ITEMS = [
+  { n:1,  t:'Como hasta sentirme muy lleno/a.', ayuda:'Pensá en tus comidas de las últimas semanas: ¿seguís comiendo aunque ya no tengas hambre, hasta sentirte pesado/a?' },
+  { n:2,  t:'Calmo mis emociones con comida.', ayuda:'¿Cuando estás nervioso/a, triste, enojado/a o con estrés, la comida te alivia o te ayuda a despejarte?' },
+  { n:3,  t:'Pido más comida cuando termino mi plato.', ayuda:'¿Después de terminar tu plato, te servís o pedís otra porción?' },
+  { n:4,  t:'Tengo la costumbre de picotear.', ayuda:'Picotear es comer pequeñas cantidades entre comidas, sin sentarte a comer: un bocado de acá, otro de allá.' },
+  { n:5,  t:'Cuando empiezo a comer algo que me gusta mucho, me cuesta detenerme.', ayuda:'Pensá en tu comida favorita: ¿una vez que empezás, te cuesta frenar?' },
+  { n:6,  t:'Suelo comer más de un plato en las comidas principales.', ayuda:'En el almuerzo o la cena, ¿repetís o comés dos platos?' },
+  { n:7,  t:'Picoteo entre comidas por ansiedad, aburrimiento, soledad, miedo, enojo, tristeza y/o cansancio.', ayuda:'¿Picoteás entre comidas cuando te sentís así, aunque no tengas hambre de verdad?' },
+  { n:8,  t:'Me tienta ver u oler comida que me gusta, o pasar frente a kioscos, panaderías, pizzerías o locales de comida rápida.', ayuda:'¿Te pasa que ver u oler algo rico, o pasar por un local de comida, te dan ganas de comer?' },
+  { n:9,  t:'Desayuno todos los días.', ayuda:'Pensá en una semana normal: ¿cuántos días desayunás? “Siempre” significa todos los días.', inv:true },
+  { n:10, t:'Como en los momentos en que estoy: aburrido/a, ansioso/a, nervioso/a, triste, cansado/a, enojado/a y/o solo/a.', ayuda:'¿Usás la comida cuando te sentís de alguna de estas maneras?' },
+  { n:11, t:'Salteo algunas —o al menos una— de las comidas principales (desayuno, almuerzo, merienda o cena).', ayuda:'¿Te pasa de no hacer alguna de las cuatro comidas del día?' },
+  { n:12, t:'Cuando estoy frente a comida que me gusta mucho, aunque no tenga hambre, termino comiéndola.', ayuda:'Aunque ya hayas comido o no tengas hambre, si tenés enfrente algo que te encanta, ¿lo terminás comiendo?' },
+  { n:13, t:'Como mucha comida en poco tiempo.', ayuda:'¿Te pasa de comer una gran cantidad en pocos minutos?' },
+  { n:14, t:'Cuando como algo que me gusta, finalizo toda la porción.', ayuda:'Si algo te gusta, ¿lo terminás siempre, sin dejar nada en el plato?' },
+  { n:15, t:'Cuando como algo que me gusta mucho, lo como muy rápido.', ayuda:'¿Comés rápido lo que más te gusta, casi sin saborearlo?' },
+  { n:16, t:'Paso más de 5 h al día sin comer.', ayuda:'Contá desde que te despertás: ¿pasás más de 5 horas seguidas sin comer nada?' }
+];
+const EFCA_SUBS = {
+  des:  { nombre:'Desorganizado',       ico:'🕐', items:[9, 11, 16],      cortes:[4, 6],   que:'Saltear comidas o pasar muchas horas sin comer.' },
+  hed:  { nombre:'Hedónico',            ico:'😋', items:[5, 8, 12, 14],   cortes:[11, 14], que:'Comer por placer, atraído por lo que se ve, se huele o tienta.' },
+  comp: { nombre:'Compulsivo',          ico:'⚡', items:[13, 15],         cortes:[3, 6],   que:'Comer muy rápido y mucha cantidad en poco tiempo.' },
+  emo:  { nombre:'Emocional / picoteador', ico:'💭', items:[2, 4, 7, 10], cortes:[8, 12],  que:'Usar la comida para acompañar emociones o picotear entre comidas.' },
+  hip:  { nombre:'Hiperfágico',         ico:'🍽️', items:[1, 3, 6],        cortes:[5, 8],   que:'Porciones grandes o repetir el plato.' }
+};
+const EFCA_TOTAL_CORTES = [37, 48];
+const EFCA_NIVEL = { bajo:{ t:'Poco presente', c:'#8DC4E6' }, medio:{ t:'Presente', c:'#3089CA' }, alto:{ t:'Muy presente', c:'#5B4BB8' } };   // intensidad, no “bueno/malo”
+function efcaNivel(p, cortes){ return p <= cortes[0] ? 'bajo' : (p <= cortes[1] ? 'medio' : 'alto'); }
+function efcaPuntuar(resp){
+  const val = n => { const v = Number(resp[n]); if(!v) return 0; return n === 9 ? 6 - v : v; };
+  const sub = {}; let total = 0;
+  Object.keys(EFCA_SUBS).forEach(k => {
+    const p = EFCA_SUBS[k].items.reduce((a, n) => a + val(n), 0);
+    sub[k] = { p, nivel: efcaNivel(p, EFCA_SUBS[k].cortes) };
+    total += p;
+  });
+  return { sub, total, nivel_total: efcaNivel(total, EFCA_TOTAL_CORTES) };
+}
+function efcaEsc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+// Pantalla de preguntas: una por vez, botones grandes, avanza solo al tocar. cont = elemento donde se dibuja.
+function efcaMontar(cont, opts){
+  opts = opts || {};
+  const resp = {}; let idx = -1;           // -1 = pantalla de inicio
+  function inicio(){
+    cont.innerHTML = `<div class="ef-caja ef-intro">
+      <div class="ef-gran-ico">🍽️</div>
+      <h2>¿Cómo comés habitualmente?</h2>
+      <p>Son <b>16 afirmaciones</b>, una por vez. Tardás unos <b>3 minutos</b>.</p>
+      <ul class="ef-reglas">
+        <li>👍 <b>No hay respuestas buenas ni malas.</b> Sirve para armar un plan a tu medida.</li>
+        <li>🗓️ Pensá en <b>cómo comés normalmente</b> en los últimos meses, no solo esta semana.</li>
+        <li>👆 Tocá la opción y pasa sola a la siguiente. Podés volver atrás.</li>
+        <li>💡 Si una frase no se entiende, tocá <b>“¿No entiendo?”</b> y te la explicamos con ejemplos.</li>
+      </ul>
+      ${opts.ayudaLink ? `<a class="ef-link" href="${efcaEsc(opts.ayudaLink)}" target="_blank" rel="noopener">▶ Ver material de ayuda</a>` : ''}
+      <button type="button" class="ef-go" id="efGo">Empezar</button></div>`;
+    document.getElementById('efGo').addEventListener('click', () => { idx = 0; pregunta(); });
+  }
+  function pregunta(){
+    const it = EFCA_ITEMS[idx], pct = Math.round(idx / EFCA_ITEMS.length * 100);
+    cont.innerHTML = `<div class="ef-caja">
+      <div class="ef-prog"><div class="ef-prog-b" style="width:${pct}%"></div></div>
+      <div class="ef-cuenta">Pregunta ${idx + 1} de ${EFCA_ITEMS.length}</div>
+      <div class="ef-q">${efcaEsc(it.t)}</div>
+      <div class="ef-opc">${EFCA_ESCALA.map(o => `<button type="button" class="ef-op ${resp[it.n] === o.v ? 'on' : ''}" data-v="${o.v}"><span class="ef-e">${o.e}</span><span>${o.t}</span></button>`).join('')}</div>
+      <button type="button" class="ef-ayuda-btn" id="efAy">💡 ¿No entiendo?</button>
+      <div class="ef-ayuda" id="efAyuda" style="display:none;">${efcaEsc(it.ayuda)}</div>
+      <div class="ef-nav">${idx > 0 ? '<button type="button" class="ef-atras" id="efAtras">← Anterior</button>' : '<span></span>'}</div></div>`;
+    cont.querySelectorAll('.ef-op').forEach(b => b.addEventListener('click', () => {
+      resp[it.n] = Number(b.dataset.v);
+      cont.querySelectorAll('.ef-op').forEach(x => x.classList.toggle('on', x === b));
+      setTimeout(() => { if(idx < EFCA_ITEMS.length - 1){ idx++; pregunta(); } else fin(); }, 220);
+    }));
+    document.getElementById('efAy').addEventListener('click', () => { const a = document.getElementById('efAyuda'); a.style.display = a.style.display === 'none' ? 'block' : 'none'; });
+    const at = document.getElementById('efAtras'); if(at) at.addEventListener('click', () => { idx--; pregunta(); });
+    if(window.scrollTo) window.scrollTo(0, 0);
+  }
+  function fin(){
+    const punt = efcaPuntuar(resp);
+    cont.innerHTML = `<div class="ef-caja ef-intro"><div class="ef-gran-ico">✅</div><h2>¡Listo!</h2><p>Guardando tus respuestas…</p></div>`;
+    Promise.resolve(opts.onFin ? opts.onFin(resp, punt) : null).then(r => { if(opts.onGuardado) opts.onGuardado(resp, punt, r); });
+  }
+  inicio();
+}
+
+// Resultado: barras por subfenotipo + comparación con la vez anterior (previo = puntajes anteriores)
+function efcaResultadoHTML(punt, previo){
+  const filas = Object.keys(EFCA_SUBS).map(k => {
+    const s = EFCA_SUBS[k], r = punt.sub[k], n = EFCA_NIVEL[r.nivel];
+    const max = s.items.length * 5, pct = Math.max(6, Math.round(r.p / max * 100));
+    let cmp = '';
+    if(previo && previo.sub && previo.sub[k]){
+      const d = r.p - previo.sub[k].p;
+      cmp = d === 0 ? '<span class="ef-cmp igual">= igual que antes</span>' : (d < 0 ? `<span class="ef-cmp baja">▼ ${Math.abs(d)} pt menos que antes</span>` : `<span class="ef-cmp sube">▲ ${d} pt más que antes</span>`);
+    }
+    return `<div class="ef-fila"><div class="ef-fila-t"><span>${s.ico} <b>${s.nombre}</b></span><span class="ef-nivel" style="background:${n.c}">${n.t}</span></div>
+      <div class="ef-barra"><div style="width:${pct}%;background:${n.c}"></div></div>
+      <div class="ef-fila-s">${s.que} ${cmp}</div></div>`;
+  }).join('');
+  return `<div class="ef-res">${filas}</div>`;
+}
+
+// ── Mis cuestionarios (paciente) ──
+let cuestPend = [], cuestHechas = [], cuestAyudaLink = '';
+function actualizarEstadoCuest(){
+  const n = cuestPend.length;
+  setEstado('estadoCuest', n ? (n === 1 ? '1 pendiente' : n + ' pendientes') : (cuestHechas.length ? 'Al día ✓' : 'Sin pendientes'), n ? 'pendiente' : (cuestHechas.length ? 'ok' : 'neutro'));
+}
+async function traerCuestionarios(){
+  try{
+    const [a, b] = await Promise.all([
+      sb.from('appdipo_encuestas_pedidas').select('*').eq('dni', pacienteActual.dni).is('hecha_at', null).order('created_at', { ascending:true }),
+      sb.from('appdipo_encuestas').select('*').eq('dni', pacienteActual.dni).eq('tipo', 'efca').order('fecha', { ascending:true }).order('created_at', { ascending:true })
+    ]);
+    cuestPend = (a.data || []).filter(x => x.tipo === 'efca'); cuestHechas = b.data || [];
+  }catch(e){ console.warn('[cuestionarios] falta mejoras_v11.sql', e); }
+  actualizarEstadoCuest();
+}
+async function cargarCuestionarios(){
+  const cont = document.getElementById('cuestContenido');
+  cont.innerHTML = '<div class="vacio">Cargando...</div>';
+  await traerCuestionarios();
+  try{ const { data } = await sb.from('appdipo_config').select('valor').eq('clave', 'encuesta_efca_ayuda').maybeSingle(); cuestAyudaLink = (data && /^https?:\/\//i.test((data.valor || '').trim())) ? data.valor.trim() : ''; }catch(e){}
+  renderCuestionarios();
+}
+function renderCuestionarios(){
+  const cont = document.getElementById('cuestContenido');
+  const fm = s => aFechaLocal(String(s).slice(0, 10)).toLocaleDateString('es-AR', { day:'numeric', month:'long', year:'numeric' });
+  const pend = cuestPend.map(x => `<div class="ef-caja ef-intro"><div class="ef-gran-ico">📝</div>
+      <h2>¿Cómo comés habitualmente?</h2>
+      <p>Cuestionario de hábitos de alimentación${x.momento ? ' · <b>' + efcaEsc(x.momento) + '</b>' : ''}. Son 16 preguntas, unos 3 minutos.</p>
+      <button type="button" class="ef-go" data-cu="${x.id}">Empezar ahora</button></div>`).join('');
+  const hist = cuestHechas.slice().reverse().map((x, i, arr) => {
+    const previo = arr[i + 1] ? arr[i + 1].puntajes : null;
+    return `<details class="fx-sec" ${i === 0 && !cuestPend.length ? 'open' : ''}><summary>📊 ${x.momento ? efcaEsc(x.momento) + ' · ' : ''}${fm(x.fecha)}</summary><div class="fx-cuerpo">${x.puntajes && x.puntajes.sub ? efcaResultadoHTML(x.puntajes, previo) : ''}</div></details>`;
+  }).join('');
+  cont.innerHTML = (pend || (cuestHechas.length ? '' : '<div class="ef-caja ef-intro"><div class="ef-gran-ico">🙌</div><h2>No tenés cuestionarios pendientes</h2><p>Cuando tu equipo te pida completar uno, te va a aparecer acá y en el inicio.</p></div>'))
+    + (hist ? '<div class="menu-etiqueta">Mis resultados</div><p class="campo-opcional-label" style="margin:0 0 8px;">No hay resultados buenos ni malos: muestran <b>cómo comés hoy</b>. Cuando lo repitamos, vas a poder ver qué cambió.</p>' + hist : '');
+  cont.querySelectorAll('[data-cu]').forEach(b => b.addEventListener('click', () => empezarCuestionario(b.dataset.cu)));
+}
+function empezarCuestionario(pedidoId){
+  const cont = document.getElementById('cuestContenido');
+  efcaMontar(cont, {
+    ayudaLink: cuestAyudaLink,
+    onFin: async (resp, punt) => {
+      const { error } = await sb.rpc('appdipo_guardar_encuesta', { p_pedido: pedidoId, p_respuestas: resp, p_puntajes: punt });
+      if(error){ console.error(error); mostrarToast('No pudimos guardar tus respuestas. Probá de nuevo.', false); return { error }; }
+      return { ok:true };
+    },
+    onGuardado: async (resp, punt, r) => {
+      if(r && r.error){ renderCuestionarios(); return; }
+      await traerCuestionarios();
+      const previo = cuestHechas.length > 1 ? cuestHechas[cuestHechas.length - 2].puntajes : null;
+      cont.innerHTML = '<div class="ef-caja ef-intro"><div class="ef-gran-ico">🎉</div><h2>¡Gracias, lo hiciste!</h2><p>Así se ven tus resultados. <b>No son buenos ni malos:</b> son un mapa de cómo comés hoy, para que tu equipo arme un plan a tu medida.</p></div>'
+        + efcaResultadoHTML(punt, previo)
+        + '<button type="button" class="btn btn-primary" id="btnCuestVolver" style="margin-top:6px;">Listo</button>';
+      document.getElementById('btnCuestVolver').addEventListener('click', () => renderCuestionarios());
+      window.scrollTo(0, 0);
+    }
+  });
 }
 
 // ── Mi duda para consultar ──
@@ -3608,11 +4011,11 @@ async function cargarDudas(){
   const cont = document.getElementById('cardDudaNueva');
   const previo = dudaPrefill ? dudaPrefill.texto : '';
   dudaPrefill = null;
-  cont.innerHTML = `<h3>Contale a tu médico/a</h3>
-    <p class="campo-opcional-label" style="margin:0 0 8px;">Anotá lo que quieras consultar: tu médico/a lo ve en el panel. <b>No es para urgencias</b>: ante una urgencia, andá a una guardia.</p>
-    <div class="sx-chips"><button type="button" class="sx-chip ${dudaTipo === 'duda' ? 'on' : ''}" data-dt="duda">❓ Una duda para el turno</button><button type="button" class="sx-chip ${dudaTipo === 'sintoma' ? 'on' : ''}" data-dt="sintoma">🩺 Un síntoma que quiero avisar</button></div>
+  cont.innerHTML = `<h3>Anotá tu duda para el consultorio</h3>
+    <p class="campo-opcional-label" style="margin:0 0 8px;">Escribí lo que quieras preguntar o comentar y <b>lo leemos juntos en tu próximo turno</b>. No es un chat: acá no se responde. <b>Si es una urgencia</b>, andá a una guardia.</p>
+    <div class="sx-chips"><button type="button" class="sx-chip ${dudaTipo === 'duda' ? 'on' : ''}" data-dt="duda">❓ Una duda para el turno</button><button type="button" class="sx-chip ${dudaTipo === 'sintoma' ? 'on' : ''}" data-dt="sintoma">🩺 Un síntoma para comentar</button></div>
     <textarea class="duda-txt" id="dudaTexto" maxlength="1000" placeholder="Escribí acá..."></textarea>
-    <button type="button" class="btn btn-primary" id="btnEnviarDuda" style="margin-top:12px;">Enviar</button>`;
+    <button type="button" class="btn btn-primary" id="btnEnviarDuda" style="margin-top:12px;">Anotar para mi turno</button>`;
   document.getElementById('dudaTexto').value = previo;
   cont.querySelectorAll('[data-dt]').forEach(b => b.addEventListener('click', () => {
     dudaTipo = b.dataset.dt; cont.querySelectorAll('[data-dt]').forEach(x => x.classList.toggle('on', x === b));
@@ -3629,7 +4032,7 @@ async function enviarDuda(){
   btn.disabled = false;
   if(error){ console.error(error); mostrarToast('No se pudo enviar. Probá de nuevo.', false); return; }
   ta.value = '';
-  mostrarToast(dudaTipo === 'sintoma' ? 'Listo, se lo avisamos a tu médico/a' : 'Listo, tu médico/a la va a ver');
+  mostrarToast('Listo, quedó anotada para tu turno ✓');
   listarDudas();
 }
 async function listarDudas(){
@@ -3637,7 +4040,7 @@ async function listarDudas(){
   const { data, error } = await sb.from('appdipo_dudas').select('*').eq('dni', pacienteActual.dni).order('created_at', { ascending:false }).limit(15);
   if(error || !data || !data.length){ cont.style.display = 'none'; return; }
   cont.style.display = 'block';
-  cont.innerHTML = '<h3>Lo que ya envié</h3>' + data.map(d => `<div class="duda-item"><div class="dm"><span>${d.tipo === 'sintoma' ? '🩺 Síntoma' : '❓ Duda'} · ${haceTexto(d.created_at)}</span><span>${d.leido_at ? 'Vista por tu médico/a ✓' : 'Enviada'}</span></div>${escH(d.texto)}</div>`).join('');
+  cont.innerHTML = '<h3>Lo que ya anoté</h3>' + data.map(d => `<div class="duda-item"><div class="dm"><span>${d.tipo === 'sintoma' ? '🩺 Síntoma' : '❓ Duda'} · ${haceTexto(d.created_at)}</span><span>${d.leido_at ? 'Vista por tu médico/a ✓' : 'Anotada'}</span></div>${escH(d.texto)}</div>`).join('');
 }
 
 // ── Mi evolución ──
@@ -3788,7 +4191,7 @@ async function cargarEvolucion(){
 
   const conVer = tarjetas.filter(t => t.cls !== 'sin'), pos = conVer.filter(t => t.pos).length;
   const head = conVer.length
-    ? `<div class="evo-head"><div class="n">${pos} de ${conVer.length}</div><div class="t">${pos === conVer.length ? '¡Todas tus áreas van bien!' : pos > 0 ? 'áreas con buena evolución' : 'Estamos construyendo tu camino'}</div><div class="s">Miramos cómo estás hoy comparado con tu inicio. El peso es solo una parte: acá importa todo lo que mejora.</div></div>`
+    ? `<div class="evo-head"><div class="n">${pos} de ${conVer.length}</div><div class="t">${pos === conVer.length ? '¡Todas tus áreas van bien!' : pos > 0 ? 'áreas con buena evolución' : 'Estamos construyendo tu camino'}</div><div class="s">${(infoTratamiento() && infoTratamiento().semana) ? 'Estás en la <b>semana ' + infoTratamiento().semana + ' de tu tratamiento</b>. ' : ''}Miramos cómo estás hoy comparado con tu inicio. El peso es solo una parte: acá importa todo lo que mejora.</div></div>`
     : `<div class="evo-head"><div class="n">🌱</div><div class="t">Tu camino recién empieza</div><div class="s">A medida que cargues tus datos y el consultorio sume mediciones, acá vas a ver cómo evolucionás en bienestar, hábitos, músculo y grasa visceral.</div></div>`;
   cont.innerHTML = head + html;
 }
@@ -3953,26 +4356,63 @@ function renderRecordatorio(fechas){
 }
 
 // ── Próximo turno ──
+// Turno: si el consultorio cargó una fecha exacta (appdipo_pacientes.proximo_turno) está CONFIRMADO;
+// si no, se usa la "Próx. consulta en N días" de la evolución de URCyM como turno SUGERIDO.
+function turnoActual(){
+  const hoy = fechaISO(new Date());
+  const man = pacienteActual && pacienteActual.proximo_turno ? new Date(pacienteActual.proximo_turno) : null;
+  if(man && !isNaN(man) && man.getTime() >= Date.now() - 3600000){
+    const f = fechaISO(man);
+    return { fecha:f, hora:man.toLocaleTimeString('es-AR', { hour:'2-digit', minute:'2-digit', hour12:false }), dias:Math.round(dif(hoy, f)), confirmado:true, reservado:true };
+  }
+  if(!proxConsultaFecha) return null;
+  let loc = null; try{ loc = localStorage.getItem('appdipo_turno_res_' + pacienteActual.dni); }catch(e){}
+  const dias = Math.round(dif(hoy, proxConsultaFecha));
+  if(dias < -30) return null;
+  return { fecha:proxConsultaFecha, hora:null, dias, confirmado:false, reservado: turnoReservadoFecha === proxConsultaFecha || loc === proxConsultaFecha };
+}
+function fechaLarga(iso){ const t = aFechaLocal(iso).toLocaleDateString('es-AR', { weekday:'long', day:'numeric', month:'long' }); return t.charAt(0).toUpperCase() + t.slice(1); }
 function renderCardTurno(){
   const el = document.getElementById('cardTurno'), info = document.getElementById('cardTurnoInfo');
-  const t = pacienteActual && pacienteActual.proximo_turno ? new Date(pacienteActual.proximo_turno) : null;
-  const hay = t && !isNaN(t) && t.getTime() >= Date.now() - 3600000;
-  if(!hay){
+  const t = turnoActual();
+  if(!t){
     el.style.display = 'none'; el.innerHTML = '';
     if(info) info.innerHTML = '<h3>📅 Mi próximo turno</h3><div class="vacio">Tu médico/a todavía no sugirió una fecha. Cuando lo haga, la vas a ver acá.</div>';
     return;
   }
-  const dias = diasEntre(new Date(), t);
-  const cuando = dias <= 0 ? 'Es hoy' : (dias === 1 ? 'Es mañana' : `Faltan ${dias} días`);
-  let fecha = t.toLocaleDateString('es-AR', { weekday:'long', day:'numeric', month:'long' });
-  fecha = fecha.charAt(0).toUpperCase() + fecha.slice(1);
-  const hora = t.toLocaleTimeString('es-AR', { hour:'2-digit', minute:'2-digit', hour12:false });
-  const caja = `<div class="turno ${dias <= 2 ? 'cerca' : ''}"><span class="ti">📅</span>
-    <div><div class="tt">Tu próximo turno</div><div class="tf">${fecha} · ${hora} hs</div></div>
-    <span class="tc">${cuando}</span></div>`;
-  el.style.display = 'none'; el.innerHTML = '';   // el inicio lo muestra el botón "Mi información"
-  if(info) info.innerHTML = '<h3>📅 Mi próximo turno (sugerido)</h3>' + caja;
+  const cuando = t.dias < 0 ? 'Ya pasó' : (t.dias === 0 ? 'Es hoy' : (t.dias === 1 ? 'Es mañana' : `Faltan ${t.dias} días`));
+  const btnReservar = linkTurnos ? `<a class="fx-btn coral" href="${escH(linkTurnos)}" target="_blank" rel="noopener">📲 Reservar mi turno</a>` : '';
+  const btnYa = `<button type="button" class="fx-btn suave" data-turno-res="${t.fecha}">✓ Ya reservé mi turno</button>`;
+  // tarjeta en Mi información
+  let cuerpo;
+  if(t.confirmado) cuerpo = `<h3>📅 Mi próximo turno</h3><div class="turno ${t.dias <= 2 ? 'cerca' : ''}"><span class="ti">📅</span><div><div class="tt">Turno confirmado</div><div class="tf">${fechaLarga(t.fecha)} · ${t.hora} hs</div></div><span class="tc">${cuando}</span></div>`;
+  else {
+    cuerpo = `<h3>📅 Mi próximo turno (sugerido)</h3><div class="turno ${t.dias <= 8 && !t.reservado ? 'cerca' : ''}"><span class="ti">📅</span><div><div class="tt">Fecha sugerida por tu médico/a</div><div class="tf">${fechaLarga(t.fecha)}</div></div><span class="tc">${cuando}</span></div>`;
+    cuerpo += t.reservado ? '<div class="turno-ok">✅ Ya reservaste tu turno. ¡Te esperamos!</div>'
+      : `<p class="campo-opcional-label" style="margin:10px 0 0;">Reservalo con anticipación para conseguir el horario que más te convenga.</p><div class="fx-acciones">${btnReservar}${btnYa}</div>`;
+  }
+  if(info) info.innerHTML = cuerpo;
+  // recordatorio en el inicio: 15 días antes, y refuerzo a la semana (8 días antes) si no reservó
+  if(!t.reservado && t.dias <= 15){
+    const fuerte = t.dias <= 8;
+    const tit = t.dias < 0 ? '📅 Tu turno sugerido ya pasó' : (fuerte ? '⏰ ¡No te olvides de reservar tu turno!' : '📅 Se acerca tu turno de control');
+    const txt = t.dias < 0 ? `Tu turno sugerido era el <b>${fechaLarga(t.fecha)}</b>. Si todavía no lo reservaste, hacelo ahora.`
+      : fuerte ? `Tu turno sugerido es el <b>${fechaLarga(t.fecha)}</b> (${cuando.toLowerCase()}) y todavía no marcaste que lo reservaste. Hacelo hoy para llegar a verte a tiempo.`
+      : `Tu turno sugerido es el <b>${fechaLarga(t.fecha)}</b> (${cuando.toLowerCase()}). Reservalo desde ya, con anticipación, para conseguir el horario que más te convenga.`;
+    el.style.display = 'block';
+    el.innerHTML = `<div class="turno-aviso ${fuerte ? 'fuerte' : ''}"><div class="ta-tit">${tit}</div><div class="ta-txt">${txt}</div><div class="fx-acciones">${btnReservar}${btnYa}</div></div>`;
+  } else { el.style.display = 'none'; el.innerHTML = ''; }
 }
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-turno-res]'); if(!b) return;
+  const fecha = b.dataset.turnoRes; b.disabled = true;
+  const { error } = await sb.rpc('appdipo_marcar_turno_reservado', { p_fecha: fecha });
+  if(error) console.warn('[turno reservado] falta mejoras_v8.sql:', error.message);
+  turnoReservadoFecha = fecha;
+  try{ localStorage.setItem('appdipo_turno_res_' + pacienteActual.dni, fecha); }catch(err){}
+  renderCardTurno(); actualizarEstadoClinico();
+  mostrarToast('¡Genial! Anotamos que ya reservaste ✓');
+});
 
 // ── Devoluciones del profesional ──
 let devoluciones = [];
@@ -4245,9 +4685,9 @@ async function actualizarEstadoCheckin(){
   if(!pacienteActual) return;
   const { data, error } = await sb.from('appdipo_checkins').select('id')
     .eq('dni', pacienteActual.dni).eq('semana_inicio', claveSemana(new Date())).limit(1);
-  if(error){ console.warn('[checkin]', error.message); setEstado('estadoCheckin', 'Tocá para abrir', 'neutro'); return; }
-  if(data && data.length) setEstado('estadoCheckin', 'Listo esta semana ✓', 'ok');
-  else setEstado('estadoCheckin', 'Todavía no lo hiciste', 'pendiente');
+  if(error){ console.warn('[checkin]', error.message); checkinHechoSemana = null; }
+  else checkinHechoSemana = !!(data && data.length);
+  actualizarBotonCheckin();
 }
 async function cargarCheckin(){
   const cont = document.getElementById('cardCheckin');
@@ -4269,7 +4709,7 @@ async function cargarCheckin(){
 function renderCheckin(){
   const cont = document.getElementById('cardCheckin');
   let med = medicacionVigente(tratamientoPac);
-  if(!med){ const o = medClinica.find(m => m.grupo === 'Antiobesidad'); if(o) med = { medicamento:o.farmaco, dosis:o.dosis || '' }; }
+  if(!med){ const o = medClinica.find(m => bloqueMed(m) === 'adiposidad'); if(o) med = { medicamento:o.farmaco, dosis:o.dosis || '' }; }
   const slider = (k, tit, ayuda, izq, der) => `<div class="ck-preg"><div class="ck-tit">${tit}</div><div class="ck-ayuda">${ayuda}</div>
     <div class="ck-val" id="ckv_${k}">${ck[k] == null ? 'Deslizá para elegir' : ck[k]}</div>
     <input type="range" min="0" max="10" step="1" value="${ck[k] == null ? 5 : ck[k]}" data-ck="${k}" class="${ck[k] == null ? 'sin' : ''}" aria-label="${tit}">
