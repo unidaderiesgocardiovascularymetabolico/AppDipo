@@ -1240,6 +1240,28 @@
   #pdfmodal .pm-cuerpo{flex:1; overflow:auto; padding:10px; -webkit-overflow-scrolling:touch;}
   #pdfmodal canvas{display:block; width:100%; max-width:820px; margin:0 auto 10px; background:#fff; border-radius:4px;}
   #pdfmodal .pm-msg{color:#dbe7f1; text-align:center; padding:30px 14px; font-size:0.95rem; line-height:1.5;}
+  /* ---------- PEDIR RECETA ---------- */
+  .rc-btn{width:100%; display:flex; align-items:center; gap:12px; border:none; border-radius:16px; padding:14px 16px; margin-bottom:12px; background:linear-gradient(135deg,#4DBCBE,#2E9FA1); color:#fff; font-family:inherit; font-size:1rem; font-weight:800; cursor:pointer; text-align:left;}
+  .rc-btn small{display:block; font-weight:600; font-size:0.76rem; opacity:.92;}
+  .rc-sec{background:#fff; border:1.5px solid var(--gris); border-radius:16px; padding:14px; margin-bottom:12px;}
+  .rc-sec h4{margin:0 0 8px; font-size:0.95rem; color:var(--azul);}
+  .rc-op{display:flex; gap:10px; align-items:flex-start; border:2px solid var(--gris); border-radius:12px; padding:11px 12px; margin-bottom:8px; cursor:pointer; background:#fff; width:100%; text-align:left; font-family:inherit; color:var(--texto);}
+  .rc-op.sel{border-color:var(--azul); background:#EEF6FC;}
+  .rc-op .rc-t{font-weight:800; font-size:0.92rem;} .rc-op small{display:block; color:var(--texto-suave); font-size:0.76rem; font-weight:600;}
+  .rc-med{border:2px solid var(--gris); border-radius:12px; padding:10px 12px; margin-bottom:8px;}
+  .rc-med.sel{border-color:#1F9D6D; background:#F1FAF5;}
+  .rc-med label.rc-chk{display:flex; gap:10px; align-items:center; font-weight:800; font-size:0.92rem; cursor:pointer;}
+  .rc-med label.rc-chk input{width:22px; height:22px; accent-color:#1F9D6D;}
+  .rc-med .rc-campos{margin-top:8px; display:grid; gap:6px;}
+  .rc-med input[type=text], .rc-med select, .rc-sec textarea, .rc-sec input[type=text], .rc-sec input[type=email]{width:100%; padding:10px; border:1.5px solid var(--gris); border-radius:10px; font-family:inherit; font-size:0.92rem;}
+  .rc-sec textarea{min-height:64px;}
+  .rc-banco{background:#F4F9FB; border-radius:10px; padding:10px 12px; font-size:0.84rem; line-height:1.6;}
+  .rc-banco button{border:none; background:var(--azul); color:#fff; border-radius:8px; padding:4px 10px; font-size:0.74rem; font-weight:700; margin-left:6px; cursor:pointer;}
+  .rc-err{color:#C0392B; font-weight:700; font-size:0.86rem; margin:8px 0; display:none;}
+  .rc-ped{display:flex; justify-content:space-between; gap:8px; padding:8px 0; border-top:1px solid var(--gris); font-size:0.85rem;}
+  .rc-ped:first-of-type{border-top:none;}
+  .rc-est{font-weight:800; font-size:0.76rem; border-radius:10px; padding:3px 9px; white-space:nowrap; align-self:center;}
+  .rc-est.ok{background:#E4F5F0; color:#1F7A52;} .rc-est.esp{background:#FFF1D6; color:#9A5F0B;} .rc-est.no{background:#F3E4E4; color:#9B2C2C;}
 </style>
 </head>
 <body>
@@ -1635,6 +1657,10 @@
       </div>
 
       <!-- ---- MIS CUESTIONARIOS ---- -->
+      <div class="panel" id="panel-receta">
+        <div id="recetaContenido"><div class="vacio">Cargando...</div></div>
+      </div>
+
       <div class="panel" id="panel-consulta">
         <div id="consultaContenido"><div class="vacio">Cargando...</div></div>
       </div>
@@ -2353,14 +2379,14 @@ const TITULOS_PANEL = {
   registro:'¿Cómo me siento hoy?', habitos:'Mis hábitos', medidas:'Mis medidas',
   resumen:'Detalle de la semana', historial:'Peso, cintura y logros', composicion:'Mi composición corporal',
   informacion:'Lo que tengo que saber', ayuda:'Ayuda', cuestionarios:'Mis cuestionarios',
-  metas:'Mi meta de la semana', objetivos:'Mis objetivos', consulta:'Mi consulta de hoy',
+  metas:'Mi meta de la semana', objetivos:'Mis objetivos', consulta:'Mi consulta de hoy', receta:'Pedir receta',
   checkin:'Cómo me fue esta semana', dudas:'Mi duda para consultar'
 };
 // A qué pantalla "cuelga" cada una (el botón Volver dice a dónde lleva)
 const PADRE_PANEL = {
   registro:'Mi día', habitos:'Mi día', medidas:'Mi día', metas:'Mi día', dudas:'Mi día',
   composicion:'Mi evolución', historial:'Mi evolución', resumen:'Mi evolución',
-  'info-detalle':'Información'
+  'info-detalle':'Información', receta:'Mi tratamiento'
 };
 
 function saludoSegunHora(){
@@ -2430,6 +2456,7 @@ function mostrarPanel(nombre, titulo, modo){
   if(nombre === 'farmaco') cargarFarmaco();
   if(nombre === 'cuestionarios') cargarCuestionarios();
   if(nombre === 'consulta') cargarConsultaHoy();
+  if(nombre === 'receta') recetaIniciar();
   if(nombre === 'dia') actualizarEstadoInicio();
   if(nombre === 'evolucion'){ cargarEvolucion(); actualizarEstadoClinico(); }
   if(nombre === 'dudas') cargarDudas();
@@ -4117,7 +4144,7 @@ function renderFarmaco(tiene, lista){
     L.descuento ? `<a class="fx-btn blanco" href="${escH(L.descuento)}" target="_blank" rel="noopener">🏷️ Conseguir mi descuento</a>` : ''
   ].join('');
   const sintChips = SINTOMAS.map(x => `<button type="button" class="sx-chip" data-sx="${x.k}">${x.t}</button>`).join('');
-  cont.innerHTML = `${aviso}
+  cont.innerHTML = `<button type="button" class="rc-btn" data-ir="receta"><span style="font-size:1.7rem;">💊</span><span>Pedir receta<small>Elegí qué medicación necesitás y solicitala desde acá</small></span></button>${aviso}
     ${tiene ? cardTratamientoIndicado() + cardPrimeraAplicacion() : ''}
     <div class="fx-alarma">🚨 <b>Si tenés un dolor de panza fuerte que no se va, vómitos que no paran, hinchazón de cara o garganta o dificultad para respirar:</b> andá a una guardia o llamá a emergencias. No esperes al próximo turno.</div>
     ${tabs}
@@ -6074,6 +6101,164 @@ function cerrarPdfApp(conHistoria){
   const p = document.getElementById('panel-consulta'); if(p && p.classList.contains('active')) cargarConsultaHoy();
 }
 document.getElementById('pmCerrar').addEventListener('click', () => cerrarPdfApp(true));
+</script>
+
+<script>
+// ═══ PEDIR RECETA (usa el mismo circuito de pedidos online de URCyM) ═══
+const FN_VIDEO = SUPABASE_URL + '/functions/v1/video-turnos';
+let recSesion = null, recConf = null, recDatos = null, recPedidos = [], recSt = null, recSinMail = false;
+const REC_FRECS = ['1 vez por día', '2 veces por día', '3 veces por día', '1 vez por semana', 'Cada 15 días', 'Cada 28 días'];
+const REC_ESTADOS = { pendiente_pago:['Falta el pago','esp'], pendiente:['En revisión','esp'], resuelta:['Receta enviada ✓','ok'], cancelada:['Cancelado','no'], vencida:['Vencido','no'], respondida:['Respondida','ok'] };
+async function recPost(body){
+  const r = await fetch(FN_VIDEO, { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if(!r.ok || j.error) throw new Error(j.error || ('Error ' + r.status));
+  return j;
+}
+async function recPostForm(fd){
+  const r = await fetch(FN_VIDEO, { method:'POST', body: fd });
+  const j = await r.json().catch(() => ({}));
+  if(!r.ok || j.error) throw new Error(j.error || ('Error ' + r.status));
+  return j;
+}
+function recFrecNorm(t){ const x = String(t || '').trim(); if(!x) return ''; const f = REC_FRECS.find(o => o.toLowerCase() === x.toLowerCase()); return f || x; }
+function recEsOsde(){ return /osde/i.test((recDatos && recDatos.obra_social) || ''); }
+async function recetaIniciar(){
+  const cont = document.getElementById('recetaContenido');
+  cont.innerHTML = '<div class="vacio">Cargando...</div>';
+  try{
+    if(!recSesion){
+      const { data } = await sb.auth.getSession();
+      const j = await recPost({ accion:'sesion_app', jwt: data && data.session ? data.session.access_token : '' });
+      recSesion = j.sesion;
+    }
+    const [conf, datos, cosas, mail] = await Promise.all([
+      recPost({ accion:'config' }), recPost({ accion:'mis_datos', sesion: recSesion }),
+      recPost({ accion:'mis_cosas', sesion: recSesion }).catch(() => ({ pedidos: [] })),
+      sb.rpc('appdipo_tiene_mail').then(r => r.data, () => true)
+    ]);
+    recConf = conf; recDatos = datos; recPedidos = (cosas.pedidos || []).filter(p => p.tipo === 'receta'); recSinMail = (mail === false);
+  }catch(e){
+    console.warn('[receta]', e);
+    cont.innerHTML = '<div class="ef-caja ef-intro"><div class="ef-gran-ico">😕</div><h2>No pudimos abrir el pedido</h2><p>' + efcaEsc(e.message || 'Revisá tu conexión e intentá de nuevo.') + '</p></div>';
+    return;
+  }
+  const profs = (recConf.profs || []).filter(p => p.recetas);
+  const meds = []; const vistos = new Set();
+  const agrega = (m) => { const k = (m.farmaco + '|' + (m.dosis || '')).toLowerCase(); if(!m.farmaco || vistos.has(k)) return; vistos.add(k); meds.push({ farmaco:m.farmaco, dosis:m.dosis || '', frecuencia: recFrecNorm(m.frecuencia), marca:m.marca || '', sel:false }); };
+  (recDatos.medicacion || []).forEach(agrega); (recDatos.previas || []).forEach(agrega);
+  recSt = { prof: profs.length === 1 ? profs[0].id : '', meds, nota:'', cob:'particular', osdeLink:'', osdeDespues:false, metodo:'', file:null, compDespues:false, acepto:false, email:'', enviado:null };
+  recRender();
+}
+function recProf(){ return ((recConf && recConf.profs) || []).find(p => p.id === recSt.prof); }
+function recRender(){
+  const cont = document.getElementById('recetaContenido'); const S = recSt;
+  if(S.enviado){ cont.innerHTML = S.enviado; const b = cont.querySelector('[data-recvolver]'); if(b) b.addEventListener('click', () => mostrarPanel('farmaco')); return; }
+  const profs = (recConf.profs || []).filter(p => p.recetas), P = recProf();
+  const osdeOk = !!(P && P.osde && recEsOsde());
+  const porOsde = osdeOk && S.cob === 'osde';
+  if(!osdeOk && S.cob === 'osde') S.cob = 'particular';
+  const nom = n => String(n || '').replace(/^Dra?\.\s*/, m => m);
+  const pedidos = recPedidos.length ? `<div class="rc-sec"><h4>Mis pedidos de receta</h4>${recPedidos.slice(0, 6).map(p => { const e = REC_ESTADOS[p.estado] || [p.estado, 'esp']; return `<div class="rc-ped"><span><b>${efcaEsc(p.detalle || 'Receta')}</b><br><small style="color:var(--texto-suave)">${efcaEsc(p.fecha || '')} · ${efcaEsc(p.profesional || '')}</small></span><span class="rc-est ${e[1]}">${e[0]}</span></div>`; }).join('')}</div>` : '';
+  const medsHtml = S.meds.map((m, i) => {
+    const opts = REC_FRECS.concat(m.frecuencia && !REC_FRECS.includes(m.frecuencia) ? [m.frecuencia] : []);
+    return `<div class="rc-med ${m.sel ? 'sel' : ''}"><label class="rc-chk"><input type="checkbox" data-rm="${i}" ${m.sel ? 'checked' : ''}><span>${efcaEsc(m.farmaco || 'Otro medicamento')}${m.dosis ? ' · ' + efcaEsc(m.dosis) : ''}</span></label>
+      ${m.sel ? `<div class="rc-campos"><input type="text" data-rf="${i}" data-k="farmaco" placeholder="Medicamento" value="${efcaEsc(m.farmaco)}"><input type="text" data-rf="${i}" data-k="dosis" placeholder="Dosis (ej: 10 mg)" value="${efcaEsc(m.dosis)}">
+        <select data-rf="${i}" data-k="frecuencia"><option value="">¿Cuántas veces lo tomás?</option>${opts.map(o => `<option ${o === m.frecuencia ? 'selected' : ''}>${efcaEsc(o)}</option>`).join('')}</select>
+        <input type="text" data-rf="${i}" data-k="marca" placeholder="Marca (si querés una en particular)" value="${efcaEsc(m.marca)}"></div>` : ''}</div>`;
+  }).join('');
+  const profsHtml = profs.map(p => `<button type="button" class="rc-op ${S.prof === p.id ? 'sel' : ''}" data-rp="${p.id}"><span style="font-size:1.4rem;">🩺</span><span><span class="rc-t">${efcaEsc(p.nombre)}</span><small>Honorarios: $${Number(p.receta_precio || 0).toLocaleString('es-AR')}${p.osde ? ' · OSDE sin costo' : ''}</small></span></button>`).join('');
+  let cobHtml = '';
+  if(P){
+    if(osdeOk){
+      cobHtml = `<div class="rc-sec"><h4>¿Cómo la pedís?</h4>
+        <button type="button" class="rc-op ${S.cob === 'osde' ? 'sel' : ''}" data-rc="osde"><span style="font-size:1.4rem;">🏥</span><span><span class="rc-t">Por OSDE (sin costo)</span><small>Con el link de tu credencial de la app de OSDE</small></span></button>
+        <button type="button" class="rc-op ${S.cob === 'particular' ? 'sel' : ''}" data-rc="particular"><span style="font-size:1.4rem;">💳</span><span><span class="rc-t">Particular</span><small>Abonás los honorarios</small></span></button>
+        ${porOsde ? `<div style="margin-top:8px;font-size:0.82rem;line-height:1.5;">En la app de OSDE tocá <b>“Compartir credencial”</b>, ingresá el DNI del profesional (${efcaEsc(P.dni || '')}) y pegá acá el link que se genera (vale 8 horas).</div>
+          <input type="text" id="rcOsdeLink" placeholder="https://..." value="${efcaEsc(S.osdeLink)}" ${S.osdeDespues ? 'disabled' : ''} style="margin-top:6px;">
+          <label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-size:0.84rem;"><input type="checkbox" id="rcOsdeDesp" ${S.osdeDespues ? 'checked' : ''}> Lo mando después</label>` : ''}</div>`;
+    } else if(recDatos.obra_social && !/particular|sin cobertura/i.test(recDatos.obra_social)){
+      S.cob = '';
+      cobHtml = `<div class="rc-sec"><h4>Cobertura</h4><p style="margin:0;font-size:0.86rem;">Tu cobertura registrada: <b>${efcaEsc(recDatos.obra_social)}</b>. Las recetas se abonan como honorarios particulares.</p></div>`;
+    } else { S.cob = 'particular'; }
+  }
+  let pagoHtml = '';
+  if(P && !porOsde){
+    const tr = P.transferencia || {};
+    S.metodo = 'comprobante';
+    pagoHtml = `<div class="rc-sec"><h4>Pago de honorarios: $${Number(P.receta_precio || 0).toLocaleString('es-AR')}</h4>
+      ${true ? `<div class="rc-banco"><b>Pagás por transferencia</b> a los datos de ${efcaEsc(P.nombre)}:<br>${tr.banco ? 'Banco: <b>' + efcaEsc(tr.banco) + '</b><br>' : ''}Titular: <b>${efcaEsc(tr.titular || '')}</b>${tr.cuit ? ' · CUIT ' + efcaEsc(tr.cuit) : ''}<br>Alias: <b>${efcaEsc(tr.alias || '')}</b> <button type="button" data-copy="${efcaEsc(tr.alias || '')}">Copiar</button><br>CBU: <b>${efcaEsc(tr.cbu || '')}</b> <button type="button" data-copy="${efcaEsc(tr.cbu || '')}">Copiar</button></div>
+        <div style="margin-top:8px;"><input type="file" id="rcComp" accept="image/*,application/pdf" ${S.compDespues ? 'disabled' : ''}>${S.file ? `<div style="font-size:0.78rem;color:var(--texto-suave);margin-top:4px;">Elegido: ${efcaEsc(S.file.name)}</div>` : ''}</div>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-size:0.84rem;"><input type="checkbox" id="rcCompDesp" ${S.compDespues ? 'checked' : ''}> Adjunto el comprobante después</label>` : ''}</div>`;
+  }
+  cont.innerHTML = `<div class="ef-caja" style="text-align:left;margin-bottom:12px;"><p style="margin:0;font-size:0.88rem;line-height:1.5;">Pedí acá tu receta: <b>tu médico/a la prepara y te la envía por mail</b>. No es para urgencias.</p></div>
+    ${pedidos}
+    <div class="rc-sec"><h4>1 · ¿Con qué profesional?</h4>${profsHtml || '<p style="margin:0;font-size:0.86rem;">Por ahora no hay pedidos de receta disponibles.</p>'}</div>
+    ${P ? `<div class="rc-sec"><h4>2 · ¿Qué medicación necesitás?</h4><p style="margin:0 0 8px;font-size:0.8rem;color:var(--texto-suave);">Marcá las que necesitás y revisá la dosis y cuántas veces las tomás.</p>${medsHtml || '<p style="margin:0 0 8px;font-size:0.86rem;">No tenemos medicación cargada. Agregala acá abajo.</p>'}<button type="button" class="btn-agregar-mini" id="rcOtro">➕ Agregar otro medicamento</button>
+      <div style="margin-top:10px;"><div class="mini-label">Algo que quieras aclarar (opcional)</div><textarea id="rcNota" maxlength="400" placeholder="Ej: me quedan pocas pastillas, necesito para 3 meses...">${efcaEsc(S.nota)}</textarea></div></div>
+    ${cobHtml}${pagoHtml}
+    ${recSinMail ? `<div class="rc-sec"><h4>Tu mail</h4><p style="margin:0 0 6px;font-size:0.82rem;">Necesitamos un mail para enviarte la receta.</p><input type="email" id="rcMail" placeholder="nombre@correo.com" value="${efcaEsc(S.email)}"></div>` : ''}
+    <label style="display:flex;gap:10px;align-items:flex-start;font-size:0.82rem;line-height:1.5;margin:6px 2px 12px;"><input type="checkbox" id="rcAcepto" ${S.acepto ? 'checked' : ''} style="margin-top:3px;width:20px;height:20px;"><span>Entiendo que este pedido <b>no es para urgencias</b>, que es un acto médico con honorarios y que queda registrado en mi historia clínica.</span></label>
+    <div class="rc-err" id="rcErr"></div>
+    <button type="button" class="btn btn-primary" id="rcEnviar">${porOsde ? 'Solicitar receta' : 'Solicitar y pagar'}</button>` : ''}`;
+  recEnganchar();
+}
+function recEnganchar(){
+  const cont = document.getElementById('recetaContenido'), S = recSt;
+  const leer = () => {
+    const g = id => document.getElementById(id);
+    if(g('rcNota')) S.nota = g('rcNota').value; if(g('rcOsdeLink')) S.osdeLink = g('rcOsdeLink').value; if(g('rcMail')) S.email = g('rcMail').value; if(g('rcAcepto')) S.acepto = g('rcAcepto').checked;
+  };
+  cont.querySelectorAll('[data-rp]').forEach(b => b.addEventListener('click', () => { leer(); S.prof = b.dataset.rp; S.metodo = ''; recRender(); }));
+  cont.querySelectorAll('[data-rc]').forEach(b => b.addEventListener('click', () => { leer(); S.cob = b.dataset.rc; recRender(); }));
+  cont.querySelectorAll('[data-rm2]').forEach(b => b.addEventListener('click', () => { leer(); S.metodo = b.dataset.rm2; recRender(); }));
+  cont.querySelectorAll('[data-rm]').forEach(c => c.addEventListener('change', () => { leer(); S.meds[+c.dataset.rm].sel = c.checked; recRender(); }));
+  cont.querySelectorAll('[data-rf]').forEach(i => i.addEventListener('input', () => { S.meds[+i.dataset.rf][i.dataset.k] = i.value; }));
+  cont.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => { try{ await navigator.clipboard.writeText(b.dataset.copy); b.textContent = '✓'; }catch(e){} }));
+  const o = document.getElementById('rcOtro'); if(o) o.addEventListener('click', () => { leer(); S.meds.push({ farmaco:'', dosis:'', frecuencia:'', marca:'', sel:true }); recRender(); });
+  const od = document.getElementById('rcOsdeDesp'); if(od) od.addEventListener('change', () => { leer(); S.osdeDespues = od.checked; recRender(); });
+  const cd = document.getElementById('rcCompDesp'); if(cd) cd.addEventListener('change', () => { leer(); S.compDespues = cd.checked; recRender(); });
+  const cf = document.getElementById('rcComp'); if(cf) cf.addEventListener('change', () => { leer(); S.file = cf.files[0] || null; recRender(); });
+  ['rcNota', 'rcOsdeLink', 'rcMail'].forEach(id => { const e = document.getElementById(id); if(e) e.addEventListener('input', leer); });
+  const ac = document.getElementById('rcAcepto'); if(ac) ac.addEventListener('change', leer);
+  const en = document.getElementById('rcEnviar'); if(en) en.addEventListener('click', () => { leer(); recEnviar(); });
+}
+async function recEnviar(){
+  const S = recSt, P = recProf(), err = document.getElementById('rcErr'), btn = document.getElementById('rcEnviar');
+  const falla = t => { err.textContent = t; err.style.display = 'block'; err.scrollIntoView({ block:'center', behavior:'smooth' }); };
+  err.style.display = 'none';
+  const items = S.meds.filter(m => m.sel).map(m => ({ farmaco:(m.farmaco || '').trim(), dosis:(m.dosis || '').trim(), frecuencia:(m.frecuencia || '').trim(), marca:(m.marca || '').trim(), repetir:true }));
+  if(!P) return falla('Elegí con qué profesional.');
+  if(!items.length) return falla('Marcá al menos un medicamento.');
+  if(items.some(i => !i.farmaco || !i.dosis)) return falla('Completá el nombre y la dosis de cada medicamento.');
+  if(items.some(i => !i.frecuencia)) return falla('Indicá cuántas veces por día o por semana tomás cada medicamento.');
+  const porOsde = S.cob === 'osde';
+  if(porOsde && !S.osdeDespues && !/https?:\/\//i.test(S.osdeLink)) return falla('Pegá el link de tu credencial de OSDE o tildá “Lo mando después”.');
+  if(!porOsde){
+    if(!S.metodo) return falla('Elegí cómo pagar los honorarios.');
+    if(S.metodo === 'comprobante' && !S.file && !S.compDespues) return falla('Adjuntá el comprobante de la transferencia o tildá que lo mandás después.');
+  }
+  if(recSinMail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.email.trim())) return falla('Escribí un mail válido para recibir la receta.');
+  if(!S.acepto) return falla('Para continuar, tildá que entendés las condiciones.');
+  const fd = new FormData();
+  fd.append('accion', 'pedir'); fd.append('tipo', 'receta'); fd.append('prof', P.id); fd.append('dni', String(pacienteActual.dni));
+  fd.append('metodo', porOsde ? 'osde' : S.metodo); fd.append('acepto', 'app'); fd.append('items', JSON.stringify(items)); fd.append('nota', S.nota || '');
+  if(S.cob) fd.append('cobertura', S.cob);
+  if(porOsde){ if(S.osdeDespues) fd.append('osde_despues', '1'); else fd.append('osde_link', S.osdeLink.trim()); }
+  if(S.metodo === 'comprobante' && !porOsde){ if(S.compDespues) fd.append('comp_despues', '1'); else if(S.file) fd.append('comprobante', S.file); }
+  if(recSinMail) fd.append('email', S.email.trim());
+  btn.disabled = true; btn.textContent = 'Enviando...';
+  try{
+    const r = await recPostForm(fd);
+    let html;
+    if(r.pagar_url){
+      html = `<div class="ef-caja ef-intro"><div class="ef-gran-ico">💳</div><h2>Último paso: el pago</h2><p>Tocá el botón para pagar con Mercado Pago. Cuando se acredite, tu pedido le llega a tu médico/a. Después volvé a la app.</p><a class="btn btn-primary" style="display:inline-block;text-decoration:none;" href="${efcaEsc(r.pagar_url)}" target="_blank" rel="noopener">Ir a Mercado Pago</a></div><button type="button" class="btn btn-secundario" data-recvolver>Volver</button>`;
+    } else {
+      html = `<div class="ef-caja ef-intro"><div class="ef-gran-ico">✅</div><h2>¡Pedido enviado!</h2><p>${S.compDespues ? 'Falta que mandes el comprobante: te lo recordamos por mail.' : 'Tu médico/a lo revisa y te manda la receta por mail.'}</p></div><button type="button" class="btn btn-primary" data-recvolver>Listo</button>`;
+    }
+    recSt.enviado = html; recRender(); window.scrollTo(0, 0);
+  }catch(e){ console.warn('[receta]', e); btn.disabled = false; btn.textContent = porOsde ? 'Solicitar receta' : 'Solicitar y pagar'; falla(e.message || 'No se pudo enviar. Probá de nuevo.'); }
+}
 </script>
 </body>
 </html>
