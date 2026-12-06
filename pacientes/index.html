@@ -585,7 +585,11 @@
     border-radius:10px 10px 0 0;
     margin-bottom:0;
   }
-  .ant-tabla-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch; border-radius:0 0 10px 10px; overflow:hidden;}
+  .ant-tabla-wrap{overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; border-radius:0 0 10px 10px; touch-action:pan-x pan-y;}
+  .ant-tabla thead th:last-child,.ant-tabla tbody td:last-child{border-left:2px solid #134e4a;}
+  .ant-cam{font-weight:800; white-space:nowrap;} .ant-cam small{display:block; font-weight:700; font-size:.68rem;} .ant-cam.bien{color:#1F9D6D;} .ant-cam.mal{color:#D35B49;} .ant-cam.igual{color:#7A8794;}
+  .ant-resumen{display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin:10px 0;} .ant-chip{background:#F4F9FD; border-radius:14px; padding:10px 12px; border:1px solid #DCEBF7;} .ant-chip span{display:block; font-size:.72rem; font-weight:800; color:#5B6670;} .ant-chip b{display:block; font-size:1.05rem; margin-top:2px;} .ant-chip small{display:block; font-size:.7rem; color:#5B6670; margin-top:1px;}
+  .ant-hint{font-size:.74rem; color:#5B6670; margin:6px 2px 0;}
   .ant-tabla{border-collapse:collapse; font-size:0.8rem; white-space:nowrap; width:100%;}
   .ant-tabla th, .ant-tabla td{padding:8px 12px; border:1px solid var(--gris); text-align:center;}
   .ant-tabla thead th{background:#134e4a; color:var(--blanco); font-weight:600; font-size:0.72rem;}
@@ -5142,22 +5146,40 @@ async function cargarAntropometriaClinica(){
 
   const fmtF = iso => { try { return new Date(iso+'T12:00:00').toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'2-digit'}); } catch(e){ return iso; } };
 
-  const theadCols = colsMostrar.map(ci => `<th>${fmtF(ant.columnas[ci])}</th>`).join('');
+  const theadCols = colsMostrar.map(ci => `<th>${fmtF(ant.columnas[ci])}</th>`).join('') + (colsMostrar.length > 1 ? '<th>Cambio</th>' : '');
+  // Cambio = última medida - primera medida de la tabla (con su %). Bajar es favorable salvo en % músculo.
+  const BAJAR_BIEN = { Peso:1, IMC:1, Cintura:1, Cadera:1, CintEst:1, CintCad:1, PctGrasa:1, GrasaVisceral:1, FueraPres:1 }, SUBIR_BIEN = { PctMusculo:1 };
+  const cambioDe = f => {
+    const vals = colsMostrar.map(ci => _antGet(ant, f.key, ci)).filter(v => v != null);
+    if(vals.length < 2) return null;
+    const a = vals[0], b = vals[vals.length - 1], d = Math.round((b - a) * 100) / 100, pc = a ? Math.round((b - a) / a * 1000) / 10 : null;
+    const bien = Math.abs(d) < 0.005 ? 'igual' : ((d < 0 && BAJAR_BIEN[f.key]) || (d > 0 && SUBIR_BIEN[f.key])) ? 'bien' : ((d > 0 && BAJAR_BIEN[f.key]) || (d < 0 && SUBIR_BIEN[f.key])) ? 'mal' : 'igual';
+    return { a, b, d, pc, bien };
+  };
+  const sg = n => (n > 0 ? '+' : n < 0 ? '−' : '') + String(Math.abs(n)).replace('.', ',');
 
   const filasHTML = filasConDato.map(f => {
     const tds = colsMostrar.map(ci => {
       const v = _antGet(ant, f.key, ci);
       return `<td>${v != null ? v + (f.unidad ? ' ' + f.unidad : '') : '—'}</td>`;
     }).join('');
-    return `<tr><td>${f.nombre}${f.calc ? ' <span class="ant-calc-dot">●</span>' : ''}</td>${tds}</tr>`;
+    const c = f.key === 'Altura' ? null : cambioDe(f);
+    const tdc = colsMostrar.length > 1 ? (c ? `<td class="ant-cam ${c.bien}">${sg(c.d)}${f.unidad ? ' ' + f.unidad : ''}${c.pc != null ? `<small>${sg(c.pc)} %</small>` : ''}</td>` : '<td>—</td>') : '';
+    return `<tr><td>${f.nombre}${f.calc ? ' <span class="ant-calc-dot">●</span>' : ''}</td>${tds}${tdc}</tr>`;
   }).join('');
 
+  const resumen = colsMostrar.length > 1 ? (() => {
+    const claves = ['Peso', 'Cintura', 'PctGrasa', 'GrasaVisceral', 'PctMusculo'];
+    const chips = claves.map(k => ANT_FILAS_PAC.find(f => f.key === k)).filter(f => filasConDato.includes(f)).map(f => { const c = cambioDe(f); if(!c) return ''; const flecha = c.d < 0 ? '▼' : c.d > 0 ? '▲' : '='; return `<div class="ant-chip"><span>${f.nombre}</span><b class="ant-cam ${c.bien}">${flecha} ${sg(c.d)}${f.unidad ? ' ' + f.unidad : ''}${c.pc != null ? ' (' + sg(c.pc) + ' %)' : ''}</b><small>${c.a} → ${c.b}${f.unidad ? ' ' + f.unidad : ''}</small></div>`; }).join('');
+    return chips ? `<div class="ant-resumen">${chips}</div>` : '';
+  })() : '';
   cont.innerHTML = `
-    <div class="ant-informe-hdr">📏 Evolución antropométrica</div>
+    <div class="ant-informe-hdr">📏 Evolución antropométrica</div>${resumen}
     <div class="ant-tabla-wrap"><table class="ant-tabla">
       <thead><tr><th>Parámetro</th>${theadCols}</tr></thead>
       <tbody>${filasHTML}</tbody>
     </table></div>
+    <div class="ant-hint">↔ Deslizá la tabla hacia el costado para ver todas las fechas. “Cambio” = última medida menos la primera de la tabla.</div>
     <div class="ant-informe-nota">● Valor calculado automáticamente a partir de otras medidas.</div>`;
 }
 
